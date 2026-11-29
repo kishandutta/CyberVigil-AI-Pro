@@ -2,7 +2,7 @@ const crypto = require('crypto');
 
 /**
  * Top Trusted Global Domains Array
- * Baseline certified domains protected against typosquatting, masquerading, and spoofing
+ * Certified baseline domains protected against typosquatting, masquerading, and spoofing
  */
 const TOP_TRUSTED_DOMAINS = [
   'google.com',
@@ -32,23 +32,34 @@ const TOP_TRUSTED_DOMAINS = [
 ];
 
 /**
- * High-Abuse / High-Risk TLDs correlated with phishing and malware campaigns
+ * High-Abuse / Disposable TLDs heavily correlated with ephemeral phishing campaigns
  */
 const HIGH_RISK_TLDS = new Set([
   'xyz', 'top', 'club', 'work', 'click', 'loan', 'tk', 'ml', 'ga', 
   'cf', 'gq', 'buzz', 'fit', 'surf', 'rest', 'live', 'icu', 'cam', 
-  'bid', 'stream', 'zip', 'mov', 'country', 'kim', 'science', 'gdn', 'biz'
+  'bid', 'stream', 'zip', 'mov', 'country', 'kim', 'science', 'gdn', 
+  'biz', 'monster', 'quest', 'beauty', 'hair', 'sbs', 'cfd', 'mom',
+  'online', 'site', 'pw', 'su', 'space', 'fun', 'host', 'website'
 ]);
 
 /**
- * Common Phishing & Social Engineering Action Lures
+ * Phishing & Social Engineering Action Lures
  */
 const SUSPICIOUS_KEYWORDS = [
   'login', 'signin', 'verify', 'verification', 'secure', 'account', 'update',
   'banking', 'wallet', 'confirm', 'suspend', 'suspended', 'kyc', 'authenticate',
   'validation', 'security-check', 'password-reset', 'recover', 'claim-reward',
-  'airdrop', 'invoice', 'payment-declined', 'billing', 'support-desk'
+  'airdrop', 'invoice', 'payment-declined', 'billing', 'support-desk', 'security',
+  'service-alert', 'authorize', 'unlock', 'upgrade-account', 'portal'
 ];
+
+/**
+ * Open Redirect Query Parameters commonly leveraged in phishing campaigns
+ */
+const REDIRECT_PARAM_KEYS = new Set([
+  'url', 'redirect', 'redirect_uri', 'redirect_url', 'return', 'return_url',
+  'next', 'dest', 'destination', 'target', 'link', 'r', 'go', 'out', 'view'
+]);
 
 /**
  * Known URL Shortener Domains
@@ -59,8 +70,17 @@ const URL_SHORTENERS = new Set([
 ]);
 
 /**
+ * Cyrillic / Greek Unicode Homoglyph Map to Latin equivalents
+ */
+const HOMOGLYPH_MAP = {
+  '\u0430': 'a', '\u0435': 'e', '\u043E': 'o', '\u0440': 'p', '\u0441': 'c',
+  '\u0443': 'y', '\u0445': 'x', '\u0456': 'i', '\u0458': 'j', '\u04BB': 'h',
+  '\u03B1': 'a', '\u03BF': 'o', '\u03BD': 'v', '\u03C1': 'p', '\u03C7': 'x'
+};
+
+/**
  * Calculate Shannon Entropy of a string
- * Measures the degree of randomness or algorithmic generation (DGA)
+ * Measures randomness and potential algorithmic domain generation (DGA)
  * @param {string} str
  * @returns {number}
  */
@@ -81,7 +101,7 @@ function calculateEntropy(str) {
 }
 
 /**
- * Real JavaScript Damerau-Levenshtein Distance Function
+ * Real Damerau-Levenshtein Distance Function
  * Computes minimum edit operations (insertions, deletions, substitutions, and adjacent transpositions)
  * @param {string} s1
  * @param {string} s2
@@ -118,7 +138,6 @@ function levenshteinDistance(s1, s2) {
 
 /**
  * Mathematical String Similarity Percentage
- * Formula: ((1 - Levenshtein(s1, s2) / max(len(s1), len(s2))) * 100)
  * @param {string} str1
  * @param {string} str2
  * @returns {number} 0.00 to 100.00
@@ -153,7 +172,11 @@ function extractDomainStem(domain) {
  * @returns {string}
  */
 function normalizeLeetspeak(str) {
-  return str
+  let normalized = str;
+  for (const [unicodeChar, latinChar] of Object.entries(HOMOGLYPH_MAP)) {
+    normalized = normalized.split(unicodeChar).join(latinChar);
+  }
+  return normalized
     .replace(/0/g, 'o')
     .replace(/1/g, 'l')
     .replace(/3/g, 'e')
@@ -165,8 +188,49 @@ function normalizeLeetspeak(str) {
 }
 
 /**
- * Core Threat Scanner Engine
- * Real Levenshtein Distance & Typosquatting Detection Algorithm
+ * Check if hostname is an encoded IP (Dotted decimal, Hexadecimal, Octal, or DWORD integer)
+ * @param {string} hostname
+ * @returns {object} { isIp: boolean, ipType: string | null }
+ */
+function detectIpAddress(hostname) {
+  const clean = hostname.replace(/[\[\]]/g, '');
+
+  // Standard Dotted IPv4
+  if (/^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$/.test(clean)) {
+    const octets = clean.split('.').map(Number);
+    if (octets.every(o => o >= 0 && o <= 255)) {
+      return { isIp: true, ipType: 'IPv4 Dotted Decimal' };
+    }
+  }
+
+  // IPv6
+  if (/^[a-fA-F0-9:]+$/.test(clean) && clean.includes(':')) {
+    return { isIp: true, ipType: 'IPv6 Address Literal' };
+  }
+
+  // Hexadecimal IP (e.g. 0x7f000001 or 0x7f.0x0.0x0.0x1)
+  if (/^0x[0-9a-fA-F]+$/i.test(clean) || /^0x[0-9a-fA-F]+(?:\.0x[0-9a-fA-F]+){3}$/i.test(clean)) {
+    return { isIp: true, ipType: 'Hexadecimal Encoded IP' };
+  }
+
+  // DWORD Decimal IP (e.g. 2130706433 = 127.0.0.1)
+  if (/^[0-9]{8,11}$/.test(clean)) {
+    const num = parseInt(clean, 10);
+    if (num > 0 && num <= 4294967295) {
+      return { isIp: true, ipType: 'DWORD Integer Encoded IP' };
+    }
+  }
+
+  // Octal IP (e.g. 0177.0.0.1)
+  if (/^0[0-7]+(?:\.0[0-7]+){3}$/.test(clean)) {
+    return { isIp: true, ipType: 'Octal Encoded IP' };
+  }
+
+  return { isIp: false, ipType: null };
+}
+
+/**
+ * Core Multi-Vector Threat & Phishing Intelligence Engine
  * @param {string} rawUrl
  * @returns {object} Threat analysis breakdown
  */
@@ -187,7 +251,6 @@ function scanUrl(rawUrl) {
   }
 
   const rawHostname = parsed.hostname.toLowerCase();
-  // Strip leading 'www.' for accurate domain and stem comparison
   const hostname = rawHostname.startsWith('www.') ? rawHostname.slice(4) : rawHostname;
   const pathname = parsed.pathname.toLowerCase();
   const search = parsed.search.toLowerCase();
@@ -202,32 +265,29 @@ function scanUrl(rawUrl) {
   const mitreAttack = [];
   let threatScore = 0;
 
-  // Split hostname into domain components
+  // Split hostname into components
   const domainParts = hostname.split('.');
   const tld = domainParts.length > 1 ? domainParts[domainParts.length - 1] : '';
   const inputStem = extractDomainStem(hostname);
 
-  // -------------------------------------------------------------
   // 1. EXACT MATCH VERIFICATION
-  // -------------------------------------------------------------
   const isExactTrustedMatch = TOP_TRUSTED_DOMAINS.some(
     trusted => hostname === trusted || hostname.endsWith('.' + trusted)
   );
 
-  // -------------------------------------------------------------
-  // 2. MATHEMATICAL LEVENSHTEIN DISTANCE & TYPOSQUATTING DETECTION
-  // -------------------------------------------------------------
+  // 2. MATHEMATICAL LEVENSHTEIN & TYPOSQUATTING DETECTION
   let typosquattingMatch = null;
+  let subdomainImpersonation = null;
 
   if (!isExactTrustedMatch) {
     for (const trustedDomain of TOP_TRUSTED_DOMAINS) {
       const trustedStem = extractDomainStem(trustedDomain);
 
-      // A. Full Domain Similarity (e.g. 'verrcel.com' vs 'vercel.com', 'goolge.com' vs 'google.com')
+      // A. Full Domain Similarity
       const domainSim = calculateSimilarity(hostname, trustedDomain);
       const domainDist = levenshteinDistance(hostname, trustedDomain);
 
-      // B. Domain Stem Similarity (e.g. 'verrcel' vs 'vercel', 'fl1pkart' vs 'flipkart')
+      // B. Domain Stem Similarity
       const stemSim = calculateSimilarity(inputStem, trustedStem);
       const stemDist = levenshteinDistance(inputStem, trustedStem);
 
@@ -235,7 +295,7 @@ function scanUrl(rawUrl) {
       const normalizedInputStem = normalizeLeetspeak(inputStem);
       const normalizedStemSim = calculateSimilarity(normalizedInputStem, trustedStem);
 
-      // Check if similarity is in the close typosquatting range (e.g. 75% to 98%, covering 80% to 95%)
+      // Check if similarity is in the close typosquatting range
       const isDomainTyposquat = (domainSim >= 75 && domainSim < 100);
       const isStemTyposquat = (stemSim >= 75 && stemSim < 100 && stemDist <= 2 && inputStem.length >= 4);
       const isNormalizedTyposquat = (normalizedStemSim >= 90 && inputStem !== trustedStem);
@@ -251,14 +311,23 @@ function scanUrl(rawUrl) {
           stemDistance: stemDist,
           isFakeTLD: isFakeTLDImpersonation
         };
-        break; // Found primary typosquat target
+        break;
+      }
+
+      // Check if a trusted brand name is used as a SUBDOMAIN of an untrusted foreign domain
+      if (domainParts.length >= 3) {
+        const subdomainsCombined = domainParts.slice(0, -2).join('.');
+        if (subdomainsCombined.includes(trustedStem) || subdomainsCombined.includes(trustedDomain)) {
+          subdomainImpersonation = {
+            brand: trustedDomain,
+            rootDomain: domainParts.slice(-2).join('.')
+          };
+        }
       }
     }
   }
 
-  // -------------------------------------------------------------
-  // 3. APPLY TYPOSQUATTING VERDICT IF MATCHED
-  // -------------------------------------------------------------
+  // 3. APPLY TYPOSQUATTING & BRAND IMPERSONATION VERDICT
   if (typosquattingMatch) {
     threatScore = 95;
     const alertMsg = "Brand Imitation / Typosquatting Detected!";
@@ -276,27 +345,35 @@ function scanUrl(rawUrl) {
     mitreAttack.push('T1566.002 - Spearphishing Link');
   }
 
-  // -------------------------------------------------------------
-  // 4. DIRECT IP-LITERAL ADDRESSING CHECK
-  // -------------------------------------------------------------
-  const isIpv4 = /^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$/.test(hostname);
-  const isIpv6 = /^\[?[a-fA-F0-9:]+\]?$/.test(hostname) && hostname.includes(':');
-  if (isIpv4 || isIpv6) {
+  if (subdomainImpersonation && !typosquattingMatch) {
+    threatScore = Math.max(threatScore, 85);
+    indicators.malicious.unshift(`Subdomain Brand Spoofing (${subdomainImpersonation.brand} inside ${hostname})`);
+    heuristics.push({
+      category: 'Brand Defense',
+      name: `Subdomain Brand Masquerade (${subdomainImpersonation.brand})`,
+      status: 'FAIL',
+      description: `The URL prefixes trusted entity '${subdomainImpersonation.brand}' as a subdomain, but the actual resolving domain is untrusted foreign root '${subdomainImpersonation.rootDomain}'.`,
+      weight: 85
+    });
+    mitreAttack.push('T1036.007 - Masquerading: Subdomain Spoofing');
+  }
+
+  // 4. IP-BASED URL DETECTION (Dotted, Hex, Octal, DWORD)
+  const ipCheck = detectIpAddress(hostname);
+  if (ipCheck.isIp) {
     threatScore = Math.max(threatScore, 75);
     heuristics.push({
       category: 'Network Protocol',
-      name: 'Direct IP-Literal Hostname',
+      name: `Raw IP Hostname (${ipCheck.ipType})`,
       status: 'FAIL',
-      description: `URL uses a raw IP address (${hostname}) instead of a verified DNS domain. Common evasion technique in C2 beacons and short-lived phishing lures.`,
+      description: `Target uses raw ${ipCheck.ipType} (${hostname}) instead of a verified DNS domain name. Common evasion tactic in phishing lures and C2 beacon channels.`,
       weight: 50
     });
-    indicators.malicious.push(`Direct IP Address Target (${hostname})`);
+    indicators.malicious.push(`Direct IP Address Target (${hostname} - ${ipCheck.ipType})`);
     mitreAttack.push('T1204.001 - Malicious Link Execution via IP host');
   }
 
-  // -------------------------------------------------------------
   // 5. HIGH-ABUSE DISPOSABLE TLD CHECK
-  // -------------------------------------------------------------
   if (HIGH_RISK_TLDS.has(tld)) {
     threatScore += 35;
     indicators.suspicious.push(`High-Risk Disposable TLD (.${tld})`);
@@ -310,13 +387,10 @@ function scanUrl(rawUrl) {
     mitreAttack.push('T1583.001 - Domains: Acquired Disposable TLD');
   }
 
-  // -------------------------------------------------------------
   // 6. CRYPTOGRAPHIC SHANNON ENTROPY & RANDOMNESS CHECKS
-  // -------------------------------------------------------------
   const domainEntropy = calculateEntropy(hostname);
   const pathEntropy = calculateEntropy(pathname + search);
 
-  // Check for repeated character sequences (e.g., 'ggreeks', 'amazzon')
   const hasSuspiciousRepetition = /(.)\1{2,}/.test(hostname);
   if (hasSuspiciousRepetition && !typosquattingMatch) {
     threatScore += 30;
@@ -330,8 +404,7 @@ function scanUrl(rawUrl) {
     });
   }
 
-  // Algorithmic DGA (Domain Generation Algorithm) check
-  if (domainEntropy > 3.85) {
+  if (domainEntropy > 3.85 && !ipCheck.isIp) {
     threatScore += 35;
     indicators.suspicious.push(`High Hostname Randomness / Entropy (${domainEntropy})`);
     heuristics.push({
@@ -346,10 +419,7 @@ function scanUrl(rawUrl) {
     indicators.clean.push(`Natural Domain Entropy (${domainEntropy})`);
   }
 
-  // -------------------------------------------------------------
   // 7. UNUSUAL SYMBOLS & MALICIOUS PATTERNS IN URL PATH
-  // -------------------------------------------------------------
-  // Double slash routing bypass (e.g. /login//redirect)
   if (pathname.includes('//')) {
     threatScore += 30;
     indicators.suspicious.push('Double Slash Path Traversal Pattern');
@@ -362,7 +432,6 @@ function scanUrl(rawUrl) {
     });
   }
 
-  // Directory traversal / Null-byte injections
   if (urlStr.includes('%00') || urlStr.includes('..') || urlStr.includes('%2e%2e')) {
     threatScore += 45;
     indicators.malicious.push('Directory Traversal / Null Byte Injection');
@@ -375,8 +444,20 @@ function scanUrl(rawUrl) {
     });
   }
 
-  // Dangerous script/binary extensions in URL path (e.g. .exe, .bat, .ps1)
-  const dangerousPathExt = /\.(exe|bat|ps1|vbs|scr|cmd|sh|elf|apk)($|[?#])/i;
+  if (urlStr.includes('%25')) {
+    threatScore += 25;
+    indicators.suspicious.push('Double URL-Encoding Evasion (%25)');
+    heuristics.push({
+      category: 'Obfuscation Defense',
+      name: 'Double URL Encoding Detected',
+      status: 'WARN',
+      description: 'URL contains double-percent encoding (%25), an evasion technique designed to sneak past gateway URL inspection.',
+      weight: 25
+    });
+  }
+
+  // Dangerous script/binary extensions in URL path
+  const dangerousPathExt = /\.(exe|bat|ps1|vbs|scr|cmd|sh|elf|apk|hta|msi)($|[?#])/i;
   if (dangerousPathExt.test(pathname)) {
     threatScore += 50;
     indicators.malicious.push('Direct Executable Script in URL Path');
@@ -390,7 +471,7 @@ function scanUrl(rawUrl) {
     mitreAttack.push('T1204.002 - Malicious File Download');
   }
 
-  // Embedded @ symbol credential separator trick (e.g. http://google.com@evil.com)
+  // Embedded @ symbol credential separator trick
   if (rawUrl.includes('@')) {
     threatScore += 45;
     indicators.malicious.push('Embedded User Authentication Delimiter (@)');
@@ -404,9 +485,7 @@ function scanUrl(rawUrl) {
     mitreAttack.push('T1036.007 - Masquerading');
   }
 
-  // -------------------------------------------------------------
   // 8. EXCESSIVE SUBDOMAIN NESTING
-  // -------------------------------------------------------------
   if (domainParts.length > 3) {
     threatScore += 20;
     indicators.suspicious.push(`Excessive Subdomains (${domainParts.length} levels)`);
@@ -419,9 +498,7 @@ function scanUrl(rawUrl) {
     });
   }
 
-  // -------------------------------------------------------------
-  // 9. PHISHING SOCIAL ENGINEERING KEYWORDS
-  // -------------------------------------------------------------
+  // 9. OPEN REDIRECT & SENSITIVE PATH / KEYWORDS
   const matchedKeywords = [];
   for (const kw of SUSPICIOUS_KEYWORDS) {
     if (urlStr.toLowerCase().includes(kw)) {
@@ -441,9 +518,32 @@ function scanUrl(rawUrl) {
     });
   }
 
-  // -------------------------------------------------------------
+  // Detect open redirect query parameters
+  const searchParams = parsed.searchParams;
+  let hasOpenRedirectParam = false;
+  let redirectTarget = null;
+  for (const [key, val] of searchParams.entries()) {
+    if (REDIRECT_PARAM_KEYS.has(key.toLowerCase()) && (val.startsWith('http://') || val.startsWith('https://') || val.startsWith('//'))) {
+      hasOpenRedirectParam = true;
+      redirectTarget = val;
+      break;
+    }
+  }
+
+  if (hasOpenRedirectParam) {
+    threatScore += 35;
+    indicators.suspicious.push('Deceptive Open Redirect Query Parameter');
+    heuristics.push({
+      category: 'Application Flow',
+      name: 'Potential Open Redirection Parameter',
+      status: 'WARN',
+      description: `URL contains parameter directing browser to external destination (${redirectTarget}). Attackers use open redirects to bounce victims to malicious sites.`,
+      weight: 35
+    });
+    mitreAttack.push('T1204.001 - Malicious Link via Open Redirect');
+  }
+
   // 10. URL SHORTENER CLOAKING
-  // -------------------------------------------------------------
   if (URL_SHORTENERS.has(hostname)) {
     threatScore += 30;
     indicators.suspicious.push(`URL Shortener Cloaking (${hostname})`);
@@ -456,9 +556,7 @@ function scanUrl(rawUrl) {
     });
   }
 
-  // -------------------------------------------------------------
   // 11. PUNYCODE / HOMOGRAPH (xn--)
-  // -------------------------------------------------------------
   if (hostname.includes('xn--')) {
     threatScore += 50;
     indicators.malicious.push('Internationalized Homograph Attack (Punycode xn--)');
@@ -472,9 +570,20 @@ function scanUrl(rawUrl) {
     mitreAttack.push('T1036.007 - Masquerading: Homoglyph Attack');
   }
 
-  // -------------------------------------------------------------
-  // 12. PROTOCOL SECURITY
-  // -------------------------------------------------------------
+  // 12. NON-STANDARD PORT INSPECTION
+  if (parsed.port && !['80', '443'].includes(parsed.port)) {
+    threatScore += 20;
+    indicators.suspicious.push(`Non-Standard Network Port (:${parsed.port})`);
+    heuristics.push({
+      category: 'Transport Security',
+      name: `Non-Standard Port :${parsed.port}`,
+      status: 'WARN',
+      description: `Connection binds to unconventional port :${parsed.port}. Attackers use non-standard ports to bypass standard ingress filters.`,
+      weight: 20
+    });
+  }
+
+  // 13. PROTOCOL SECURITY
   if (parsed.protocol === 'https:') {
     indicators.clean.push('Encrypted Transport (HTTPS)');
     heuristics.push({
@@ -496,11 +605,9 @@ function scanUrl(rawUrl) {
     });
   }
 
-  // -------------------------------------------------------------
-  // 13. EXACT MATCH VERIFIED BASELINE
-  // -------------------------------------------------------------
-  if (isExactTrustedMatch && !typosquattingMatch && !isIpv4 && !hostname.includes('xn--')) {
-    threatScore = 0; // Pure clean verification
+  // 14. EXACT MATCH VERIFIED BASELINE
+  if (isExactTrustedMatch && !typosquattingMatch && !subdomainImpersonation && !ipCheck.isIp && !hostname.includes('xn--')) {
+    threatScore = 0;
     indicators.clean.unshift('Certified Global Trust Authority Whitelist Verification');
     heuristics.unshift({
       category: 'Global Reputation',
@@ -514,20 +621,19 @@ function scanUrl(rawUrl) {
   // Normalize final threat score 0 - 100
   threatScore = Math.min(100, Math.max(0, threatScore));
 
-  // -------------------------------------------------------------
-  // 14. DYNAMIC VERDICT ENGINE
-  // -------------------------------------------------------------
+  // 15. DYNAMIC VERDICT & SEVERITY ENGINE
   let status = 'CLEAN';
   let verdict = 'CLEAN / SAFE';
   let riskLevel = 'LOW';
+  let severity = 'LOW';
   let threatAlert = null;
   let summary = '';
 
   if (typosquattingMatch) {
-    // Exact User-Specified Requirements for Typosquatting
     status = 'MALICIOUS';
     verdict = 'HIGH RISK / SPOOFED PHISHING DOMAIN';
     riskLevel = 'HIGH RISK / SPOOFED PHISHING DOMAIN';
+    severity = 'CRITICAL';
     threatScore = 95;
     threatAlert = "Brand Imitation / Typosquatting Detected!";
     summary = `CRITICAL THREAT ALERT: Domain '${hostname}' has a mathematical string similarity of ${typosquattingMatch.similarity}% to certified global domain '${typosquattingMatch.trustedDomain}'. Brand Imitation / Typosquatting Detected! Do NOT enter credentials or trust this link.`;
@@ -535,25 +641,27 @@ function scanUrl(rawUrl) {
     status = 'MALICIOUS';
     verdict = 'HIGH RISK / MALICIOUS TARGET';
     riskLevel = threatScore >= 80 ? 'CRITICAL' : 'HIGH';
+    severity = threatScore >= 80 ? 'CRITICAL' : 'HIGH';
     threatAlert = 'Critical Security Vulnerabilities / Exploit Signatures Detected';
     summary = `CRITICAL MALICIOUS TARGET: This URL exhibits severe threat indicators (${indicators.malicious.join(', ') || 'Exploit payloads / C2 addressing'}). Immediate access block advised.`;
   } else if (threatScore >= 25) {
     status = 'SUSPICIOUS';
     verdict = 'SUSPICIOUS LINK';
     riskLevel = 'MEDIUM';
+    severity = 'MEDIUM';
     threatAlert = 'Suspicious Anomalies Detected';
     summary = `SUSPICIOUS LINK: This link exhibits anomalous characteristics (${indicators.suspicious.join(', ')}). Extreme caution recommended before clicking.`;
   } else {
     status = 'CLEAN';
     verdict = 'CLEAN / SAFE';
     riskLevel = 'LOW';
+    severity = 'LOW';
     threatAlert = null;
     summary = isExactTrustedMatch
       ? `VERIFIED SAFE: '${hostname}' is a certified trusted domain with authentic DNS reputation and active encryption.`
       : 'CLEAN: No typosquatting, brand masquerading, DGA entropy, or exploit patterns detected. Conforms to standard web security baselines.';
   }
 
-  // Compute SHA-256 fingerprint of the scanned target
   const sha256 = crypto.createHash('sha256').update(fullTarget).digest('hex');
 
   return {
@@ -565,6 +673,7 @@ function scanUrl(rawUrl) {
     status,
     verdict,
     riskLevel,
+    severity,
     threatAlert,
     summary,
     indicators,
@@ -578,7 +687,8 @@ function scanUrl(rawUrl) {
       subdomains: domainParts.slice(0, -2),
       entropy: domainEntropy,
       pathEntropy,
-      ipLiteral: isIpv4 || isIpv6,
+      ipLiteral: ipCheck.isIp,
+      ipType: ipCheck.ipType,
       similarityScore: typosquattingMatch ? `${typosquattingMatch.similarity}%` : null,
       matchedTrustedDomain: typosquattingMatch ? typosquattingMatch.trustedDomain : null
     },
@@ -594,5 +704,8 @@ module.exports = {
   levenshteinDistance,
   calculateSimilarity,
   extractDomainStem,
-  TOP_TRUSTED_DOMAINS
+  detectIpAddress,
+  TOP_TRUSTED_DOMAINS,
+  HIGH_RISK_TLDS,
+  SUSPICIOUS_KEYWORDS
 };

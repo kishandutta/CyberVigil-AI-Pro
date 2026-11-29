@@ -31,13 +31,14 @@ function calculateBufferEntropy(buffer) {
 // Dangerous Executable Extensions (High Risk Binaries & Script Interpreters)
 const HIGH_RISK_EXTS = new Set([
   '.exe', '.bat', '.cmd', '.vbs', '.vbe', '.ps1', '.psm1', '.hta', 
-  '.scr', '.pif', '.dll', '.sys', '.cpl', '.msi', '.jar', '.apk', '.sh', '.elf'
+  '.scr', '.pif', '.dll', '.sys', '.cpl', '.msi', '.jar', '.apk', '.sh', '.elf',
+  '.com', '.gadget', '.msp', '.msc', '.wsf', '.wsh', '.reg'
 ]);
 const DANGEROUS_EXTS = HIGH_RISK_EXTS; // Backward-compatibility alias
 
 // Macro-Enabled Documents & Weaponized Container Formats
 const SCRIPT_CONTAINER_EXTS = new Set([
-  '.docm', '.xlsm', '.pptm', '.dotm', '.wsf', '.jse', '.iso', '.img', '.vhd'
+  '.docm', '.xlsm', '.pptm', '.dotm', '.wsf', '.jse', '.iso', '.img', '.vhd', '.vmdk'
 ]);
 
 // Whitelisted Safe Image Extensions
@@ -48,7 +49,7 @@ const SAFE_IMAGE_EXTS = new Set([
 // Whitelisted Safe Media Extensions (Audio & Video)
 const SAFE_MEDIA_EXTS = new Set([
   ...SAFE_IMAGE_EXTS,
-  '.mp3', '.wav', '.ogg', '.m4a', '.mp4', '.webm', '.avi', '.mov', '.mkv'
+  '.mp3', '.wav', '.ogg', '.m4a', '.mp4', '.webm', '.avi', '.mov', '.mkv', '.flac'
 ]);
 
 // Whitelisted Safe Document & Data Extensions
@@ -70,6 +71,13 @@ function inspectMagicBytes(buffer, ext) {
     // Linux Executable & Linkable Format (ELF Signature: 0x7F 0x45 0x4C 0x46)
     if (buffer.length >= 4 && buffer[0] === 0x7F && buffer[1] === 0x45 && buffer[2] === 0x4C && buffer[3] === 0x46) {
       return { isExecutable: true, type: 'Linux ELF Executable Binary', signature: '7F 45 4C 46' };
+    }
+
+    // macOS Mach-O Binary (0xFE 0xED 0xFA 0xCE or 0xCA 0xFE 0xBA 0xBE)
+    if (buffer.length >= 4 &&
+        ((buffer[0] === 0xFE && buffer[1] === 0xED && buffer[2] === 0xFA && (buffer[3] === 0xCE || buffer[3] === 0xCF)) ||
+         (buffer[0] === 0xCA && buffer[1] === 0xFE && buffer[2] === 0xBA && buffer[3] === 0xBE))) {
+      return { isExecutable: true, type: 'macOS Mach-O Binary', signature: 'Mach-O Header' };
     }
 
     // PNG Image: 89 50 4E 47 0D 0A 1A 0A
@@ -110,12 +118,34 @@ function inspectMagicBytes(buffer, ext) {
       }
     }
 
+    // Legacy Microsoft Compound Binary Format (OLE2 / VBA macro container): D0 CF 11 E0 A1 B1 1A E1
+    if (buffer.length >= 8 &&
+        buffer[0] === 0xD0 && buffer[1] === 0xCF && buffer[2] === 0x11 && buffer[3] === 0xE0 &&
+        buffer[4] === 0xA1 && buffer[5] === 0xB1 && buffer[6] === 0x1A && buffer[7] === 0xE1) {
+      return { matched: ['.doc', '.xls', '.ppt', '.msi'].includes(ext), isLegacyOffice: true, type: 'Legacy Microsoft OLE2 Document (Potential Macros)', signature: 'D0 CF 11 E0' };
+    }
+
     // Office OpenXML / ZIP Container: 50 4B 03 04 ('PK..')
     if (buffer.length >= 4 && buffer[0] === 0x50 && buffer[1] === 0x4B &&
         (buffer[2] === 0x03 || buffer[2] === 0x05 || buffer[2] === 0x07) &&
         (buffer[3] === 0x04 || buffer[3] === 0x06 || buffer[3] === 0x08)) {
       const isDoc = ['.docx', '.xlsx', '.pptx', '.zip'].includes(ext);
       return { matched: isDoc, isSafeDoc: isDoc, type: 'Office OpenXML Document / Zip Container', signature: '50 4B 03 04' };
+    }
+
+    // RAR Archive: 52 61 72 21 ('Rar!')
+    if (buffer.length >= 4 && buffer[0] === 0x52 && buffer[1] === 0x61 && buffer[2] === 0x72 && buffer[3] === 0x21) {
+      return { matched: ext === '.rar', isArchive: true, type: 'RAR Compressed Archive', signature: '52 61 72 21' };
+    }
+
+    // 7-Zip Archive: 37 7A BC AF 27 1C
+    if (buffer.length >= 6 && buffer[0] === 0x37 && buffer[1] === 0x7A && buffer[2] === 0xBC && buffer[3] === 0xAF && buffer[4] === 0x27 && buffer[5] === 0x1C) {
+      return { matched: ext === '.7z', isArchive: true, type: '7-Zip Compressed Archive', signature: '37 7A BC AF' };
+    }
+
+    // GZIP Archive: 1F 8B
+    if (buffer.length >= 2 && buffer[0] === 0x1F && buffer[1] === 0x8B) {
+      return { matched: ext === '.gz' || ext === '.tgz', isArchive: true, type: 'GZIP Compressed Archive', signature: '1F 8B' };
     }
 
     // Plaintext UTF-8 Check
@@ -189,6 +219,13 @@ const PAYLOAD_SIGNATURES = [
     regex: /<\?php\s+.*(?:eval|assert|system|passthru|shell_exec)\s*\(\s*(?:\$_POST|\$_GET|\$_(?:REQUEST|COOKIE)|base64_decode)/i,
     weight: 50,
     mitre: 'T1505.003 - Server Web Shell'
+  },
+  {
+    name: 'Base64 Executable Header Payload Unpacking',
+    category: 'Defense Evasion',
+    regex: /(?:TVqQAAMAAAAEAAAA|TVpQAAIAAAAEAAAA)/,
+    weight: 45,
+    mitre: 'T1027 - Obfuscated Files: Base64 Executable'
   }
 ];
 
@@ -233,9 +270,9 @@ function scanFile(file) {
     const magic = inspectMagicBytes(buffer, ext);
     const isDeclaredSafeMedia = SAFE_IMAGE_EXTS.has(ext) || SAFE_MEDIA_EXTS.has(ext);
     const isDeclaredSafeDoc = SAFE_DOC_EXTS.has(ext);
-    const isKnownCompressedFormat = isDeclaredSafeMedia || ['.pdf', '.zip', '.docx', '.xlsx', '.pptx'].includes(ext);
+    const isKnownCompressedFormat = isDeclaredSafeMedia || ['.pdf', '.zip', '.docx', '.xlsx', '.pptx', '.7z', '.rar', '.gz'].includes(ext);
 
-    // 4. Executable Binary Masquerading Check (MZ / ELF headers disguised as images/docs)
+    // 4. Executable Binary Masquerading Check (MZ / ELF / Mach-O headers disguised as images/docs)
     if (magic.isExecutable) {
       if (!HIGH_RISK_EXTS.has(ext)) {
         threatScore += 70;
@@ -270,7 +307,21 @@ function scanFile(file) {
       });
     }
 
-    // 5. Double File Extension Detection (e.g. invoice.pdf.exe, photo.jpg.bat)
+    // 5. Unicode Right-to-Left Override (RLO) Check (e.g. \u202E)
+    if (/[\u202E\u202B\u202D]/.test(originalName)) {
+      threatScore += 65;
+      indicators.malicious.push('Right-to-Left Override (RLO) Character Evasion');
+      heuristics.push({
+        category: 'Filename Defense Evasion',
+        name: 'Right-to-Left Override (RLO) Masquerade',
+        status: 'FAIL',
+        description: 'Filename contains invisible Unicode RLO formatting characters used to invert file extensions and disguise executables.',
+        weight: 65
+      });
+      mitreAttack.push('T1036.002 - Right-to-Left Override');
+    }
+
+    // 6. Double File Extension Detection (e.g. invoice.pdf.exe, photo.jpg.bat)
     const parts = originalName.split('.');
     if (parts.length > 2) {
       const secondLastExt = ('.' + parts[parts.length - 2]).toLowerCase();
@@ -289,7 +340,7 @@ function scanFile(file) {
       }
     }
 
-    // 6. Extension Risk Categorization
+    // 7. Extension Risk Categorization
     if (HIGH_RISK_EXTS.has(ext)) {
       threatScore += 35;
       indicators.suspicious.push(`High-Risk Executable Extension (${ext})`);
@@ -322,9 +373,7 @@ function scanFile(file) {
       });
     }
 
-    // 7. Context-Aware Shannon Byte Entropy Analysis
-    // Compressed media (JPEG, PNG, WebP, MP4, PDF streams) naturally exhibit uniform randomness (7.2 to 7.99).
-    // Non-compressed formats (TXT, CSV, JSON, Scripts, PE Code) should have lower entropy unless packed/encrypted.
+    // 8. Context-Aware Shannon Byte Entropy Analysis
     if (isKnownCompressedFormat) {
       indicators.clean.push(`Normal Compressed Media Entropy (${entropy} / 8.0)`);
       heuristics.push({
@@ -335,7 +384,6 @@ function scanFile(file) {
         weight: 0
       });
     } else {
-      // For non-compressed files (plaintext, code, scripts, binaries)
       if (entropy > 7.2) {
         const isScriptOrBin = HIGH_RISK_EXTS.has(ext) || SCRIPT_CONTAINER_EXTS.has(ext);
         const entropyWeight = isScriptOrBin ? 35 : 20;
@@ -361,8 +409,7 @@ function scanFile(file) {
       }
     }
 
-    // 8. Deep Heuristic Signature Inspection
-    // Scan text representation of sample (up to first 2MB)
+    // 9. Deep Heuristic Signature Inspection
     const sampleLength = Math.min(buffer.length, 2 * 1024 * 1024);
     const sampleString = buffer.toString('utf8', 0, sampleLength);
 
@@ -381,13 +428,14 @@ function scanFile(file) {
       }
     }
 
-    // 9. Normalize Threat Score (0 - 100)
+    // 10. Normalize Threat Score (0 - 100)
     threatScore = Math.min(100, Math.max(0, threatScore));
 
-    // 10. Determine Final Verdict, Risk Level, and Summary
+    // 11. Determine Final Verdict, Risk Level, and Severity
     let status = 'CLEAN';
     let verdict = 'CLEAN / SAFE';
     let riskLevel = 'LOW RISK';
+    let severity = 'LOW';
     let threatAlert = 'Verified Clean Payload';
     let summary = '';
 
@@ -395,18 +443,21 @@ function scanFile(file) {
       status = 'MALICIOUS';
       verdict = 'HIGH RISK / MALICIOUS';
       riskLevel = threatScore >= 80 ? 'CRITICAL RISK' : 'HIGH RISK';
+      severity = threatScore >= 80 ? 'CRITICAL' : 'HIGH';
       threatAlert = 'Critical Threat: Malicious or Disguised Executable Detected!';
       summary = `CRITICAL THREAT: Analyzed file contains confirmed attack patterns, disguised executable headers, or weaponized command cradles. Do NOT open or execute this file.`;
     } else if (threatScore >= 25) {
       status = 'SUSPICIOUS';
       verdict = 'SUSPICIOUS FILE';
       riskLevel = 'MEDIUM RISK';
+      severity = 'MEDIUM';
       threatAlert = 'Caution: Potential risks or unusual script structures detected.';
       summary = `POTENTIAL RISK: File exhibits elevated risk indicators (unrestricted executable extension or atypical scripting commands). Sandbox quarantine recommended before opening.`;
     } else {
       status = 'CLEAN';
       verdict = 'CLEAN / SAFE';
       riskLevel = 'LOW RISK';
+      severity = 'LOW';
       threatAlert = 'Payload Verified Safe & Benign';
       if (isDeclaredSafeMedia) {
         summary = `PAYLOAD VERIFIED CLEAN: Authentic image/media format with verified magic headers. No embedded executable steganography, macros, or exploit cradles detected.`;
@@ -422,9 +473,11 @@ function scanFile(file) {
       targetType: 'file',
       target: originalName,
       threatScore,
+      riskScore: `${threatScore}/100`,
       status,
       verdict,
       riskLevel,
+      severity,
       threatAlert,
       summary,
       indicators,
@@ -438,7 +491,8 @@ function scanFile(file) {
         fileSizeFormatted: formatBytes(fileSize),
         mimeType,
         entropy,
-        extension: ext || 'none'
+        extension: ext || 'none',
+        magicType: magic.type || 'Unknown'
       },
       heuristics,
       mitreAttack: Array.from(new Set(mitreAttack)),

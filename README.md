@@ -1,77 +1,76 @@
-# 🛡️ CyberVigil AI - Advanced Threat Intelligence & Payload Sandbox Hub
-> **BCA Final Year Project | Cybersecurity & Threat Modeling Capstone**  
-> *Full-Stack Threat Intelligence Platform featuring Heuristic URL Analysis, Byte-Entropy Payload Sandboxing, Real-Time Cloud Telemetry with MongoDB Atlas, and a Futuristic Cyber-Command Dashboard.*
+# 🛡️ CyberVigil AI - Enterprise Threat Intelligence & Payload Sandbox Hub
+> **Cybersecurity & Threat Modeling Capstone | Full-Stack Application**  
+> *Next-generation threat intelligence platform featuring Heuristic URL Analysis, Magic-Byte Payload Inspection, Cryptographic Entropy Sandboxing, Smart Password & Credential Lab, Filterable LocalStorage Audit History, and One-Click Downloadable/Printable Security Audit Reports.*
 
 ---
 
 ## 📋 Table of Contents
 1. [Project Overview & Key Highlights](#-project-overview--key-highlights)
-2. [Folder Structure](#-folder-structure)
+2. [Full-Stack Architecture & Folder Structure](#-full-stack-architecture--folder-structure)
 3. [Technology Stack](#-technology-stack)
 4. [Step-by-Step Installation & Setup](#-step-by-step-installation--setup)
 5. [Connecting to MongoDB Atlas (Cloud Database)](#-connecting-to-mongodb-atlas-cloud-database)
 6. [Core Architectural Features](#-core-architectural-features)
-   - [Zero-Friction Access & Trust Banner](#1-zero-friction-access--trust-banner)
-   - [URL Heuristic & Phishing Scanner](#2-url-heuristic--phishing-scanner)
-   - [File & Payload Static Analyzer](#3-file--payload-static-analyzer)
-   - [Real-Time Telemetry & Cloud Audit Trail](#4-real-time-telemetry--cloud-audit-trail)
-   - [Cybersecurity Awareness & Academy](#5-cybersecurity-awareness--academy)
+   - [1. Multi-Vector URL & Phishing Threat Engine](#1-multi-vector-url--phishing-threat-engine)
+   - [2. File & Binary Payload Risk Inspector](#2-file--binary-payload-risk-inspector)
+   - [3. Smart Password & Credential Hardening Lab](#3-smart-password--credential-hardening-lab)
+   - [4. Filterable LocalStorage Scan History](#4-filterable-localstorage-scan-history)
+   - [5. One-Click Downloadable & Printable Security Audit Reports](#5-one-click-downloadable--printable-security-audit-reports)
+   - [6. Cybersecurity Awareness & Defensive Academy](#6-cybersecurity-awareness--defensive-academy)
 7. [REST API Documentation](#-rest-api-documentation)
-8. [🎓 BCA Final Year Project Viva & Presentation Guide](#-bca-final-year-project-viva--presentation-guide)
+8. [Vercel Serverless & Production Deployment](#-vercel-serverless--production-deployment)
+9. [🎓 Project Viva & Presentation Guide](#-project-viva--presentation-guide)
 
 ---
 
 ## 🌟 Project Overview & Key Highlights
 
-**CyberVigil AI** is a next-generation web-based cybersecurity intelligence platform designed to address the surging threat of spearphishing campaigns, credential theft, and weaponized payload scripts.
+**CyberVigil AI** is a high-performance web-based cybersecurity intelligence platform designed to defend against spearphishing campaigns, credential theft, weaponized payloads, and disguised malware.
 
 ### Key Highlights:
-- **Zero-Friction Direct Access:** No mandatory sign-up walls; instant access to enterprise-grade threat scanning tools.
-- **Futuristic 'Cyber-Command' Dark UI:** Engineered with Tailwind CSS, neon cyan/green/crimson accents, interactive SVG gauges, scanlines, and audio synthesizers via Web Audio API.
-- **Dual Heuristic Engines:**
-  - **URL / Phishing Engine:** Detects homograph punycode attacks (`xn--`), brand impersonation, high-abuse TLDs, IP literal targets, algorithmic domain fluxing (DGA), and bait keywords.
-  - **File Payload Analyzer:** Computes cryptographic hashes (MD5, SHA-1, SHA-256), calculates **Shannon Byte Entropy (0.0 - 8.0)** to detect packed/encrypted malware, spots masqueraded double extensions (`.pdf.exe`), and matches PowerShell download cradles, process hollowing, and ransomware shadow-copy deletion signatures.
-- **Cloud Database (MongoDB Atlas) with Zero-Downtime Fallback:** Synchronizes all audit logs with cloud MongoDB Atlas while maintaining a resilient in-memory fallback engine so the app **never crashes** if cloud connectivity is interrupted during an evaluation.
+- **Zero-Friction Direct Access:** Instant access to enterprise-grade threat scanning tools without forced account creation or login walls.
+- **Futuristic 'Cyber-Command' Dark UI:** Engineered with Tailwind CSS, neon cyan/emerald/crimson accents, SVG threat score gauges, scanline HUD animations, and Web Audio API threat chirps.
+- **Deep Multi-Vector Heuristic Intelligence:**
+  - **URL & Phishing Engine:** Damerau-Levenshtein typosquatting detection, Cyrillic/Greek homoglyph normalization, brand impersonation auditing, high-abuse TLD flagging, raw IP target interception, and open redirect parameters analysis.
+  - **File Payload Analyzer:** Binary magic byte header checks (PE, ELF, Mach-O, PDF, ZIP, Office), MIME mismatch detection, Unicode Right-to-Left Override (`\u202E`) interception, double extensions (`.pdf.exe`), and **Shannon Byte Entropy ($0.0 - 8.0$)** to identify packed/encrypted malware.
+- **Smart Password Lab:** Combines real-time combinatorial entropy calculation ($L \times \log_2(N)$), brute-force crack-time metrics, common breach list checks, and a one-click strong password and Diceware passphrase generator.
+- **Filterable LocalStorage Scan History:** Complete audit trail stored privately inside browser LocalStorage with real-time text search, type filters (URLs vs. Files), and severity filters (Critical, Suspicious, Clean).
+- **One-Click Security Audit Reports:** Instant download of comprehensive JSON audit telemetry and high-contrast printable/PDF-ready executive summaries for live demonstration.
 - **MITRE ATT&CK® Framework Mapping:** Automatically tags threats with formal industry adversary techniques (e.g. `T1566.002`, `T1036.007`, `T1059.001`, `T1027`).
+- **Resilient Cloud Persistence:** Dual-mode persistence syncing with MongoDB Atlas while providing a zero-downtime in-memory fallback engine.
 
 ---
 
-## 📁 Folder Structure
+## 📁 Full-Stack Architecture & Folder Structure
 
 ```
 CyberVigil AI/
 ├── config/
 │   └── db.js                 # MongoDB Atlas cloud connection & graceful in-memory fallback
 ├── models/
-│   └── ScanLog.js            # Mongoose schema + transparent database abstraction layer
+│   └── ScanLog.js            # Mongoose schema + transparent in-memory database abstraction
 ├── routes/
-│   └── scanRoutes.js         # Express REST API routes for URL, File, History, and Stats
+│   └── scanRoutes.js         # Express REST API routes for URL, File, Password, Telemetry, and History
 ├── services/
-│   ├── urlScanner.js         # Advanced URL heuristic scanner, entropy, brand checks
-│   └── fileScanner.js        # Payload byte analyzer, Shannon entropy, signature matching
+│   ├── urlScanner.js         # Advanced URL heuristic scanner (Typosquatting, Homoglyphs, TLDs, IP targets)
+│   ├── fileScanner.js        # Payload byte analyzer (Magic bytes, Shannon entropy, exploit signatures, RLO)
+│   └── passwordScanner.js    # Password entropy calculator, crack-time estimator, and passphrase generator
 ├── public/
 │   ├── css/
-│   │   └── style.css         # Futuristic cyber-command theme, radar sweeps & glow effects
+│   │   └── style.css         # Futuristic cyber-command theme, radar sweeps, print styles & glow effects
 │   ├── js/
-│   │   └── app.js            # Frontend logic, Web Audio synthesizer & multi-page handlers
-│   ├── index.html            # Page 1: Landing & Welcome Page (/)
-│   ├── scanner.html          # Page 2: Threat Scanner Console (/scanner)
-│   ├── official-links.html   # Page 3: Official Test Links Hub (/official-links)
-│   ├── session-history.html  # Page 4: Temporary Session Scan History (/session-history)
-│   └── security-academy.html # Page 5: Defensive Intelligence Security Academy (/security-academy)
+│   │   └── app.js            # Frontend orchestrator, API clients, LocalStorage history, and report exports
+│   ├── index.html            # Welcome landing page (/)
+│   ├── dashboard.html        # Core Threat Scanner & Password Lab Dashboard (/dashboard)
+│   ├── official-links.html   # Pre-registered authentic reputation baseline links (/official-links)
+│   ├── session-history.html  # Searchable & filterable local audit scan records (/session-history)
+│   ├── security-academy.html # Defensive intelligence & cyber safety academy (/security-academy)
+│   └── scanner.html          # Clean alias redirect to /dashboard
 ├── .env                      # Active environment configuration
 ├── .env.example              # Template configuration
-├── package.json              # Project metadata and dependencies
-├── server.js                 # Express server bootstrap, multi-page view routes & middleware
-└── README.md                 # Complete project documentation and viva preparation guide
-```
-│   │   └── app.js            # Frontend logic, Web Audio synthesizer, live gauges, toast alerts
-│   └── index.html            # Single Page Application (Hero, Scanners, Audit Trail, Academy)
-├── .env                      # Active environment configuration
-├── .env.example              # Template configuration
-├── package.json              # Project metadata and dependencies
-├── server.js                 # Express server bootstrap, middleware, and health probes
-└── README.md                 # Complete project documentation and viva preparation guide
+├── package.json              # Project dependencies, scripts, and engine specifications
+├── server.js                 # Express server bootstrap, multi-page router, and Vercel serverless export
+└── README.md                 # Complete architectural documentation and viva presentation guide
 ```
 
 ---
@@ -80,11 +79,13 @@ CyberVigil AI/
 
 | Layer | Technologies Used |
 |---|---|
-| **Frontend** | HTML5, Tailwind CSS, FontAwesome 6, Google Fonts (Orbitron & JetBrains Mono), Web Audio API |
-| **Backend** | Node.js, Express.js, Multer (streaming memory buffer uploads) |
-| **Security & Middleware** | Helmet, CORS, Morgan |
-| **Database** | MongoDB Atlas (Cloud NoSQL) via Mongoose (with auto in-memory fallback) |
-| **Cryptography & Algorithms** | Node Crypto (MD5, SHA-1, SHA-256), Shannon Entropy Formula ($H(X) = -\sum P(x) \log_2 P(x)$), MITRE ATT&CK Taxonomy |
+| **Frontend UI** | HTML5, Tailwind CSS, FontAwesome 6, Google Fonts (Orbitron & JetBrains Mono), Responsive Viewports |
+| **Client Audio & Visuals** | Web Audio API (real-time synthesizer alerts), HTML5 Canvas, SVG animated circular gauges |
+| **Backend & APIs** | Node.js (v18+), Express.js, Multer (memory buffer upload sandboxing) |
+| **Security & Middleware** | Helmet HTTP headers, Cross-Origin Resource Sharing (CORS), Morgan logger |
+| **Database & Persistence** | MongoDB Atlas via Mongoose with transparent in-memory repository fallback + Client LocalStorage |
+| **Algorithms & Cryptography** | Node Crypto (MD5, SHA-1, SHA-256), Shannon Entropy ($H(X) = -\sum P(x) \log_2 P(x)$), Damerau-Levenshtein Distance |
+| **Frameworks & Taxonomy** | MITRE ATT&CK® Enterprise Matrix, Diceware Cryptographic Passphrase Logic |
 
 ---
 
@@ -130,7 +131,7 @@ http://localhost:5000
 
 ## ☁️ Connecting to MongoDB Atlas (Cloud Database)
 
-CyberVigil AI is built to connect to a free MongoDB Atlas cloud cluster:
+CyberVigil AI connects to any MongoDB Atlas cloud database cluster:
 
 1. Go to [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) and sign in or create a free account.
 2. Create a free **M0 Shared Cluster**.
@@ -146,51 +147,55 @@ CyberVigil AI is built to connect to a free MongoDB Atlas cloud cluster:
    ✓ [MongoDB Atlas] Connected securely to host: cluster0-shard-00-00.abcde.mongodb.net
    ```
 
-> **Note for Evaluators:** If `MONGODB_URI` contains placeholder values or is left unset, CyberVigil AI automatically activates its **High-Performance Resilient In-Memory Engine**. All scan logging, audit trails, and statistics work seamlessly out of the box with zero runtime errors!
+> **Zero-Downtime Guarantee:** If `MONGODB_URI` contains placeholder values or is left unset, CyberVigil AI automatically activates its **High-Performance Resilient In-Memory Engine**. All scan logging, audit trails, and statistics work seamlessly out of the box with zero runtime errors!
 
 ---
 
 ## 🎯 Core Architectural Features
 
-### 1. Zero-Friction Access & Trust Banner
-- Users land directly onto the Cyber-Command Console without forced registration.
-- Prominently showcases the **"100% Trusted & Secure Threat Intelligence Hub"** badge with live DEFCON status, pulse animations, and real-time security telemetry.
+### 1. Multi-Vector URL & Phishing Threat Engine
+- **Target Normalization:** Strips deceptive prefixes, detects double slashes, and resolves URL ports and schemes.
+- **Brand Impersonation & Typosquatting:** Evaluates mathematical Damerau-Levenshtein distances and homoglyphs against protected global brands (e.g., Google, PayPal, Amazon, Microsoft, Netflix, Apple, Binance, Steam, SBI, Flipkart).
+- **Shannon Entropy Analysis:** Computes domain and path character entropy to detect Domain Generation Algorithms (DGA).
+- **High-Abuse TLD Auditing:** Flags disposable or high-spam top-level domains (`.xyz`, `.top`, `.tk`, `.click`, `.buzz`, `.cfd`, `.rest`, `.icu`).
+- **IP Target Detection:** Flags raw IPv4, IPv6, octal, hex, and DWORD addresses used to bypass DNS domain blocking.
+- **Explainable Findings:** Generates a 0–100 Threat Score, Severity Badge (LOW, MEDIUM, HIGH, CRITICAL), and step-by-step heuristic rule breakdown.
 
-### 2. URL Heuristic & Phishing Scanner
-- **Target Normalization:** Parses complex URL schemes, ports, and paths.
-- **Brand Impersonation Detection:** Flags unauthorized usage of high-value brands (PayPal, Microsoft, Apple, Google, Chase Bank, Netflix, Binance, Steam, etc.).
-- **Shannon Entropy Analysis:** Computes domain and path entropy to catch Domain Generation Algorithms (DGA).
-- **Abuse TLD Auditing:** Identifies high-risk disposable TLDs (`.xyz`, `.top`, `.tk`, `.click`, `.buzz`, etc.).
-- **IP-Literal Detection:** Flags raw IPv4/IPv6 addresses used to bypass DNS domain blocking.
-- **Punycode / Homograph Attack Detection:** Alerts on internationalized character spoofing (`xn--`).
-- **Action Triggers:** Flags urgent social engineering keywords (`verify`, `suspend`, `wallet`, `kyc`, `password-reset`).
+### 2. File & Binary Payload Risk Inspector
+- **Memory Buffer Sandboxing:** Files up to 25MB are inspected directly in RAM (`multer.memoryStorage()`) without writing untrusted binaries to the server's hard drive.
+- **Magic Byte Identification:** Inspects header signatures for Windows PE (`MZ`), Linux ELF, macOS Mach-O, OLE2 compounds, PDF documents, and archives.
+- **MIME & Extension Mismatch:** Detects executables disguised as images or documents (e.g., an EXE file renamed to `report.png`).
+- **Spearphishing Masquerade Defense:** Intercepts Unicode Right-to-Left Override (`\u202E`) tricks and double extensions (`invoice.pdf.exe`).
+- **Byte Shannon Entropy (0.0 to 8.0):** Quantifies binary randomness to expose packed malware (UPX), encrypted shellcodes, and ransomware payloads.
+- **Exploit & Script Signatures:** Identifies PowerShell download cradles, process injection APIs (`VirtualAlloc`, `CreateRemoteThread`), and volume shadow-copy deletion commands (`vssadmin delete shadows`).
 
-### 3. File & Payload Static Analyzer
-- **Drag-and-Drop / Browse Interface:** Upload files up to 25MB directly into memory for sandbox inspection.
-- **Safe Simulated Test Vectors:** Included buttons allow evaluators to instantly test clean vs malicious payloads without needing actual virus files!
-- **Cryptographic Signatures:** Generates MD5, SHA-1, and SHA-256 hashes with one-click clipboard copying.
-- **Byte Shannon Entropy (0.0 to 8.0):** Detects cryptographic packing (e.g. UPX), encrypted secondary shellcodes, and ransomware blobs.
-- **Double Extension Detection:** Intercepts classic spearphishing vectors like `invoice.pdf.exe` or `report.docx.bat`.
-- **Deep Signature Matching:** Detects PowerShell download cradles, Windows process injection APIs (`VirtualAlloc`, `CreateRemoteThread`), anti-debugging tricks, and ransomware shadow-copy deletion (`vssadmin delete shadows`).
+### 3. Smart Password & Credential Hardening Lab
+- **Real-Time Entropy Metrics:** Calculates bit entropy ($L \times \log_2(N)$) and brute-force crack-time estimates based on GPU cluster capabilities ($10^{11}$ guesses/sec).
+- **Breach Pattern & Predictability Checks:** Scans against known breached password corpuses, sequential keyboard walks (`qwerty`, `123456`), and dictionary patterns.
+- **One-Click Credential Generator:** Generates **16-Character High-Entropy**, **4-Word Diceware Passphrases** (e.g. `orbital-falcon-cipher-vertex-42`), or **20-Character Military Grade** credentials with one-click clipboard copying.
+- **Cyber Hygiene Guidelines:** Clear advice on passphrases, length vs. complexity, credential compartmentalization, and 2FA.
 
-### 4. Real-Time Telemetry & Cloud Audit Trail
-- Synchronous persistence to MongoDB Atlas.
-- Live feed displays target, timestamp, threat score, and verdict.
-- **JSON Export:** Download full telemetry logs for SOC reporting and academic documentation.
+### 4. Filterable LocalStorage Scan History
+- **Client-Side Persistence (`cybervigil_scan_history_v2`):** Stores scan history securely in the browser's LocalStorage, maintaining privacy across browser reloads without server tracking.
+- **Real-Time Search & Filtering:** Filter records by keyword search (URL, domain, filename, risk), target type (All, URLs, Files), and severity verdict (Critical, Suspicious, Clean).
+- **One-Click Actions:** Export full history as JSON, purge local records, or re-scan any historical target directly.
 
-### 5. Cybersecurity Awareness & Academy
-- **How to Identify Phishing Links:** Anatomy breakdown of deceptive URLs.
-- **Common Email & Social Engineering Scams:** Spearphishing, BEC, and urgent scareware analysis.
-- **Password Safety Matrix:** Password hygiene and multi-factor authentication principles.
-- **Interactive Password Entropy Calculator:** Live client-side calculation of bits of entropy ($L \times \log_2(N)$) and brute-force time estimates.
-- **Incident Response Checklist:** Practical step-by-step containment protocol.
+### 5. One-Click Downloadable & Printable Security Audit Reports
+- **JSON Security Audit (`#download-json-btn`):** Generates and downloads a structured, machine-readable JSON security report containing target specifications, threat scores, cryptographic hashes, heuristic matrix, MITRE ATT&CK techniques, and SOC remediation protocols.
+- **Printable / PDF Executive Report (`#print-report-btn`):** Renders a high-contrast executive summary and opens the print dialog for immediate physical printing or "Save as PDF".
+- **Visual Capture (`#download-pdf-btn`, `#download-jpg-btn`):** High-resolution rasterized capture of the threat verdict card.
+
+### 6. Cybersecurity Awareness & Defensive Academy
+- **Phishing Anatomy Breakdown:** Visual guide on spotting subdomain tricks, typosquatting, and deceptive login portals.
+- **Social Engineering Defense:** Guidance on spearphishing, business email compromise (BEC), and fake invoice payloads.
+- **SOC Incident Mitigation Protocols:** Step-by-step containment procedures for compromised endpoints and leaked credentials.
 
 ---
 
 ## 📡 REST API Documentation
 
-### 1. Scan URL
-- **Endpoint:** `POST /api/scan/url`
+### 1. Scan URL Target
+- **Endpoint:** `POST /api/scan/url` (or `POST /api/analyze/url`)
 - **Headers:** `Content-Type: application/json`
 - **Request Body:**
   ```json
@@ -207,41 +212,103 @@ CyberVigil AI is built to connect to a free MongoDB Atlas cloud cluster:
     "threatScore": 100,
     "status": "MALICIOUS",
     "riskLevel": "CRITICAL",
+    "verdict": "CRITICAL THREAT / PHISHING",
     "summary": "CRITICAL THREAT DETECTED: This URL exhibits severe indicators...",
     "indicators": {
       "clean": ["Valid DNS FQDN Addressing"],
-      "suspicious": ["Unencrypted Transport", "High Hostname Entropy"],
+      "suspicious": ["Unencrypted HTTP Scheme", "High Hostname Entropy"],
       "malicious": ["Brand Impersonation Target: PayPal"]
     },
     "hashes": {
+      "md5": "...",
+      "sha1": "...",
       "sha256": "9b71d224bd62f3785d96d46ad3ea3d73319bfbc2890caadae2dff72519673ca72"
     },
-    "heuristics": [...],
+    "heuristics": [
+      {
+        "category": "Brand Protection",
+        "name": "Target Impersonation",
+        "status": "FAIL",
+        "description": "Unauthorized reference to PayPal in host or path."
+      }
+    ],
     "mitreAttack": ["T1036.007 - Masquerading", "T1566.002 - Spearphishing Link"]
   }
   ```
 
 ### 2. Scan File Payload
-- **Endpoint:** `POST /api/scan/file`
+- **Endpoint:** `POST /api/scan/file` (or `POST /api/analyze/file`)
 - **Headers:** `multipart/form-data`
-- **Body:** `payload` (File stream, max 25MB)
-- **Response:** Returns threat score, entropy ($0.0 - 8.0$), MD5, SHA-1, SHA-256 hashes, and matched exploit signatures.
+- **Body:** `payload` (File binary, max 25MB)
+- **Response:** Returns threat score (0–100), risk level, Shannon byte entropy, MIME identification, cryptographic hashes, and matched exploit signatures.
 
-### 3. Get Recent Scans History
+### 3. Analyze Password Strength & Entropy
+- **Endpoint:** `POST /api/password/analyze`
+- **Headers:** `Content-Type: application/json`
+- **Request Body:**
+  ```json
+  {
+    "password": "SolarFalcon#2026!"
+  }
+  ```
+- **Response:**
+  ```json
+  {
+    "success": true,
+    "analysis": {
+      "score": 90,
+      "strength": "Very Strong",
+      "severity": "LOW",
+      "entropy": 87,
+      "crackTimeDisplay": "Centuries (Mathematically Unbreakable)",
+      "characterCount": 17,
+      "characterPoolSize": 95,
+      "findings": [...],
+      "suggestions": [...]
+    }
+  }
+  ```
+
+### 4. Generate Strong Password or Passphrase
+- **Endpoint:** `GET /api/password/generate?type=complex&length=16`
+- **Query Parameters:** `type` (`complex`, `passphrase`, `ultra`), `length` (8–64), `words` (3–8)
+- **Response:**
+  ```json
+  {
+    "success": true,
+    "type": "complex",
+    "password": "^3yYN8?pyAP#*@pY9D",
+    "length": 16,
+    "entropy": 105,
+    "crackTimeDisplay": "Centuries"
+  }
+  ```
+
+### 5. Get Real-Time Threat Telemetry
+- **Endpoint:** `GET /api/telemetry`
+- **Response:** Returns active threat vector counts, engine version, and operational status.
+
+### 6. Get Historical Scans
 - **Endpoint:** `GET /api/scans/history?limit=25`
-- **Response:** Array of historical scan objects stored in MongoDB Atlas.
+- **Response:** Array of historical scan logs.
 
-### 4. Get Telemetry Statistics
-- **Endpoint:** `GET /api/scans/stats`
-- **Response:** Counters for total scans, threats neutralized, clean targets, and cloud DB status.
-
-### 5. Health Probe
+### 7. Engine Health Probe
 - **Endpoint:** `GET /api/health`
-- **Response:** Engine status and database connection details.
+- **Response:** Service operational status, uptime, and database connection state.
 
 ---
 
-## 🎓 BCA Final Year Project Viva & Presentation Guide
+## 🌐 Vercel Serverless & Production Deployment
+
+`server.js` exports the configured Express application via `module.exports = app;`, making CyberVigil AI 100% compatible with Vercel Serverless Functions and traditional Node.js process managers (PM2, Docker, systemd) without modification:
+
+1. Push your repository to GitHub.
+2. Import the repository in [Vercel](https://vercel.com).
+3. The serverless router automatically detects `server.js` and serves all API routes and public static files seamlessly.
+
+---
+
+## 🎓 Project Viva & Presentation Guide
 
 ### 1. Project Title & Problem Statement
 - **Title:** *CyberVigil AI: An Intelligent Multi-Vector Threat Intelligence & Payload Sandbox Engine.*
@@ -279,6 +346,4 @@ CyberVigil AI is built to connect to a free MongoDB Atlas cloud cluster:
 
 ---
 
-### 🛡️ Developed for Academic Excellence & Practical Cyber Defense
-*CyberVigil AI — BCA Final Year Project 2026.*
-
+### 🛡️ CyberVigil AI — Enterprise Threat Intelligence Network © 2026

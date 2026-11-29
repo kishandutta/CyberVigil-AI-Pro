@@ -37,6 +37,7 @@ app.get('/api/health', (req, res) => {
   res.json({
     status: 'ONLINE',
     system: 'CyberVigil AI Threat Engine',
+    version: '2.5.0',
     timestamp: new Date().toISOString(),
     database: getDBStatus()
   });
@@ -137,5 +138,9 @@ const startServer = async () => {
   }
 };
 
-startServer();
+// Start listening if run directly (node server.js), and export app for Vercel serverless deployment
+if (require.main === module) {
+  startServer();
+}
 
+module.exports = app;

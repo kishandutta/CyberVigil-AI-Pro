@@ -3,6 +3,7 @@ const router = express.Router();
 const multer = require('multer');
 const { scanUrl } = require('../services/urlScanner');
 const { scanFile } = require('../services/fileScanner');
+const { analyzePassword, generateStrongPassword } = require('../services/passwordScanner');
 const ScanRepository = require('../models/ScanLog');
 const { getDBStatus } = require('../config/db');
 
@@ -14,13 +15,10 @@ const upload = multer({
   }
 });
 
-/**
- * @route   POST /api/scan/url
- * @desc    Analyze a suspicious URL with heuristics & domain reputation
- */
-router.post('/scan/url', async (req, res) => {
+// Common URL analysis handler
+async function handleUrlAnalysis(req, res) {
   try {
-    const { url } = req.body;
+    const url = req.body.url || req.query.url;
     if (!url || typeof url !== 'string' || url.trim().length === 0) {
       return res.status(400).json({
         success: false,
@@ -62,13 +60,10 @@ router.post('/scan/url', async (req, res) => {
       error: 'Internal Threat Engine Exception: ' + error.message
     });
   }
-});
+}
 
-/**
- * @route   POST /api/scan/file
- * @desc    Upload & analyze a file payload (scripts, binaries, docs, zips)
- */
-router.post('/scan/file', upload.single('payload'), async (req, res) => {
+// Common File analysis handler
+async function handleFileAnalysis(req, res) {
   try {
     if (!req.file) {
       return res.status(400).json({
@@ -109,6 +104,71 @@ router.post('/scan/file', upload.single('payload'), async (req, res) => {
     return res.status(500).json({
       success: false,
       error: 'Payload Analysis Engine Exception: ' + error.message
+    });
+  }
+}
+
+// Common Password analysis handler
+function handlePasswordAnalysis(req, res) {
+  try {
+    const password = req.body.password || req.query.password;
+    if (typeof password !== 'string' || password.length === 0) {
+      return res.status(400).json({
+        success: false,
+        error: 'Please provide a non-empty password string to analyze.'
+      });
+    }
+
+    const result = analyzePassword(password);
+    return res.status(200).json(result);
+  } catch (error) {
+    console.error('Password Analysis Controller Error:', error);
+    return res.status(500).json({
+      success: false,
+      error: 'Password Hardening Lab Exception: ' + error.message
+    });
+  }
+}
+
+/**
+ * @route   POST /api/scan/url
+ * @route   POST /api/analyze/url
+ * @desc    Analyze a suspicious URL with heuristics, typosquatting & domain reputation
+ */
+router.post('/scan/url', handleUrlAnalysis);
+router.post('/analyze/url', handleUrlAnalysis);
+
+/**
+ * @route   POST /api/scan/file
+ * @route   POST /api/analyze/file
+ * @desc    Upload & analyze a file payload (scripts, binaries, docs, zips)
+ */
+router.post('/scan/file', upload.single('payload'), handleFileAnalysis);
+router.post('/analyze/file', upload.single('payload'), handleFileAnalysis);
+
+/**
+ * @route   POST /api/password/analyze
+ * @route   POST /api/scan/password
+ * @route   POST /api/analyze/password
+ * @desc    Analyze password entropy, crack time, breach predictability & hardening advice
+ */
+router.post('/password/analyze', handlePasswordAnalysis);
+router.post('/scan/password', handlePasswordAnalysis);
+router.post('/analyze/password', handlePasswordAnalysis);
+
+/**
+ * @route   GET /api/password/generate
+ * @desc    Generate strong cryptographically secure password or multi-word passphrase
+ */
+router.get('/password/generate', (req, res) => {
+  try {
+    const result = generateStrongPassword(req.query);
+    return res.json(result);
+  } catch (error) {
+    console.error('Password Generator Error:', error);
+    return res.status(500).json({
+      success: false,
+      error: 'Failed to generate strong password: ' + error.message
     });
   }
 });
@@ -186,5 +246,34 @@ router.delete('/scans/clear', async (req, res) => {
   }
 });
 
-module.exports = router;
+/**
+ * @route   GET /api/telemetry
+ * @desc    Executive overview of threat engine capabilities, active rules & status
+ */
+router.get('/telemetry', (req, res) => {
+  res.json({
+    success: true,
+    engine: 'CyberVigil AI Multi-Vector Threat Intelligence Engine',
+    version: '2.5.0 Enterprise',
+    vectors: [
+      'Mathematical Damerau-Levenshtein Typosquatting Analysis',
+      'IP Hostname Literal (Dotted, Hex, Octal, DWORD) Detection',
+      'High-Abuse Disposable TLD & DGA Shannon Entropy Scrutiny',
+      'Binary Magic Bytes (PE, ELF, Mach-O, OLE2, Archive) Inspection',
+      'Double Extension & Unicode Right-to-Left Override (RLO) Checks',
+      'Real-Time Password Combinatorial Entropy & Crack-Time Estimator'
+    ],
+    supportedEndpoints: {
+      urlScan: 'POST /api/scan/url',
+      fileScan: 'POST /api/scan/file',
+      passwordAnalyze: 'POST /api/password/analyze',
+      passwordGenerate: 'GET /api/password/generate',
+      telemetryHistory: 'GET /api/scans/history',
+      telemetryStats: 'GET /api/scans/stats'
+    },
+    database: getDBStatus(),
+    timestamp: new Date().toISOString()
+  });
+});
 
+module.exports = router;
