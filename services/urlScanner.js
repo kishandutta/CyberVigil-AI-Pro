@@ -234,7 +234,8 @@ function detectIpAddress(hostname) {
  * @param {string} rawUrl
  * @returns {object} Threat analysis breakdown
  */
-function scanUrl(rawUrl) {
+function scanUrl(rawUrl, options = {}) {
+  const scanMode = (options.mode || 'quick').toUpperCase();
   let urlStr = rawUrl ? rawUrl.trim() : '';
   if (!urlStr.startsWith('http://') && !urlStr.startsWith('https://')) {
     urlStr = 'http://' + urlStr;
@@ -675,6 +676,7 @@ function scanUrl(rawUrl) {
     riskLevel,
     severity,
     threatAlert,
+    scanMode,
     summary,
     indicators,
     hashes: {

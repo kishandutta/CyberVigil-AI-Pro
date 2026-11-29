@@ -1,6 +1,9 @@
 const express = require('express');
 const router = express.Router();
 const multer = require('multer');
+const dns = require('dns').promises;
+const tls = require('tls');
+const net = require('net');
 const { scanUrl } = require('../services/urlScanner');
 const { scanFile } = require('../services/fileScanner');
 const { analyzePassword, generateStrongPassword } = require('../services/passwordScanner');
@@ -26,7 +29,8 @@ async function handleUrlAnalysis(req, res) {
       });
     }
 
-    const scanResult = scanUrl(url);
+    const mode = req.body.mode || req.query.mode || 'quick';
+    const scanResult = scanUrl(url, { mode });
     if (!scanResult.success) {
       return res.status(400).json(scanResult);
     }
@@ -274,6 +278,150 @@ router.get('/telemetry', (req, res) => {
     database: getDBStatus(),
     timestamp: new Date().toISOString()
   });
+});
+
+/**
+ * @route   POST /api/tools/dns
+ * @desc    DNS Record Resolution Tool (A, AAAA, MX, TXT)
+ */
+router.post('/tools/dns', async (req, res) => {
+  try {
+    let domain = req.body.domain || req.query.domain || '';
+    domain = domain.trim().replace(/^https?:\/\//i, '').split('/')[0].split(':')[0];
+    if (!domain) {
+      return res.status(400).json({ success: false, error: 'Please provide a valid domain name.' });
+    }
+
+    const records = { domain, a: [], aaaa: [], mx: [], txt: [] };
+    
+    try {
+      const addresses = await dns.lookup(domain, { all: true });
+      records.a = addresses.filter(a => a.family === 4).map(a => a.address);
+      records.aaaa = addresses.filter(a => a.family === 6).map(a => a.address);
+    } catch (e) {}
+
+    try {
+      records.mx = await dns.resolveMx(domain);
+    } catch (e) {}
+
+    try {
+      records.txt = (await dns.resolveTxt(domain)).map(t => t.join(' '));
+    } catch (e) {}
+
+    return res.json({
+      success: true,
+      domain,
+      records,
+      resolvedAt: new Date().toISOString()
+    });
+  } catch (error) {
+    return res.status(500).json({ success: false, error: 'DNS resolution error: ' + error.message });
+  }
+});
+
+/**
+ * @route   POST /api/tools/ssl
+ * @desc    SSL/TLS Certificate Inspection Tool
+ */
+router.post('/tools/ssl', async (req, res) => {
+  let domain = req.body.domain || req.query.domain || '';
+  domain = domain.trim().replace(/^https?:\/\//i, '').split('/')[0].split(':')[0];
+  if (!domain) {
+    return res.status(400).json({ success: false, error: 'Please provide a valid domain name.' });
+  }
+
+  const timeoutMs = 6000;
+  return new Promise((resolve) => {
+    let responded = false;
+    const socket = tls.connect(443, domain, { servername: domain, timeout: timeoutMs }, () => {
+      const cert = socket.getPeerCertificate();
+      socket.end();
+      if (responded) return;
+      responded = true;
+
+      if (!cert || Object.keys(cert).length === 0) {
+        return resolve(res.json({ success: false, error: 'No SSL/TLS certificate returned by host.' }));
+      }
+
+      const validTo = new Date(cert.valid_to);
+      const daysRemaining = Math.round((validTo - Date.now()) / (1000 * 60 * 60 * 24));
+      return resolve(res.json({
+        success: true,
+        domain,
+        subject: cert.subject ? (cert.subject.CN || cert.subject.O || domain) : domain,
+        issuer: cert.issuer ? (cert.issuer.O || cert.issuer.CN || 'Unknown') : 'Unknown',
+        validFrom: cert.valid_from,
+        validTo: cert.valid_to,
+        daysRemaining,
+        fingerprint256: cert.fingerprint256,
+        isExpired: daysRemaining <= 0,
+        inspectedAt: new Date().toISOString()
+      }));
+    });
+
+    socket.on('error', (err) => {
+      if (responded) return;
+      responded = true;
+      return resolve(res.json({ success: false, error: 'SSL inspection error: ' + err.message }));
+    });
+
+    socket.on('timeout', () => {
+      socket.destroy();
+      if (responded) return;
+      responded = true;
+      return resolve(res.json({ success: false, error: 'SSL connection timed out.' }));
+    });
+  });
+});
+
+/**
+ * @route   POST /api/tools/ip
+ * @desc    IP Address Inspection & Reverse DNS Tool
+ */
+router.post('/tools/ip', async (req, res) => {
+  try {
+    let ip = req.body.ip || req.query.ip || '';
+    ip = ip.trim();
+    if (!ip) {
+      return res.status(400).json({ success: false, error: 'Please provide an IP address.' });
+    }
+
+    const isV4 = net.isIPv4(ip);
+    const isV6 = net.isIPv6(ip);
+    if (!isV4 && !isV6) {
+      return res.status(400).json({ success: false, error: 'Invalid IPv4 or IPv6 address format.' });
+    }
+
+    let isPrivate = false;
+    let isLoopback = false;
+    if (isV4) {
+      const parts = ip.split('.').map(Number);
+      if (parts[0] === 10 || (parts[0] === 172 && parts[1] >= 16 && parts[1] <= 31) || (parts[0] === 192 && parts[1] === 168)) {
+        isPrivate = true;
+      }
+      if (parts[0] === 127) isLoopback = true;
+    } else {
+      if (ip === '::1' || ip.startsWith('fe80:')) isLoopback = true;
+    }
+
+    let reverseDns = [];
+    try {
+      reverseDns = await dns.reverse(ip);
+    } catch (e) {}
+
+    return res.json({
+      success: true,
+      ip,
+      version: isV4 ? 'IPv4' : 'IPv6',
+      type: isLoopback ? 'Loopback / Local' : isPrivate ? 'Private RFC1918' : 'Public Internet',
+      isPrivate,
+      isLoopback,
+      reverseDns,
+      inspectedAt: new Date().toISOString()
+    });
+  } catch (error) {
+    return res.status(500).json({ success: false, error: 'IP lookup error: ' + error.message });
+  }
 });
 
 module.exports = router;

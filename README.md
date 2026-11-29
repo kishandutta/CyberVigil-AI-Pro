@@ -12,11 +12,13 @@
 5. [Connecting to MongoDB Atlas (Cloud Database)](#-connecting-to-mongodb-atlas-cloud-database)
 6. [Core Architectural Features](#-core-architectural-features)
    - [1. Multi-Vector URL & Phishing Threat Engine](#1-multi-vector-url--phishing-threat-engine)
-   - [2. File & Binary Payload Risk Inspector](#2-file--binary-payload-risk-inspector)
-   - [3. Smart Password & Credential Hardening Lab](#3-smart-password--credential-hardening-lab)
-   - [4. Filterable LocalStorage Scan History](#4-filterable-localstorage-scan-history)
-   - [5. One-Click Downloadable & Printable Security Audit Reports](#5-one-click-downloadable--printable-security-audit-reports)
-   - [6. Cybersecurity Awareness & Defensive Academy](#6-cybersecurity-awareness--defensive-academy)
+   - [2. Detailed Scan Details & Systematic Checklist](#2-detailed-scan-details--systematic-checklist)
+   - [3. Security & Content Tool Suite (12 Modules)](#3-security--content-tool-suite-12-modules)
+   - [4. File & Binary Payload Risk Inspector](#4-file--binary-payload-risk-inspector)
+   - [5. Smart Password & Credential Hardening Lab](#5-smart-password--credential-hardening-lab)
+   - [6. Filterable LocalStorage Scan History](#6-filterable-localstorage-scan-history)
+   - [7. One-Click Downloadable & Printable Security Audit Reports](#7-one-click-downloadable--printable-security-audit-reports)
+   - [8. Cybersecurity Awareness & Defensive Academy](#8-cybersecurity-awareness--defensive-academy)
 7. [REST API Documentation](#-rest-api-documentation)
 8. [Vercel Serverless & Production Deployment](#-vercel-serverless--production-deployment)
 9. [🎓 Project Viva & Presentation Guide](#-project-viva--presentation-guide)
@@ -31,8 +33,11 @@
 - **Zero-Friction Direct Access:** Instant access to enterprise-grade threat scanning tools without forced account creation or login walls.
 - **Futuristic 'Cyber-Command' Dark UI:** Engineered with Tailwind CSS, neon cyan/emerald/crimson accents, SVG threat score gauges, scanline HUD animations, and Web Audio API threat chirps.
 - **Deep Multi-Vector Heuristic Intelligence:**
-  - **URL & Phishing Engine:** Damerau-Levenshtein typosquatting detection, Cyrillic/Greek homoglyph normalization, brand impersonation auditing, high-abuse TLD flagging, raw IP target interception, and open redirect parameters analysis.
+  - **URL & Phishing Engine:** Quick Scan vs. Complete Scan depth modes, Damerau-Levenshtein typosquatting detection, Cyrillic/Greek homoglyph normalization, brand impersonation auditing, high-abuse TLD flagging, raw IP target interception, and open redirect parameters analysis.
   - **File Payload Analyzer:** Binary magic byte header checks (PE, ELF, Mach-O, PDF, ZIP, Office), MIME mismatch detection, Unicode Right-to-Left Override (`\u202E`) interception, double extensions (`.pdf.exe`), and **Shannon Byte Entropy ($0.0 - 8.0$)** to identify packed/encrypted malware.
+- **Step-by-Step Security Checklist:** Evaluates 8 systematic security layers (Transport/SSL, Canonical Host, Typosquatting, TLD Reputation, IP Concealment, Shannon Entropy, Query Traps, MITRE Mapping) with live status badges (`PASSED`, `WARNING`, `FLAGGED`).
+- **Matched Risk Reasons & Root Causes:** Explainable findings explaining *why* a link or file triggered suspicion with rule names, root-cause rationale, and SOC remediation actions, or a verified clean clearance banner.
+- **Security & Content Tool Suite (12 Tools):** Interactive workbench with domain/SSL/network lookups (DNS Resolver, SSL Handshake Inspector, IP & Subnet Forensics) and content analyzers (QR Quishing Analyzer, Safe QR Generator, Encode/Decode Studio, Hidden Unicode/RLO Detector, Phishing Lure Analyzer, Deep URL Anatomy Parser, Crypto Hash Generator, JWT Debugger, and Unix Epoch Converter).
 - **Smart Password Lab:** Combines real-time combinatorial entropy calculation ($L \times \log_2(N)$), brute-force crack-time metrics, common breach list checks, and a one-click strong password and Diceware passphrase generator.
 - **Filterable LocalStorage Scan History:** Complete audit trail stored privately inside browser LocalStorage with real-time text search, type filters (URLs vs. Files), and severity filters (Critical, Suspicious, Clean).
 - **One-Click Security Audit Reports:** Instant download of comprehensive JSON audit telemetry and high-contrast printable/PDF-ready executive summaries for live demonstration.
@@ -155,13 +160,41 @@ CyberVigil AI connects to any MongoDB Atlas cloud database cluster:
 
 ### 1. Multi-Vector URL & Phishing Threat Engine
 - **Target Normalization:** Strips deceptive prefixes, detects double slashes, and resolves URL ports and schemes.
+- **Scan Depth Modes:** Supports **Quick Scan** (fast heuristic triage for instant analysis) and **Complete Scan** (full deep inspection across all 8 security heuristic layers).
 - **Brand Impersonation & Typosquatting:** Evaluates mathematical Damerau-Levenshtein distances and homoglyphs against protected global brands (e.g., Google, PayPal, Amazon, Microsoft, Netflix, Apple, Binance, Steam, SBI, Flipkart).
 - **Shannon Entropy Analysis:** Computes domain and path character entropy to detect Domain Generation Algorithms (DGA).
 - **High-Abuse TLD Auditing:** Flags disposable or high-spam top-level domains (`.xyz`, `.top`, `.tk`, `.click`, `.buzz`, `.cfd`, `.rest`, `.icu`).
 - **IP Target Detection:** Flags raw IPv4, IPv6, octal, hex, and DWORD addresses used to bypass DNS domain blocking.
 - **Explainable Findings:** Generates a 0–100 Threat Score, Severity Badge (LOW, MEDIUM, HIGH, CRITICAL), and step-by-step heuristic rule breakdown.
 
-### 2. File & Binary Payload Risk Inspector
+### 2. Detailed Scan Details & Systematic Checklist
+- **Step-by-Step Security Checklist:** Evaluates 8 sequential security inspection steps:
+  1. *Transport & SSL Protocol* — Enforced HTTPS & standard TLS port validation.
+  2. *Canonical Host Routing* — Hostname syntax and subdomain depth.
+  3. *Typosquatting & Homoglyphs* — Mathematical distance against protected brands.
+  4. *TLD Namespace Reputation* — Detection of high-abuse disposable TLDs.
+  5. *IP Host Concealment* — Identification of raw IP literals and direct host bypasses.
+  6. *Shannon Entropy Randomness* — Character randomness metric for DGA detection.
+  7. *Deceptive Query & Traps* — Detection of credential harvesting and redirect traps.
+  8. *Threat Taxonomy Mapping* — MITRE ATT&CK adversarial tactic mapping.
+- **Matched Threat Reasons & Root Causes:** Explainable finding cards for any flagged heuristic detailing rule name, vector category, root-cause rationale, and SOC remediation advice. If all checks pass, renders a prominent "All 8 Defense Layers Cleared" verified trust clearance banner.
+
+### 3. Security & Content Tool Suite (12 Modules)
+An integrated suite of forensic analyzers with responsive grid layouts and an Interactive Tool Workbench Modal:
+1. **Domain & DNS Resolver:** Live resolution of authoritative A, AAAA, MX, and TXT DNS records via `/api/tools/dns`.
+2. **SSL/TLS Cert Inspector:** Live port 443 TLS handshake detailing issuer CA, validity window, days to expiry, and SHA-256 fingerprint via `/api/tools/ssl`.
+3. **IP & Subnet Lookup:** IPv4 vs. IPv6 analysis, RFC 1918 private vs. public scope detection, and reverse PTR DNS lookups via `/api/tools/ip`.
+4. **QR Quishing Analyzer:** Audits QR code payloads for deceptive tokens, with a 1-click **"Send to Deep Scanner"** button.
+5. **Safe QR Code Generator:** Client-side rendered clean SVG QR codes with zero third-party telemetry tracking and 1-click download.
+6. **Encode / Decode Studio:** Multi-layer encoder/decoder for Base64 (UTF-8 safe), Hexadecimal, URL percent-encoding, and intelligent **Auto-Detect**.
+7. **Hidden Unicode & RLO Detector:** Unmasks zero-width spaces (`U+200B`, `U+FEFF`), Right-to-Left Override (`U+202E`), and Cyrillic homoglyphs with copyable sanitized output.
+8. **Phishing Lure Analyzer:** Evaluates email/SMS messages for urgency cues, coercive payment threats, and calculates a Lure Severity Score (0–100).
+9. **Deep URL Anatomy Parser:** Dissects Scheme, UserInfo credentials, Hostname, Subdomains, Port, Path tokens, and structured Query Parameter tables.
+10. **Crypto Hash Generator:** Simultaneously computes SHA-256, SHA-512, SHA-1, and MD5 checksums with one-click copy buttons.
+11. **JWT Token Debugger:** Decodes Base64Url headers & payload claims, checks expiration timestamps (`exp`), and flags critical `alg: none` flaws.
+12. **Timestamp & Epoch Converter:** Bidirectional conversion between Unix epoch timestamps and human UTC / Local dates with relative age indicators.
+
+### 4. File & Binary Payload Risk Inspector
 - **Memory Buffer Sandboxing:** Files up to 25MB are inspected directly in RAM (`multer.memoryStorage()`) without writing untrusted binaries to the server's hard drive.
 - **Magic Byte Identification:** Inspects header signatures for Windows PE (`MZ`), Linux ELF, macOS Mach-O, OLE2 compounds, PDF documents, and archives.
 - **MIME & Extension Mismatch:** Detects executables disguised as images or documents (e.g., an EXE file renamed to `report.png`).
@@ -169,23 +202,23 @@ CyberVigil AI connects to any MongoDB Atlas cloud database cluster:
 - **Byte Shannon Entropy (0.0 to 8.0):** Quantifies binary randomness to expose packed malware (UPX), encrypted shellcodes, and ransomware payloads.
 - **Exploit & Script Signatures:** Identifies PowerShell download cradles, process injection APIs (`VirtualAlloc`, `CreateRemoteThread`), and volume shadow-copy deletion commands (`vssadmin delete shadows`).
 
-### 3. Smart Password & Credential Hardening Lab
+### 5. Smart Password & Credential Hardening Lab
 - **Real-Time Entropy Metrics:** Calculates bit entropy ($L \times \log_2(N)$) and brute-force crack-time estimates based on GPU cluster capabilities ($10^{11}$ guesses/sec).
 - **Breach Pattern & Predictability Checks:** Scans against known breached password corpuses, sequential keyboard walks (`qwerty`, `123456`), and dictionary patterns.
 - **One-Click Credential Generator:** Generates **16-Character High-Entropy**, **4-Word Diceware Passphrases** (e.g. `orbital-falcon-cipher-vertex-42`), or **20-Character Military Grade** credentials with one-click clipboard copying.
 - **Cyber Hygiene Guidelines:** Clear advice on passphrases, length vs. complexity, credential compartmentalization, and 2FA.
 
-### 4. Filterable LocalStorage Scan History
+### 6. Filterable LocalStorage Scan History
 - **Client-Side Persistence (`cybervigil_scan_history_v2`):** Stores scan history securely in the browser's LocalStorage, maintaining privacy across browser reloads without server tracking.
 - **Real-Time Search & Filtering:** Filter records by keyword search (URL, domain, filename, risk), target type (All, URLs, Files), and severity verdict (Critical, Suspicious, Clean).
 - **One-Click Actions:** Export full history as JSON, purge local records, or re-scan any historical target directly.
 
-### 5. One-Click Downloadable & Printable Security Audit Reports
+### 7. One-Click Downloadable & Printable Security Audit Reports
 - **JSON Security Audit (`#download-json-btn`):** Generates and downloads a structured, machine-readable JSON security report containing target specifications, threat scores, cryptographic hashes, heuristic matrix, MITRE ATT&CK techniques, and SOC remediation protocols.
 - **Printable / PDF Executive Report (`#print-report-btn`):** Renders a high-contrast executive summary and opens the print dialog for immediate physical printing or "Save as PDF".
 - **Visual Capture (`#download-pdf-btn`, `#download-jpg-btn`):** High-resolution rasterized capture of the threat verdict card.
 
-### 6. Cybersecurity Awareness & Defensive Academy
+### 8. Cybersecurity Awareness & Defensive Academy
 - **Phishing Anatomy Breakdown:** Visual guide on spotting subdomain tricks, typosquatting, and deceptive login portals.
 - **Social Engineering Defense:** Guidance on spearphishing, business email compromise (BEC), and fake invoice payloads.
 - **SOC Incident Mitigation Protocols:** Step-by-step containment procedures for compromised endpoints and leaked credentials.
@@ -295,6 +328,60 @@ CyberVigil AI connects to any MongoDB Atlas cloud database cluster:
 ### 7. Engine Health Probe
 - **Endpoint:** `GET /api/health`
 - **Response:** Service operational status, uptime, and database connection state.
+
+### 8. Resolve Domain DNS Records
+- **Endpoint:** `POST /api/tools/dns`
+- **Request Body:** `{ "domain": "google.com" }`
+- **Response:**
+  ```json
+  {
+    "success": true,
+    "domain": "google.com",
+    "records": {
+      "a": ["142.251.221.206"],
+      "aaaa": ["2404:6800:4007:831::200e"],
+      "mx": [{ "exchange": "smtp.google.com", "priority": 10 }],
+      "txt": ["v=spf1 include:_spf.google.com ~all"]
+    },
+    "resolvedAt": "2026-11-29T13:10:00.000Z"
+  }
+  ```
+
+### 9. Inspect SSL/TLS Certificate
+- **Endpoint:** `POST /api/tools/ssl`
+- **Request Body:** `{ "domain": "google.com" }`
+- **Response:**
+  ```json
+  {
+    "success": true,
+    "domain": "google.com",
+    "subject": "*.google.com",
+    "issuer": "Google Trust Services",
+    "validFrom": "Oct 20 2026",
+    "validTo": "Jan 12 2027",
+    "daysRemaining": 58,
+    "fingerprint256": "43:B5:7D:...",
+    "isExpired": false,
+    "inspectedAt": "2026-11-29T13:10:00.000Z"
+  }
+  ```
+
+### 10. IP & Subnet Forensics
+- **Endpoint:** `POST /api/tools/ip`
+- **Request Body:** `{ "ip": "8.8.8.8" }`
+- **Response:**
+  ```json
+  {
+    "success": true,
+    "ip": "8.8.8.8",
+    "version": "IPv4",
+    "type": "Public Internet",
+    "isPrivate": false,
+    "isLoopback": false,
+    "reverseDns": ["dns.google"],
+    "inspectedAt": "2026-11-29T13:10:00.000Z"
+  }
+  ```
 
 ---
 
