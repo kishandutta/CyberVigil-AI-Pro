@@ -178,116 +178,32 @@
   <!-- PAGE 4: SESSION HISTORY CONTENT -->
   <main class="flex-grow py-6 sm:py-10 px-2.5 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full space-y-6 sm:space-y-8">
 
-    <!-- Title & Action Buttons -->
+    <!-- Title & Clear Button -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
-      <div>
-        <div class="flex items-center gap-2">
-          <i class="fa-solid fa-clock-rotate-left text-amber-400 text-base sm:text-lg"></i>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-clock-rotate-left text-amber-400 text-base sm:text-lg flex-shrink-0"></i>
           <h1 class="font-cyber font-black text-lg xs:text-xl sm:text-2xl text-white tracking-wide break-words">
             LOCAL SECURITY SCAN HISTORY
           </h1>
         </div>
-        <p class="text-xs text-slate-400 font-mono-code mt-1">
-          Searchable, filterable audit records preserved in your client LocalStorage. 100% private to your device.
+        <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
+          Temporary scan history for this visit only — automatically clears when leaving or closing the page.
         </p>
       </div>
-      <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
-        <button id="export-history-json-btn"
-          class="flex-1 sm:flex-initial px-3.5 py-2.5 rounded-xl bg-slate-900 border border-cyan-500/40 hover:border-cyan-400 text-xs font-mono-code text-cyan-300 hover:bg-cyan-950/40 transition flex items-center justify-center gap-2 min-h-[42px]" title="Export history to JSON">
-          <i class="fa-solid fa-download"></i> <span>Export JSON</span>
-        </button>
+      <div class="flex items-center sm:justify-end flex-shrink-0">
         <button id="clear-session-btn"
-          class="flex-1 sm:flex-initial px-3.5 py-2.5 rounded-xl bg-cyber-950 border border-slate-700 hover:border-red-500 text-xs font-mono-code text-slate-300 hover:text-red-400 transition flex items-center justify-center gap-2 min-h-[42px]" title="Clear all local scan logs">
-          <i class="fa-solid fa-trash-can"></i> <span>Clear All</span>
+          class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-cyber-950 border border-slate-700 hover:border-red-500 text-xs font-mono-code text-slate-300 hover:text-red-400 transition flex items-center justify-center gap-2 min-h-[42px] cursor-pointer" title="Clear temporary scan history">
+          <i class="fa-solid fa-trash-can"></i> <span>Clear</span>
         </button>
-        <a href="/dashboard"
-          class="btn-cyber-primary flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 min-h-[42px]">
-          <i class="fa-solid fa-plus"></i> <span>New Scan</span>
-        </a>
       </div>
     </div>
 
-    <!-- Filter & Search Toolbar -->
-    <div class="p-3.5 sm:p-5 rounded-xl bg-cyber-950 border border-slate-800 space-y-3.5 shadow-lg">
-      <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
-        <!-- Search input -->
-        <div class="relative flex-grow">
-          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500 text-xs">
-            <i class="fa-solid fa-magnifying-glass text-cyan-400"></i>
-          </div>
-          <input 
-            type="text" 
-            id="history-search-input" 
-            placeholder="Search targets by URL, domain, filename, or risk..." 
-            class="w-full pl-9 pr-8 py-2.5 rounded-lg bg-slate-900/90 border border-slate-700 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 text-slate-100 placeholder-slate-500 text-xs font-mono-code transition-all"
-            autocomplete="off"
-          >
-          <button 
-            type="button" 
-            id="clear-history-search-btn"
-            class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-500 hover:text-slate-300 hidden"
-            title="Clear search"
-          >
-            <i class="fa-solid fa-xmark text-xs"></i>
-          </button>
-        </div>
-
-        <!-- Result count badge -->
-        <div class="flex items-center justify-between md:justify-end gap-2 text-xs font-mono-code text-slate-400 flex-shrink-0">
-          <span>Showing:</span>
-          <span id="session-count-badge" class="px-2.5 py-1 rounded-full bg-cyan-950/70 border border-cyan-800 text-cyan-300 font-bold text-[11px]">
-            0 Scans
-          </span>
-        </div>
-      </div>
-
-      <!-- Filter Pills -->
-      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 pt-2 border-t border-slate-800/80 text-xs font-mono-code">
-        <!-- Target Type Filters -->
-        <div class="flex items-center gap-1.5 flex-wrap w-full sm:w-auto">
-          <span class="text-[11px] text-slate-500 uppercase mr-1">Type:</span>
-          <button type="button" data-type-filter="all" class="history-type-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 transition">All</button>
-          <button type="button" data-type-filter="url" class="history-type-btn px-2.5 py-1 rounded-lg text-xs text-slate-400 hover:text-slate-200 border border-slate-800 hover:border-slate-700 transition">URLs</button>
-          <button type="button" data-type-filter="file" class="history-type-btn px-2.5 py-1 rounded-lg text-xs text-slate-400 hover:text-slate-200 border border-slate-800 hover:border-slate-700 transition">Files</button>
-        </div>
-
-        <!-- Severity / Verdict Filters -->
-        <div class="flex items-center gap-1.5 flex-wrap w-full sm:w-auto">
-          <span class="text-[11px] text-slate-500 uppercase mr-1">Verdict:</span>
-          <button type="button" data-verdict-filter="all" class="history-verdict-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 transition">All</button>
-          <button type="button" data-verdict-filter="MALICIOUS" class="history-verdict-btn px-2.5 py-1 rounded-lg text-xs text-red-400 hover:text-red-300 border border-slate-800 hover:border-red-500/50 transition">Critical</button>
-          <button type="button" data-verdict-filter="SUSPICIOUS" class="history-verdict-btn px-2.5 py-1 rounded-lg text-xs text-amber-400 hover:text-amber-300 border border-slate-800 hover:border-amber-500/50 transition">Suspicious</button>
-          <button type="button" data-verdict-filter="CLEAN" class="history-verdict-btn px-2.5 py-1 rounded-lg text-xs text-emerald-400 hover:text-emerald-300 border border-slate-800 hover:border-emerald-500/50 transition">Clean</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Privacy & Isolation Callout -->
-    <div class="p-4 rounded-xl bg-cyan-950/20 border border-cyan-500/30 flex items-start gap-3 text-xs">
-      <i class="fa-solid fa-user-shield text-cyan-400 text-base mt-0.5 flex-shrink-0"></i>
-      <div class="space-y-1">
-        <p class="font-bold text-cyan-300">Client-Side LocalStorage Isolation Guarantee</p>
-        <p class="text-slate-300 leading-relaxed">
-          Records are stored privately inside your browser’s <code class="text-cyan-400 font-mono-code">localStorage</code>. Data persists across reloads for audit history, but is never uploaded or tracked by third parties.
-        </p>
-      </div>
-    </div>
-
-    <!-- Session Scans Container -->
-    <div class="cyber-card rounded-xl sm:rounded-2xl p-3.5 sm:p-6 md:p-8 space-y-4">
-      <div class="flex items-center justify-between">
-        <h2 class="font-cyber font-bold text-xs sm:text-sm text-slate-200 uppercase tracking-wider flex items-center gap-2">
-          <i class="fa-solid fa-list-ul text-cyan-400"></i> Audit Records & Telemetry
-        </h2>
-        <span id="active-filter-label" class="text-[10px] sm:text-[11px] font-mono-code text-slate-400">
-          Showing All Scans
-        </span>
-      </div>
-
-      <!-- Dynamically Rendered Session List -->
-      <div id="session-history-list" class="space-y-3 pt-2">
+    <!-- Temporary Session Scans List -->
+    <div class="cyber-card rounded-xl sm:rounded-2xl p-4 sm:p-6">
+      <div id="session-history-list" class="space-y-3">
         <div class="p-8 text-center text-xs text-slate-500 font-mono-code">
-          Loading scan records...
+          No scans recorded during this visit yet.
         </div>
       </div>
     </div>

@@ -1452,44 +1452,66 @@ function setupReportDownloadButtons() {
   });
 }
 
-// LocalStorage Persistent & Filterable Scan History Management
-const LOCAL_STORAGE_KEY = 'cybervigil_scan_history_v2';
-const LEGACY_SESSION_KEY = 'cybervigil_session_history';
+// Temporary In-Memory / Session Scan History Management (never persisted in localStorage)
+const LEGACY_LOCAL_STORAGE_KEY = 'cybervigil_scan_history_v2';
+const SESSION_HISTORY_KEY = 'cybervigil_session_history';
+let sessionScansMemory = [];
 
-function getLocalScanHistory() {
+// Ensure legacy localStorage scan records are purged on load
+try {
+  if (typeof localStorage !== 'undefined') {
+    localStorage.removeItem(LEGACY_LOCAL_STORAGE_KEY);
+  }
+} catch (_) {
+  // Ignore storage restrictions
+}
+
+function getSessionScanHistory() {
   try {
-    let scans = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || '[]');
-    // Migrate legacy session scans if any exist
-    try {
-      const legacy = JSON.parse(sessionStorage.getItem(LEGACY_SESSION_KEY) || '[]');
-      if (Array.isArray(legacy) && legacy.length > 0) {
-        legacy.forEach(leg => {
-          if (!scans.some(s => s.target === leg.target && s.timestamp === leg.timestamp)) {
-            scans.push(leg);
-          }
-        });
-        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(scans));
+    if (typeof sessionStorage !== 'undefined') {
+      const raw = sessionStorage.getItem(SESSION_HISTORY_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          sessionScansMemory = parsed;
+          return parsed;
+        }
       }
-    } catch (e) {
-      // Ignore legacy migration error
     }
-    return scans;
+  } catch (_) {
+    // Fallback to in-memory cache
+  }
+  return Array.isArray(sessionScansMemory) ? sessionScansMemory : [];
+}
+
+function saveSessionScanHistory(scans) {
+  sessionScansMemory = Array.isArray(scans) ? scans.slice(0, 50) : [];
+  try {
+    if (typeof sessionStorage !== 'undefined') {
+      sessionStorage.setItem(SESSION_HISTORY_KEY, JSON.stringify(sessionScansMemory));
+    }
   } catch (e) {
-    return [];
+    console.warn('Temporary sessionStorage save failed:', e);
   }
 }
 
-function saveLocalScanHistory(scans) {
+function clearSessionScanHistory() {
+  sessionScansMemory = [];
   try {
-    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(scans.slice(0, 50)));
-  } catch (e) {
-    console.warn('LocalStorage save failed:', e);
+    if (typeof sessionStorage !== 'undefined') {
+      sessionStorage.removeItem(SESSION_HISTORY_KEY);
+    }
+    if (typeof localStorage !== 'undefined') {
+      localStorage.removeItem(LEGACY_LOCAL_STORAGE_KEY);
+    }
+  } catch (_) {
+    // Ignore storage cleanup errors
   }
 }
 
 function addSessionScan(data) {
   try {
-    const scans = getLocalScanHistory();
+    const scans = getSessionScanHistory().slice();
     const record = {
       id: `CV-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
       targetType: data.targetType || 'url',
@@ -1504,13 +1526,10 @@ function addSessionScan(data) {
       iso: new Date().toISOString()
     };
     scans.unshift(record);
-    saveLocalScanHistory(scans);
-    
-    // Also mirror to sessionStorage
-    sessionStorage.setItem(LEGACY_SESSION_KEY, JSON.stringify(scans));
+    saveSessionScanHistory(scans);
     renderSidebarRecentScans();
   } catch (e) {
-    console.warn('Add scan history error:', e);
+    console.warn('Add session scan error:', e);
   }
 }
 
@@ -1518,7 +1537,7 @@ function addSessionScan(data) {
 function renderSidebarRecentScans() {
   const container = document.getElementById('sidebar-recent-scans');
   if (!container) return;
-  const scans = getLocalScanHistory().slice(0, 3);
+  const scans = getSessionScanHistory().slice(0, 3);
   if (scans.length === 0) {
     container.innerHTML = '<p class="text-slate-500 text-[11px] italic text-center py-3">No scans recorded yet in this session.</p>';
     return;
@@ -1531,11 +1550,11 @@ function renderSidebarRecentScans() {
     return `
       <div class="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 flex items-center justify-between gap-2 hover:border-cyan-500/40 transition">
         <div class="overflow-hidden min-w-0 flex-1">
-          <p class="font-bold text-slate-200 truncate text-[11px]" title="${s.target}">${s.target}</p>
-          <p class="text-[10px] text-slate-500">${s.timestamp} • Score: <b class="text-slate-300">${s.threatScore}/100</b></p>
+          <p class="font-bold text-slate-200 truncate text-[11px]" title="${escapeHtml(s.target)}">${escapeHtml(s.target)}</p>
+          <p class="text-[10px] text-slate-500">${escapeHtml(s.timestamp)} • Score: <b class="text-slate-300">${s.threatScore}/100</b></p>
         </div>
         <a href="${link}" class="px-2 py-0.5 rounded text-[10px] font-bold border ${badgeColor} flex-shrink-0 hover:scale-105 transition-transform" title="Re-scan target">
-          ${s.status}
+          ${escapeHtml(s.status)}
         </a>
       </div>
     `;
@@ -1544,92 +1563,28 @@ function renderSidebarRecentScans() {
 
 function setupSessionHistory() {
   const container = document.getElementById('session-history-list');
-  const countBadge = document.getElementById('session-count-badge');
-  const filterLabel = document.getElementById('active-filter-label');
-  const searchInput = document.getElementById('history-search-input');
-  const clearSearchBtn = document.getElementById('clear-history-search-btn');
   const clearBtn = document.getElementById('clear-session-btn');
-  const exportJsonBtn = document.getElementById('export-history-json-btn');
-  const typeBtns = document.querySelectorAll('.history-type-btn');
-  const verdictBtns = document.querySelectorAll('.history-verdict-btn');
 
-  let activeType = 'all';
-  let activeVerdict = 'all';
-  let activeSearch = '';
-
-  function renderFilteredHistory() {
-    const allScans = getLocalScanHistory();
-    
-    const filtered = allScans.filter(scan => {
-      // Type filter
-      if (activeType !== 'all' && scan.targetType?.toLowerCase() !== activeType) {
-        return false;
-      }
-      // Verdict filter
-      if (activeVerdict !== 'all' && scan.status?.toUpperCase() !== activeVerdict) {
-        return false;
-      }
-      // Search query
-      if (activeSearch) {
-        const q = activeSearch.toLowerCase();
-        const matchesTarget = scan.target?.toLowerCase().includes(q);
-        const matchesSummary = scan.summary?.toLowerCase().includes(q);
-        const matchesRisk = scan.riskLevel?.toLowerCase().includes(q);
-        const matchesVerdict = scan.verdict?.toLowerCase().includes(q) || scan.status?.toLowerCase().includes(q);
-        if (!matchesTarget && !matchesSummary && !matchesRisk && !matchesVerdict) {
-          return false;
-        }
-      }
-      return true;
-    });
-
-    if (countBadge) {
-      countBadge.textContent = `${filtered.length} of ${allScans.length} Scans`;
-    }
-    if (filterLabel) {
-      const parts = [];
-      if (activeType !== 'all') parts.push(`Type: ${activeType.toUpperCase()}`);
-      if (activeVerdict !== 'all') parts.push(`Verdict: ${activeVerdict}`);
-      if (activeSearch) parts.push(`"${activeSearch}"`);
-      filterLabel.textContent = parts.length > 0 ? `Filtered: ${parts.join(', ')}` : 'Showing All Scans';
-    }
-
+  function renderSessionHistoryList() {
     if (!container) return;
+    const scans = getSessionScanHistory();
 
-    if (filtered.length === 0) {
+    if (scans.length === 0) {
       container.innerHTML = `
-        <div class="p-8 sm:p-10 text-center text-xs text-slate-500 font-mono-code space-y-3">
-          <div class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center mx-auto text-slate-600 text-xl">
-            <i class="fa-solid fa-filter-circle-xmark"></i>
+        <div class="p-8 sm:p-10 text-center text-xs text-slate-400 space-y-2">
+          <div class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center mx-auto text-slate-500 text-lg">
+            <i class="fa-solid fa-clock-rotate-left"></i>
           </div>
-          <p class="text-slate-400 font-semibold">${allScans.length === 0 ? 'No scans performed yet.' : 'No scans match your active filter criteria.'}</p>
-          <div class="flex items-center justify-center gap-2 pt-1">
-            ${allScans.length > 0 ? `
-              <button id="reset-history-filters-btn" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-mono-code border border-cyan-800/60 transition cursor-pointer">
-                Reset Filters
-              </button>
-            ` : `
-              <a href="/dashboard" class="btn-cyber-primary px-4 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-2">
-                <i class="fa-solid fa-crosshairs"></i> Run a Scan Now
-              </a>
-            `}
-          </div>
+          <p class="text-slate-300 font-semibold">No scans recorded during this visit yet.</p>
+          <p class="text-slate-500 max-w-md mx-auto leading-relaxed">
+            Links and files you check in the <a href="/dashboard" class="text-cyan-400 hover:underline">Scanner</a> appear here temporarily until you clear them or leave the page.
+          </p>
         </div>
       `;
-      document.getElementById('reset-history-filters-btn')?.addEventListener('click', () => {
-        AudioFX.click();
-        activeType = 'all';
-        activeVerdict = 'all';
-        activeSearch = '';
-        if (searchInput) searchInput.value = '';
-        clearSearchBtn?.classList.add('hidden');
-        updatePillsUI();
-        renderFilteredHistory();
-      });
       return;
     }
 
-    container.innerHTML = filtered.map(item => {
+    container.innerHTML = scans.map(item => {
       let statusClass = 'text-emerald-400 bg-emerald-950/50 border-emerald-500/30';
       let icon = 'fa-shield-check';
       if (item.status === 'MALICIOUS') {
@@ -1644,21 +1599,21 @@ function setupSessionHistory() {
       const reScanLink = item.targetType === 'url' ? `/dashboard?url=${encodeURIComponent(item.target)}` : '/dashboard';
 
       return `
-        <div class="p-3 sm:p-4 bg-slate-900/60 border border-slate-800/80 rounded-xl hover:border-cyan-500/40 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+        <div class="p-3 sm:p-4 bg-slate-900/60 border border-slate-800/80 rounded-xl hover:border-cyan-500/40 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs min-w-0">
           <div class="flex items-center gap-2.5 sm:gap-3 overflow-hidden min-w-0">
             <span class="p-2 sm:p-2.5 rounded-lg bg-slate-800 text-cyan-400 flex-shrink-0">
               <i class="fa-solid ${typeIcon}"></i>
             </span>
             <div class="overflow-hidden min-w-0 flex-1">
               <p class="font-mono-code font-bold text-slate-100 truncate break-all max-w-full sm:max-w-md" title="${escapeHtml(item.target)}">${escapeHtml(item.target)}</p>
-              <p class="text-[10px] sm:text-[11px] text-slate-500 truncate">Evaluated on ${escapeHtml(item.date || 'Recent')} at ${escapeHtml(item.timestamp)} • Threat Index: <span class="font-bold text-slate-300">${item.threatScore}/100</span></p>
+              <p class="text-[10px] sm:text-[11px] text-slate-500 truncate">${escapeHtml(item.timestamp)} • Score: <span class="font-bold text-slate-300">${item.threatScore}/100</span></p>
             </div>
           </div>
           <div class="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto pt-2 sm:pt-0 border-t border-slate-800/50 sm:border-0 flex-shrink-0">
             <span class="px-2.5 py-1 rounded text-[10px] sm:text-[11px] font-bold border ${statusClass} flex items-center gap-1">
               <i class="fa-solid ${icon}"></i> <span>${escapeHtml(item.status)}</span>
             </span>
-            <a href="${reScanLink}" class="px-3 sm:px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-400 text-slate-300 hover:text-cyan-300 text-xs transition flex items-center gap-1.5 min-h-[38px]" title="Re-evaluate target">
+            <a href="${reScanLink}" class="px-3 sm:px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-400 text-slate-300 hover:text-cyan-300 text-xs transition flex items-center gap-1.5 min-h-[38px]" title="Scan again">
               <i class="fa-solid fa-arrows-rotate text-[11px]"></i>
               <span>Re-Scan</span>
             </a>
@@ -1668,98 +1623,14 @@ function setupSessionHistory() {
     }).join('');
   }
 
-  function updatePillsUI() {
-    typeBtns.forEach(btn => {
-      const val = btn.dataset.typeFilter;
-      if (val === activeType) {
-        btn.className = 'history-type-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 transition cursor-pointer';
-      } else {
-        btn.className = 'history-type-btn px-2.5 py-1 rounded-lg text-xs text-slate-400 hover:text-slate-200 border border-slate-800 hover:border-slate-700 transition cursor-pointer';
-      }
-    });
-
-    verdictBtns.forEach(btn => {
-      const val = btn.dataset.verdictFilter;
-      if (val === activeVerdict) {
-        btn.className = 'history-verdict-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 transition cursor-pointer';
-      } else {
-        let hoverBorder = 'hover:border-slate-700';
-        if (val === 'MALICIOUS') hoverBorder = 'hover:border-red-500/50 text-red-400';
-        else if (val === 'SUSPICIOUS') hoverBorder = 'hover:border-amber-500/50 text-amber-400';
-        else if (val === 'CLEAN') hoverBorder = 'hover:border-emerald-500/50 text-emerald-400';
-        btn.className = `history-verdict-btn px-2.5 py-1 rounded-lg text-xs text-slate-400 border border-slate-800 ${hoverBorder} transition cursor-pointer`;
-      }
-    });
-  }
-
-  typeBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      AudioFX.click();
-      activeType = btn.dataset.typeFilter;
-      updatePillsUI();
-      renderFilteredHistory();
-    });
-  });
-
-  verdictBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      AudioFX.click();
-      activeVerdict = btn.dataset.verdictFilter;
-      updatePillsUI();
-      renderFilteredHistory();
-    });
-  });
-
-  let searchTimer = null;
-  searchInput?.addEventListener('input', () => {
-    clearTimeout(searchTimer);
-    activeSearch = searchInput.value.trim();
-    if (activeSearch) {
-      clearSearchBtn?.classList.remove('hidden');
-    } else {
-      clearSearchBtn?.classList.add('hidden');
-    }
-    searchTimer = setTimeout(() => {
-      renderFilteredHistory();
-    }, 150);
-  });
-
-  clearSearchBtn?.addEventListener('click', () => {
-    AudioFX.click();
-    searchInput.value = '';
-    activeSearch = '';
-    clearSearchBtn.classList.add('hidden');
-    renderFilteredHistory();
-  });
-
   clearBtn?.addEventListener('click', () => {
     AudioFX.click();
-    localStorage.removeItem(LOCAL_STORAGE_KEY);
-    sessionStorage.removeItem(LEGACY_SESSION_KEY);
-    renderFilteredHistory();
-    showToast('All local scan history cleared.', 'info');
+    clearSessionScanHistory();
+    renderSessionHistoryList();
+    showToast('Temporary scan history cleared.', 'info');
   });
 
-  exportJsonBtn?.addEventListener('click', () => {
-    AudioFX.click();
-    const scans = getLocalScanHistory();
-    if (scans.length === 0) {
-      showToast('No scan records to export.', 'warning');
-      return;
-    }
-    const blob = new Blob([JSON.stringify(scans, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `CyberVigil_Scan_History_${Date.now()}.json`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    showToast('Scan history exported as JSON!', 'success');
-  });
-
-  renderFilteredHistory();
+  renderSessionHistoryList();
 }
 
 // User-Friendly Password Strength Checker
