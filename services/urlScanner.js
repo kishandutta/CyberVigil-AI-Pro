@@ -235,15 +235,76 @@ function detectIpAddress(hostname) {
  * @returns {object} Threat analysis breakdown
  */
 function scanUrl(rawUrl, options = {}) {
-  const scanMode = (options.mode || 'quick').toUpperCase();
-  let urlStr = rawUrl ? rawUrl.trim() : '';
-  if (!urlStr.startsWith('http://') && !urlStr.startsWith('https://')) {
-    urlStr = 'http://' + urlStr;
+  const scanMode = (options.mode || 'quick').toUpperCase() === 'COMPLETE' ? 'COMPLETE' : 'QUICK';
+  let urlStr = rawUrl ? String(rawUrl).trim() : '';
+  if (!urlStr) {
+    return {
+      success: false,
+      error: 'Please enter a valid URL or domain name to scan.'
+    };
+  }
+
+  // Flag dangerous inline script/data URI schemes directly instead of mangling them
+  if (/^(javascript|data|vbscript|file):/i.test(urlStr)) {
+    const scheme = urlStr.split(':')[0].toLowerCase();
+    const sha256 = crypto.createHash('sha256').update(urlStr).digest('hex');
+    return {
+      success: true,
+      targetType: 'url',
+      target: urlStr,
+      threatScore: 95,
+      riskScore: '95/100',
+      status: 'MALICIOUS',
+      verdict: 'HIGH RISK / SCRIPT URI EXPLOIT',
+      riskLevel: 'CRITICAL',
+      severity: 'CRITICAL',
+      threatAlert: `Dangerous URI Scheme (${scheme}:) Detected!`,
+      scanMode,
+      summary: `CRITICAL THREAT ALERT: Input uses executable URI scheme '${scheme}:' commonly abused for Cross-Site Scripting (XSS) and payload injection.`,
+      indicators: {
+        clean: [],
+        suspicious: [],
+        malicious: [`Executable URI Scheme (${scheme}:)`]
+      },
+      hashes: { sha256 },
+      metadata: {
+        domain: `${scheme}-uri`,
+        protocol: scheme,
+        port: 'N/A',
+        subdomains: [],
+        entropy: calculateEntropy(urlStr),
+        pathEntropy: 0,
+        ipLiteral: false,
+        ipType: null
+      },
+      heuristics: [
+        {
+          category: 'Transport Security',
+          name: 'Executable URI Scheme Injection',
+          status: 'FAIL',
+          description: `Target invokes '${scheme}:' instead of HTTP/HTTPS web navigation, capable of running arbitrary client scripts.`,
+          weight: 95
+        }
+      ],
+      mitreAttack: ['T1059.007 - Command and Scripting Interpreter: JavaScript'],
+      timestamp: new Date()
+    };
+  }
+
+  if (!/^https?:\/\//i.test(urlStr)) {
+    const candidateHost = urlStr.split('/')[0].split(':')[0].toLowerCase().replace(/^www\./, '');
+    const isBareTrusted = TOP_TRUSTED_DOMAINS.some(
+      trusted => candidateHost === trusted || candidateHost.endsWith('.' + trusted)
+    );
+    urlStr = (isBareTrusted ? 'https://' : 'http://') + urlStr;
   }
 
   let parsed;
   try {
     parsed = new URL(urlStr);
+    if (!parsed.hostname || !/[a-zA-Z0-9]/.test(parsed.hostname)) {
+      throw new Error('Missing valid hostname');
+    }
   } catch (err) {
     return {
       success: false,

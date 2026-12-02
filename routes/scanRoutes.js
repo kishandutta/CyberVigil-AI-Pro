@@ -76,7 +76,8 @@ async function handleFileAnalysis(req, res) {
       });
     }
 
-    const scanResult = scanFile(req.file);
+    const mode = (req.body && req.body.mode) || req.query.mode || 'complete';
+    const scanResult = scanFile(req.file, { mode });
     if (!scanResult.success) {
       return res.status(400).json(scanResult);
     }
@@ -142,13 +143,27 @@ function handlePasswordAnalysis(req, res) {
 router.post('/scan/url', handleUrlAnalysis);
 router.post('/analyze/url', handleUrlAnalysis);
 
+// Safe upload wrapper so oversized/invalid multipart uploads return clean JSON errors
+function uploadPayloadMiddleware(req, res, next) {
+  upload.single('payload')(req, res, (err) => {
+    if (!err) return next();
+    if (err instanceof multer.MulterError) {
+      const msg = err.code === 'LIMIT_FILE_SIZE'
+        ? 'File exceeds maximum inspection limit of 25MB.'
+        : `File upload error: ${err.message}`;
+      return res.status(400).json({ success: false, error: msg });
+    }
+    return res.status(400).json({ success: false, error: err.message || 'Invalid file upload request.' });
+  });
+}
+
 /**
  * @route   POST /api/scan/file
  * @route   POST /api/analyze/file
  * @desc    Upload & analyze a file payload (scripts, binaries, docs, zips)
  */
-router.post('/scan/file', upload.single('payload'), handleFileAnalysis);
-router.post('/analyze/file', upload.single('payload'), handleFileAnalysis);
+router.post('/scan/file', uploadPayloadMiddleware, handleFileAnalysis);
+router.post('/analyze/file', uploadPayloadMiddleware, handleFileAnalysis);
 
 /**
  * @route   POST /api/password/analyze

@@ -234,7 +234,7 @@ const PAYLOAD_SIGNATURES = [
  * @param {object} file - Multer file object or custom buffer object
  * @returns {object} Scan report and threat metrics
  */
-function scanFile(file) {
+function scanFile(file, options = {}) {
   try {
     if (!file || !file.buffer) {
       return {
@@ -243,6 +243,7 @@ function scanFile(file) {
       };
     }
 
+    const scanMode = (options.mode || 'complete').toUpperCase() === 'QUICK' ? 'QUICK' : 'COMPLETE';
     const originalName = file.originalname || 'unknown_payload';
     const buffer = file.buffer;
     const fileSize = buffer.length;
@@ -305,6 +306,17 @@ function scanFile(file) {
         description: `File header strictly matches official ${magic.type} specifications with zero binary masquerading.`,
         weight: 0
       });
+    } else if (magic.isSafeImage || magic.isSafeDoc || magic.isLegacyOffice || magic.isArchive) {
+      threatScore += 30;
+      indicators.suspicious.push(`Extension/Header Mismatch (${ext || 'unknown'} contains ${magic.type})`);
+      heuristics.push({
+        category: 'MIME & Extension Mismatch',
+        name: 'Header Signature Mismatch Detected',
+        status: 'WARN',
+        description: `File uses extension '${ext || 'none'}', but internal binary signature identifies '${magic.type}'. Verify source authenticity.`,
+        weight: 30
+      });
+      mitreAttack.push('T1036.008 - Masquerading: Masquerade File Type');
     }
 
     // 5. Unicode Right-to-Left Override (RLO) Check (e.g. \u202E)
@@ -479,6 +491,7 @@ function scanFile(file) {
       riskLevel,
       severity,
       threatAlert,
+      scanMode,
       summary,
       indicators,
       hashes: {

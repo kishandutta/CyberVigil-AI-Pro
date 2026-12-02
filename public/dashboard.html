@@ -159,18 +159,18 @@
   <!-- MAIN DASHBOARD CONTENT -->
   <main class="flex-grow py-5 sm:py-8 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full space-y-8">
     
-    <!-- Multi-Column Grid Layout: Main Workspace (8 Cols) + Intelligence Sidebar (4 Cols) on Laptops & Desktops -->
+    <!-- Multi-Column Grid Layout: Main Workspace (8 Cols) + Usage Guide Sidebar (4 Cols) on Laptops & Desktops -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 
       <!-- LEFT / MAIN WORKSPACE COLUMN (lg:col-span-8) -->
-      <div class="lg:col-span-8 space-y-6 sm:space-y-8">
+      <div class="lg:col-span-8 min-w-0 w-full space-y-6 sm:space-y-8">
         
         <!-- 1. CORE SCANNER CONSOLE -->
-        <div id="scanner-section" class="cyber-card rounded-xl sm:rounded-2xl p-3.5 sm:p-6 md:p-8 border-glow-cyan relative overflow-hidden">
+        <div id="scanner-section" class="cyber-card rounded-xl sm:rounded-2xl p-3.5 sm:p-6 md:p-8 border-glow-cyan relative overflow-hidden space-y-5 sm:space-y-6">
           
           <!-- Compact Top Single Clean Line -->
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 sm:pb-5 border-b border-slate-800">
-            <div class="flex items-center gap-2 sm:gap-2.5">
+            <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
               <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse shadow-sm shadow-cyan-400 flex-shrink-0"></span>
               <span class="font-cyber font-bold text-xs sm:text-sm md:text-base text-slate-100 tracking-wider truncate">
                 CYBERVIGIL AI <span class="text-cyan-400">//</span> THREAT ENGINE
@@ -178,176 +178,176 @@
             </div>
 
             <!-- Mode Toggle Tabs (Responsive Full Width on Mobile) -->
-            <div class="grid grid-cols-2 sm:inline-flex p-1 rounded-xl bg-cyber-950 border border-slate-800 w-full sm:w-auto">
-              <button id="tab-url" class="px-3 sm:px-4 py-2 sm:py-1.5 rounded-lg text-xs font-cyber font-bold tracking-wider transition-all flex items-center justify-center gap-1.5 sm:gap-2 bg-cyan-500/20 text-cyan-400 border border-cyan-500 min-h-[40px] cursor-pointer">
+            <div class="grid grid-cols-2 sm:inline-flex p-1 rounded-xl bg-cyber-950 border border-slate-800 w-full sm:w-auto flex-shrink-0">
+              <button type="button" id="tab-url" class="px-3 sm:px-4 py-2 sm:py-1.5 rounded-lg text-xs font-cyber font-bold tracking-wider transition-all flex items-center justify-center gap-1.5 sm:gap-2 bg-cyan-500/20 text-cyan-400 border border-cyan-500 min-h-[40px] cursor-pointer">
                 <i class="fa-solid fa-link text-xs"></i> <span>URL Scanner</span>
               </button>
-              <button id="tab-file" class="px-3 sm:px-4 py-2 sm:py-1.5 rounded-lg text-xs font-cyber font-bold tracking-wider transition-all flex items-center justify-center gap-1.5 sm:gap-2 text-slate-400 border border-transparent hover:text-slate-200 min-h-[40px] cursor-pointer">
+              <button type="button" id="tab-file" class="px-3 sm:px-4 py-2 sm:py-1.5 rounded-lg text-xs font-cyber font-bold tracking-wider transition-all flex items-center justify-center gap-1.5 sm:gap-2 text-slate-400 border border-transparent hover:text-slate-200 min-h-[40px] cursor-pointer">
                 <i class="fa-solid fa-file-shield text-xs"></i> <span>File Scanner</span>
               </button>
             </div>
           </div>
 
           <!-- TAB 1: URL / LINK SCANNER SECTION -->
-          <div id="section-url" class="mt-5 sm:mt-6">
-            <form id="url-form">
-              <div class="space-y-4">
-                
-                <!-- Input wrapper with clear icon on right (non-overlapping) -->
-                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                  <div class="relative flex-grow">
-                    <div class="absolute inset-y-0 left-0 pl-3.5 sm:pl-4 flex items-center pointer-events-none text-cyan-400 text-sm">
-                      <i class="fa-solid fa-magnifying-glass"></i>
-                    </div>
-                    <input 
-                      type="text" 
-                      id="url-input" 
-                      placeholder="Paste your suspicious link..." 
-                      class="w-full pl-10 sm:pl-11 pr-12 py-3.5 sm:py-4 rounded-xl bg-cyber-950/90 border border-slate-700 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 text-slate-100 placeholder-slate-500 text-xs sm:text-sm font-mono-code transition-all" 
-                      autocomplete="off"
-                    >
-                    <!-- Dedicated, non-overlapping clear button on far right of input -->
-                    <button 
-                      type="button" 
-                      id="clear-url-btn" 
-                      class="absolute inset-y-0 right-0 pr-3 sm:pr-4 flex items-center text-slate-500 hover:text-cyan-400 transition min-w-[36px] justify-center cursor-pointer" 
-                      title="Clear input"
-                    >
-                      <i class="fa-solid fa-xmark text-base"></i>
-                    </button>
+          <div id="section-url">
+            <form id="url-form" class="space-y-4">
+              <!-- Input wrapper with clear icon on right (non-overlapping) -->
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <div class="relative flex-grow min-w-0">
+                  <div class="absolute inset-y-0 left-0 pl-3.5 sm:pl-4 flex items-center pointer-events-none text-cyan-400 text-sm">
+                    <i class="fa-solid fa-magnifying-glass"></i>
                   </div>
-
-                  <!-- Action Buttons: Scan URL + Reset / Clear State -->
-                  <div class="flex items-center gap-2 w-full sm:w-auto">
-                    <!-- Standalone Scan URL Button -->
-                    <button 
-                      type="submit" 
-                      class="btn-cyber-primary flex-1 sm:flex-initial px-6 sm:px-7 py-3.5 sm:py-4 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-2.5 whitespace-nowrap shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 transition-all flex-shrink-0 min-h-[48px] cursor-pointer"
-                    >
-                      <span>Scan URL</span>
-                      <i class="fa-solid fa-bolt text-sm"></i>
-                    </button>
-
-                    <!-- Reset / Clear State Button near URL Input -->
-                    <button 
-                      type="button" 
-                      id="reset-scanner-btn" 
-                      class="px-3.5 sm:px-4 py-3.5 sm:py-4 rounded-xl border border-slate-800 bg-slate-900/90 hover:border-cyan-400/80 hover:bg-cyan-950/50 text-slate-400 hover:text-cyan-300 text-xs font-mono-code transition-all flex items-center justify-center gap-2 min-h-[48px] group flex-shrink-0 cursor-pointer"
-                      title="Reset scan state and clear results"
-                    >
-                      <i class="fa-solid fa-arrows-rotate text-cyan-400 group-hover:rotate-180 transition-transform duration-500"></i>
-                      <span class="hidden sm:inline font-bold">Reset</span>
-                    </button>
-                  </div>
-                </div>
-
-                <!-- Scan Depth Options: Quick Scan vs Complete Scan -->
-                <div class="pt-3 border-t border-slate-800/80">
-                  <span class="text-[10px] font-cyber font-bold uppercase tracking-wider text-slate-400 block mb-2">
-                    Analysis Depth & Scan Mode:
-                  </span>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <!-- Option 1: Quick Scan -->
-                    <label id="opt-quick-scan-label" class="cursor-pointer relative flex items-start gap-3 p-3 rounded-xl border border-cyan-500/60 bg-cyan-950/40 text-slate-200 transition-all hover:border-cyan-400">
-                      <input type="radio" name="scan-depth" id="scan-mode-quick" value="quick" checked class="mt-0.5 text-cyan-400 focus:ring-cyan-400 cursor-pointer">
-                      <div class="space-y-0.5">
-                        <div class="flex items-center gap-1.5 font-cyber font-bold text-xs text-white">
-                          <i class="fa-solid fa-bolt text-cyan-400 text-xs"></i>
-                          <span>Quick Scan</span>
-                          <span class="text-[9px] px-1.5 py-0.2 rounded bg-cyan-500/20 text-cyan-300 font-mono-code ml-1">Sub-second</span>
-                        </div>
-                        <p class="text-[11px] text-slate-400 font-mono-code leading-tight">
-                          Rapid triage: checks typosquatting, brand lookalikes, TLD risk, and scheme validity.
-                        </p>
-                      </div>
-                    </label>
-
-                    <!-- Option 2: Complete Scan -->
-                    <label id="opt-complete-scan-label" class="cursor-pointer relative flex items-start gap-3 p-3 rounded-xl border border-slate-800 bg-cyber-950/60 text-slate-300 transition-all hover:border-emerald-500/50">
-                      <input type="radio" name="scan-depth" id="scan-mode-complete" value="complete" class="mt-0.5 text-emerald-400 focus:ring-emerald-400 cursor-pointer">
-                      <div class="space-y-0.5">
-                        <div class="flex items-center gap-1.5 font-cyber font-bold text-xs text-slate-200">
-                          <i class="fa-solid fa-shield-halved text-emerald-400 text-xs"></i>
-                          <span>Complete Scan</span>
-                          <span class="text-[9px] px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 font-mono-code ml-1">Deep Forensic</span>
-                        </div>
-                        <p class="text-[11px] text-slate-400 font-mono-code leading-tight">
-                          Full inspection: Shannon byte entropy, MITRE ATT&CK taxonomy, redirect and payload trace.
-                        </p>
-                      </div>
-                    </label>
-                  </div>
-                </div>
-
-                <!-- Quick Test Preset Links -->
-                <div class="pt-2 flex flex-wrap items-center gap-1.5 text-[11px] font-mono-code">
-                  <span class="text-slate-500 mr-1 flex items-center gap-1">
-                    <i class="fa-solid fa-flask-vial text-[10px]"></i> Quick Test:
-                  </span>
-                  <button type="button" class="preset-url-btn px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500/50 hover:bg-emerald-950/20 text-slate-300 hover:text-emerald-300 transition cursor-pointer" data-url="https://google.com">
-                    Clean: google.com
-                  </button>
-                  <button type="button" class="preset-url-btn px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:border-amber-500/50 hover:bg-amber-950/20 text-slate-300 hover:text-amber-300 transition cursor-pointer" data-url="http://goolge.com/login">
-                    Typosquat: goolge.com
-                  </button>
-                  <button type="button" class="preset-url-btn px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:border-red-500/50 hover:bg-red-950/20 text-slate-300 hover:text-red-300 transition cursor-pointer" data-url="http://192.168.1.100/admin">
-                    Raw IP: 192.168.1.100
+                  <input 
+                    type="text" 
+                    id="url-input" 
+                    placeholder="Paste any website link or domain (e.g. https://google.com)..." 
+                    class="w-full pl-10 sm:pl-11 pr-12 py-3.5 sm:py-4 rounded-xl bg-cyber-950/90 border border-slate-700 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 text-slate-100 placeholder-slate-500 text-xs sm:text-sm font-mono-code transition-all" 
+                    autocomplete="off"
+                  >
+                  <!-- Dedicated, non-overlapping clear button on far right of input -->
+                  <button 
+                    type="button" 
+                    id="clear-url-btn" 
+                    class="absolute inset-y-0 right-0 pr-3 sm:pr-4 flex items-center text-slate-500 hover:text-cyan-400 transition min-w-[36px] justify-center cursor-pointer" 
+                    title="Clear input"
+                  >
+                    <i class="fa-solid fa-xmark text-base"></i>
                   </button>
                 </div>
 
+                <!-- Action Buttons: Scan URL + Reset / Clear State -->
+                <div class="flex items-center gap-2 w-full sm:w-auto flex-shrink-0">
+                  <!-- Standalone Scan URL Button -->
+                  <button 
+                    type="submit" 
+                    id="submit-url-btn"
+                    class="btn-cyber-primary flex-1 sm:flex-initial px-6 sm:px-7 py-3.5 sm:py-4 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-2.5 whitespace-nowrap shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 transition-all flex-shrink-0 min-h-[48px] cursor-pointer"
+                  >
+                    <span>Scan URL</span>
+                    <i class="fa-solid fa-bolt text-sm"></i>
+                  </button>
+
+                  <!-- Reset / Clear State Button near URL Input -->
+                  <button 
+                    type="button" 
+                    id="reset-scanner-btn" 
+                    class="px-3.5 sm:px-4 py-3.5 sm:py-4 rounded-xl border border-slate-800 bg-slate-900/90 hover:border-cyan-400/80 hover:bg-cyan-950/50 text-slate-400 hover:text-cyan-300 text-xs font-mono-code transition-all flex items-center justify-center gap-2 min-h-[48px] group flex-shrink-0 cursor-pointer"
+                    title="Reset scan state and clear results"
+                  >
+                    <i class="fa-solid fa-arrows-rotate text-cyan-400 group-hover:rotate-180 transition-transform duration-500"></i>
+                    <span class="hidden sm:inline font-bold">Reset</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Quick Test Preset Links (Clean Officially Registered Example Domains Only) -->
+              <div class="pt-1 flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] font-mono-code">
+                <span class="text-slate-500 mr-1 flex items-center gap-1">
+                  <i class="fa-solid fa-flask-vial text-[10px]"></i> Quick Test:
+                </span>
+                <button type="button" class="preset-url-btn px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500/50 hover:bg-emerald-950/20 text-slate-300 hover:text-emerald-300 transition cursor-pointer" data-url="https://google.com">
+                  google.com
+                </button>
+                <button type="button" class="preset-url-btn px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500/50 hover:bg-emerald-950/20 text-slate-300 hover:text-emerald-300 transition cursor-pointer" data-url="https://github.com">
+                  github.com
+                </button>
+                <button type="button" class="preset-url-btn px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500/50 hover:bg-emerald-950/20 text-slate-300 hover:text-emerald-300 transition cursor-pointer" data-url="https://www.amazon.in">
+                  amazon.in
+                </button>
+                <button type="button" class="preset-url-btn px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500/50 hover:bg-emerald-950/20 text-slate-300 hover:text-emerald-300 transition cursor-pointer" data-url="https://www.flipkart.com">
+                  flipkart.com
+                </button>
               </div>
             </form>
           </div>
 
           <!-- TAB 2: FILE SCANNER SECTION -->
-      <div id="section-file" class="mt-5 sm:mt-6 space-y-4 sm:space-y-5 hidden">
-        
-        <!-- Drag & Drop Zone -->
-        <div id="file-dropzone" class="border-2 border-dashed border-slate-700 hover:border-cyan-400/80 rounded-2xl p-6 sm:p-10 text-center bg-cyber-950/60 transition-all cursor-pointer relative overflow-hidden group">
-          <div class="relative z-10 space-y-3">
-            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-cyan-950/60 border border-cyan-500/30 flex items-center justify-center mx-auto text-cyan-400 text-xl sm:text-2xl group-hover:scale-110 transition-transform">
-              <i class="fa-solid fa-cloud-arrow-up"></i>
+          <div id="section-file" class="space-y-4 sm:space-y-5 hidden">
+            
+            <!-- Drag & Drop Zone -->
+            <div id="file-dropzone" class="border-2 border-dashed border-slate-700 hover:border-cyan-400/80 rounded-2xl p-6 sm:p-10 text-center bg-cyber-950/60 transition-all cursor-pointer relative overflow-hidden group">
+              <div class="relative z-10 space-y-3">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-cyan-950/60 border border-cyan-500/30 flex items-center justify-center mx-auto text-cyan-400 text-xl sm:text-2xl group-hover:scale-110 transition-transform">
+                  <i class="fa-solid fa-cloud-arrow-up"></i>
+                </div>
+                <div>
+                  <p class="font-cyber font-bold text-xs sm:text-base text-slate-100">Drag & drop your file or document here to scan</p>
+                  <p class="text-[11px] sm:text-xs text-slate-400 font-mono-code mt-1 px-2">Supports Images (.png, .jpg), Docs (.pdf, .docx, .txt), Scripts (.bat, .ps1), Binaries (.exe, .dll), or Archives (.zip) — Max 25MB</p>
+                </div>
+                <div>
+                  <label for="file-input" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-lg bg-cyber-900 border border-cyan-500/40 hover:border-cyan-400 text-cyan-300 text-xs font-bold cursor-pointer transition shadow min-h-[42px]">
+                    <i class="fa-solid fa-folder-open"></i> Browse Local Files
+                  </label>
+                  <input type="file" id="file-input" class="hidden">
+                </div>
+              </div>
+              <!-- Scanning Laser Effect -->
+              <div class="absolute left-0 right-0 h-[2px] bg-cyan-400/40 scanning-laser pointer-events-none"></div>
             </div>
-            <div>
-              <p class="font-cyber font-bold text-xs sm:text-base text-slate-100">Drag & drop your file or document here to scan</p>
-              <p class="text-[11px] sm:text-xs text-slate-400 font-mono-code mt-1 px-2">Supports Images (.png, .jpg), Docs (.pdf, .docx, .txt), Scripts (.bat, .ps1), Binaries (.exe, .dll), or Archives (.zip)</p>
+
+            <!-- Selected File Preview Card (Responsive Layout) -->
+            <div id="file-preview-card" class="hidden p-4 rounded-xl bg-cyber-950/90 border border-cyan-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-3 overflow-hidden min-w-0">
+                <div class="w-10 h-10 rounded-lg bg-cyan-900/40 border border-cyan-500/30 flex items-center justify-center text-cyan-400 flex-shrink-0">
+                  <i class="fa-solid fa-file-shield text-lg"></i>
+                </div>
+                <div class="overflow-hidden min-w-0">
+                  <p id="selected-file-name" class="font-mono-code font-bold text-xs sm:text-sm text-slate-100 truncate">sample_file.txt</p>
+                  <p id="selected-file-size" class="text-[11px] font-mono-code text-slate-400">0 KB</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 w-full sm:w-auto flex-shrink-0">
+                <button type="button" id="remove-file-btn" class="p-2 sm:px-3 sm:py-1.5 rounded-lg border border-slate-700 hover:border-red-500 text-slate-400 hover:text-red-400 text-xs transition flex-shrink-0 min-h-[40px] min-w-[40px] flex items-center justify-center cursor-pointer" title="Remove file">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+                <button type="button" id="submit-file-btn" class="btn-cyber-primary flex-1 sm:flex-initial px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg text-xs flex items-center justify-center gap-2 min-h-[40px] cursor-pointer">
+                  <span>Scan File</span>
+                  <i class="fa-solid fa-bolt"></i>
+                </button>
+              </div>
             </div>
-            <div>
-              <label for="file-input" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-lg bg-cyber-900 border border-cyan-500/40 hover:border-cyan-400 text-cyan-300 text-xs font-bold cursor-pointer transition shadow min-h-[42px]">
-                <i class="fa-solid fa-folder-open"></i> Browse Local Files
+
+          </div>
+
+          <!-- Scan Depth Options: Quick Scan vs Complete Scan (Applies to URL & File Scanner) -->
+          <div class="pt-4 border-t border-slate-800/80">
+            <span class="text-[10px] font-cyber font-bold uppercase tracking-wider text-slate-400 block mb-2.5">
+              Analysis Depth & Scan Mode:
+            </span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Option 1: Quick Scan -->
+              <label id="opt-quick-scan-label" class="cursor-pointer relative flex items-start gap-3 p-3 rounded-xl border border-cyan-500/60 bg-cyan-950/40 text-slate-200 transition-all hover:border-cyan-400">
+                <input type="radio" name="scan-depth" id="scan-mode-quick" value="quick" checked class="mt-0.5 text-cyan-400 focus:ring-cyan-400 cursor-pointer">
+                <div class="space-y-0.5 min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 font-cyber font-bold text-xs text-white">
+                    <i class="fa-solid fa-bolt text-cyan-400 text-xs"></i>
+                    <span>Quick Scan</span>
+                    <span class="text-[9px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono-code">Sub-second</span>
+                  </div>
+                  <p class="text-[11px] text-slate-400 font-mono-code leading-tight">
+                    Rapid triage: checks typosquatting, brand lookalikes, TLD risk, and format validity.
+                  </p>
+                </div>
               </label>
-              <input type="file" id="file-input" class="hidden">
+
+              <!-- Option 2: Complete Scan -->
+              <label id="opt-complete-scan-label" class="cursor-pointer relative flex items-start gap-3 p-3 rounded-xl border border-slate-800 bg-cyber-950/60 text-slate-300 transition-all hover:border-emerald-500/50">
+                <input type="radio" name="scan-depth" id="scan-mode-complete" value="complete" class="mt-0.5 text-emerald-400 focus:ring-emerald-400 cursor-pointer">
+                <div class="space-y-0.5 min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 font-cyber font-bold text-xs text-slate-200">
+                    <i class="fa-solid fa-shield-halved text-emerald-400 text-xs"></i>
+                    <span>Complete Scan</span>
+                    <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono-code">Deep Forensic</span>
+                  </div>
+                  <p class="text-[11px] text-slate-400 font-mono-code leading-tight">
+                    Full inspection: Shannon byte entropy, MITRE ATT&CK taxonomy, redirect & payload trace.
+                  </p>
+                </div>
+              </label>
             </div>
           </div>
-          <!-- Scanning Laser Effect -->
-          <div class="absolute left-0 right-0 h-[2px] bg-cyan-400/40 scanning-laser pointer-events-none"></div>
+
         </div>
-
-        <!-- Selected File Preview Card (Responsive Layout) -->
-        <div id="file-preview-card" class="hidden p-4 rounded-xl bg-cyber-950/90 border border-cyan-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-center gap-3 overflow-hidden">
-            <div class="w-10 h-10 rounded-lg bg-cyan-900/40 border border-cyan-500/30 flex items-center justify-center text-cyan-400 flex-shrink-0">
-              <i class="fa-solid fa-file-shield text-lg"></i>
-            </div>
-            <div class="overflow-hidden min-w-0">
-              <p id="selected-file-name" class="font-mono-code font-bold text-xs sm:text-sm text-slate-100 truncate">sample_file.exe</p>
-              <p id="selected-file-size" class="text-[11px] font-mono-code text-slate-400">0 KB</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 w-full sm:w-auto">
-            <button id="remove-file-btn" class="p-2 sm:px-3 sm:py-1.5 rounded-lg border border-slate-700 hover:border-red-500 text-slate-400 hover:text-red-400 text-xs transition flex-shrink-0 min-h-[40px] min-w-[40px] flex items-center justify-center" title="Remove file">
-              <i class="fa-solid fa-trash-can"></i>
-            </button>
-            <button id="submit-file-btn" class="btn-cyber-primary flex-1 sm:flex-initial px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg text-xs flex items-center justify-center gap-2 min-h-[40px]">
-              <span>Scan File</span>
-              <i class="fa-solid fa-bolt"></i>
-            </button>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
 
     <!-- Scanning HUD Modal / Overlay (Mobile-Padded) -->
     <div id="scanning-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4">
@@ -418,7 +418,7 @@
         <!-- Threat Score Circular Dial -->
         <div class="flex items-center justify-center gap-4 sm:gap-5 self-stretch sm:self-center lg:self-auto bg-cyber-950/80 p-4 rounded-xl border border-slate-800 flex-shrink-0">
           <div class="relative w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center flex-shrink-0">
-            <svg class="w-20 h-20 sm:w-24 sm:h-24 transform -rotate-90">
+            <svg viewBox="0 0 96 96" class="w-20 h-20 sm:w-24 sm:h-24 transform -rotate-90">
               <circle cx="48" cy="48" r="45" stroke="#1e293b" stroke-width="6" fill="transparent" />
               <circle 
                 id="score-gauge-circle"
@@ -625,171 +625,19 @@
         </div>
       </div>
 
-    </div>
-
-    <!-- 2. PASSWORD STRENGTH CHECKER & HARDENING LAB -->
-    <div id="password-checker-section" class="cyber-card rounded-xl sm:rounded-2xl p-4 sm:p-7 md:p-8 space-y-6 border-glow-cyan">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-800">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-cyan-950/80 border border-cyan-500/40 flex items-center justify-center text-cyan-400 text-lg flex-shrink-0">
-            <i class="fa-solid fa-shield-halved"></i>
-          </div>
-          <div>
-            <h3 class="font-cyber font-bold text-base sm:text-lg text-white">Smart Password & Credential Lab</h3>
-            <p class="text-xs text-slate-400 font-mono-code mt-0.5">Real-time entropy evaluation, crack-time metrics & defense generator</p>
-          </div>
-        </div>
-        <span class="text-[10px] sm:text-[11px] font-mono-code text-cyan-300 bg-cyan-950/60 border border-cyan-800/80 px-3 py-1 rounded-full self-start sm:self-auto flex items-center gap-1.5 flex-shrink-0">
-          <i class="fa-solid fa-lock text-[10px]"></i> Client-Side Evaluated • 100% Private
-        </span>
-      </div>
-
-      <div class="space-y-4">
-        <!-- Password Input with Show/Hide Toggle -->
-        <div class="relative">
-          <input 
-            type="password" 
-            id="pwd-input" 
-            placeholder="Type any password to test its cryptographic strength..."
-            class="w-full pl-4 pr-12 py-3.5 sm:py-4 rounded-xl bg-cyber-950 border border-slate-700 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 text-slate-100 placeholder-slate-500 text-xs sm:text-sm font-mono-code transition-all"
-            autocomplete="off"
-          >
-          <button 
-            type="button" 
-            id="pwd-toggle-visibility"
-            class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-500 hover:text-cyan-400 transition"
-            title="Toggle visibility"
-          >
-            <i class="fa-regular fa-eye text-sm"></i>
-          </button>
-        </div>
-
-        <!-- Dynamic Real-Time Progress Bar & Quality Indicator -->
-        <div class="space-y-2.5">
-          <div class="w-full bg-slate-900 rounded-full h-3 overflow-hidden border border-slate-800 p-0.5">
-            <div id="pwd-strength-bar" class="h-full rounded-full bg-slate-700 transition-all duration-300" style="width: 0%"></div>
-          </div>
-          
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
-            <div class="flex items-center gap-2">
-              <span class="text-xs text-slate-400">Password Quality:</span>
-              <span id="pwd-strength-text" class="text-xs font-bold text-slate-500">Awaiting your password...</span>
-            </div>
-            <div class="flex items-center gap-3 text-xs font-mono-code">
-              <span class="text-slate-400">Entropy: <span id="pwd-entropy-bits" class="text-cyan-400 font-bold">0 bits</span></span>
-              <span class="text-slate-600">•</span>
-              <span class="text-slate-400">Crack Time: <span id="pwd-crack-time" class="text-slate-300 font-bold">Instant</span></span>
-            </div>
-          </div>
-
-          <!-- Dynamic Checklist -->
-          <div id="pwd-checklist" class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] font-mono-code text-slate-500 pt-1">
-            <span id="chk-len" class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 transition">10+ characters</span>
-            <span id="chk-mix" class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 transition">Upper & lower</span>
-            <span id="chk-num" class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 transition">Numbers (0-9)</span>
-            <span id="chk-sym" class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 transition">Symbols (!@#$)</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- ONE-CLICK STRONG PASSWORD GENERATOR -->
-      <div class="p-4 sm:p-5 rounded-xl bg-cyber-950/80 border border-cyan-900/40 space-y-3">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-          <div class="flex items-center gap-2">
-            <i class="fa-solid fa-wand-magic-sparkles text-cyan-400 text-xs sm:text-sm"></i>
-            <span class="text-xs font-cyber font-bold uppercase tracking-wider text-slate-200">One-Click Strong Password Generator</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <select id="pwd-gen-type" class="bg-slate-900 border border-slate-700 text-slate-300 text-xs font-mono-code rounded-lg px-2.5 py-1.5 focus:border-cyan-400 focus:outline-none">
-              <option value="complex">16-Char High-Entropy</option>
-              <option value="passphrase">4-Word Passphrase</option>
-              <option value="ultra">20-Char Military Grade</option>
-            </select>
-            <button 
-              type="button" 
-              id="btn-generate-password"
-              class="px-3.5 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/50 text-cyan-300 text-xs font-bold font-cyber flex items-center gap-1.5 transition active:scale-95 cursor-pointer"
-            >
-              <i class="fa-solid fa-arrows-rotate text-xs"></i>
-              <span>Generate</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Generated Result Display & Copy Action -->
-        <div class="flex items-center gap-2 bg-slate-900/90 border border-slate-800 rounded-xl p-2 sm:p-2.5">
-          <div id="generated-pwd-display" class="flex-grow font-mono-code text-xs sm:text-sm text-cyan-400 px-2 py-1 select-all break-all overflow-x-auto">
-            Click "Generate" for an unbreakable credential...
-          </div>
-          <button 
-            type="button" 
-            id="btn-copy-generated-pwd"
-            class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-mono-code font-semibold flex items-center gap-1.5 transition flex-shrink-0 cursor-pointer"
-            title="Copy to clipboard"
-          >
-            <i class="fa-regular fa-copy"></i>
-            <span class="hidden xs:inline">Copy</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- CLEAR GUIDANCE ON CREATING STRONG PASSWORDS -->
-      <div class="space-y-3 pt-2">
-        <h4 class="text-xs font-cyber font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
-          <i class="fa-solid fa-lightbulb text-amber-400"></i> Cyber Safety Guidance: Rules for Unbreakable Passwords
-        </h4>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1.5">
-            <div class="flex items-center gap-2 text-cyan-400 text-xs font-bold">
-              <i class="fa-solid fa-ruler-horizontal"></i>
-              <span>Length Over Complexity</span>
-            </div>
-            <p class="text-[11px] text-slate-400 leading-relaxed font-mono-code">
-              Aim for 14+ characters. Every extra character exponentially multiplies bruteforce crack resistance billions of times.
-            </p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1.5">
-            <div class="flex items-center gap-2 text-emerald-400 text-xs font-bold">
-              <i class="fa-solid fa-quote-left"></i>
-              <span>Multi-Word Passphrases</span>
-            </div>
-            <p class="text-[11px] text-slate-400 leading-relaxed font-mono-code">
-              Combine 3 to 4 random, memorable words (e.g., <code class="text-emerald-300">solar-falcon-orbit-9</code>). Extremely hard for GPUs to crack.
-            </p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1.5">
-            <div class="flex items-center gap-2 text-amber-400 text-xs font-bold">
-              <i class="fa-solid fa-ban"></i>
-              <span>Zero Predictability</span>
-            </div>
-            <p class="text-[11px] text-slate-400 leading-relaxed font-mono-code">
-              Never use birthdays, phone numbers, keyboard walks (<code class="text-amber-300">qwerty</code>, <code class="text-amber-300">123456</code>), or dictionary words.
-            </p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1.5">
-            <div class="flex items-center gap-2 text-purple-400 text-xs font-bold">
-              <i class="fa-solid fa-key"></i>
-              <span>Isolation & Multi-Factor</span>
-            </div>
-            <p class="text-[11px] text-slate-400 leading-relaxed font-mono-code">
-              Never reuse credentials across accounts. Store unique secrets in a password manager and enforce 2FA/Passkeys everywhere.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
+    </div> <!-- END OF #scan-results-card -->
     </div> <!-- END OF lg:col-span-8 -->
 
-    <!-- RIGHT / SIDEBAR INTELLIGENCE & UTILITY PANEL (lg:col-span-4) -->
-    <aside class="lg:col-span-4 space-y-6">
+    <!-- RIGHT / USAGE GUIDE SIDEBAR PANEL (lg:col-span-4) -->
+    <aside class="lg:col-span-4 min-w-0 w-full">
       
-      <!-- CARD 1: CLEAR USAGE STEPS ("How to Use CyberVigil AI") -->
-      <div class="cyber-card rounded-xl sm:rounded-2xl p-4 sm:p-5 border-glow-cyan space-y-4 bg-cyber-900/80">
+      <!-- USAGE GUIDE CARD ("How It Works / Usage Guide" aligned beside Threat Engine) -->
+      <div id="how-it-works-card" class="cyber-card rounded-xl sm:rounded-2xl p-4 sm:p-5 border-glow-cyan space-y-4 bg-cyber-900/80">
         <div class="flex items-center justify-between border-b border-slate-800/80 pb-3">
           <h3 class="font-cyber font-bold text-xs sm:text-sm text-white flex items-center gap-2">
             <i class="fa-solid fa-compass text-cyan-400"></i> HOW IT WORKS // USAGE GUIDE
           </h3>
-          <span class="text-[10px] font-mono-code text-cyan-300 bg-cyan-950/60 border border-cyan-800/80 px-2 py-0.5 rounded-full">
+          <span class="text-[10px] font-mono-code text-cyan-300 bg-cyan-950/60 border border-cyan-800/80 px-2 py-0.5 rounded-full flex-shrink-0">
             4 Steps
           </span>
         </div>
@@ -801,8 +649,8 @@
               1
             </span>
             <div class="space-y-0.5">
-              <p class="font-bold text-slate-100">Input Target Link or Payload</p>
-              <p class="text-[11px] text-slate-400 leading-tight">Paste a suspicious URL, IP address, or upload an unknown document/binary.</p>
+              <p class="font-bold text-slate-100">Input Target Link or File</p>
+              <p class="text-[11px] text-slate-400 leading-tight">Paste any website link or upload a document, script, or binary to inspect.</p>
             </div>
           </div>
 
@@ -824,7 +672,7 @@
             </span>
             <div class="space-y-0.5">
               <p class="font-bold text-slate-100">Inspect 0–100 Threat Score</p>
-              <p class="text-[11px] text-slate-400 leading-tight">Review severity badges, Shannon entropy, heuristic failures, and MITRE mapping.</p>
+              <p class="text-[11px] text-slate-400 leading-tight">Review severity badges, 8-step security checklist, Shannon entropy, and findings.</p>
             </div>
           </div>
 
@@ -835,85 +683,9 @@
             </span>
             <div class="space-y-0.5">
               <p class="font-bold text-slate-100">Export Official Threat Report</p>
-              <p class="text-[11px] text-slate-400 leading-tight">Download machine-readable JSON audit or 1-click printable/PDF executive report.</p>
+              <p class="text-[11px] text-slate-400 leading-tight">Download machine-readable JSON audit or 1-click printable/PDF/JPG report.</p>
             </div>
           </div>
-        </div>
-      </div>
-
-      <!-- CARD 2: LIVE THREAT TELEMETRY & SYSTEM STATUS -->
-      <div class="cyber-card rounded-xl sm:rounded-2xl p-4 sm:p-5 border border-slate-800 space-y-3.5 bg-cyber-900/60">
-        <div class="flex items-center justify-between border-b border-slate-800/80 pb-3">
-          <h3 class="font-cyber font-bold text-xs sm:text-sm text-slate-200 flex items-center gap-2">
-            <i class="fa-solid fa-satellite-dish text-cyan-400"></i> TELEMETRY & ENGINE STATUS
-          </h3>
-          <span class="inline-flex items-center gap-1.5 text-[10px] font-mono-code text-emerald-400 bg-emerald-950/60 border border-emerald-500/40 px-2.5 py-0.5 rounded-full">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> Live
-          </span>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5 text-xs font-mono-code">
-          <div class="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1">
-            <span class="text-[10px] text-slate-500 uppercase">Detection Engine</span>
-            <p class="text-xs font-bold text-cyan-400">Heuristic v2.4</p>
-          </div>
-          <div class="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1">
-            <span class="text-[10px] text-slate-500 uppercase">Active Vectors</span>
-            <p class="text-xs font-bold text-slate-200">6 Sub-Systems</p>
-          </div>
-          <div class="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1">
-            <span class="text-[10px] text-slate-500 uppercase">Threat Taxonomy</span>
-            <p class="text-xs font-bold text-slate-200">MITRE ATT&CK</p>
-          </div>
-          <div class="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1">
-            <span class="text-[10px] text-slate-500 uppercase">Privacy State</span>
-            <p class="text-xs font-bold text-emerald-400">Zero-Log Client</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- CARD 3: SECURITY TOOLS & HUBS -->
-      <div class="cyber-card rounded-xl sm:rounded-2xl p-4 sm:p-5 border border-slate-800 space-y-3 bg-cyber-900/60">
-        <h3 class="font-cyber font-bold text-xs sm:text-sm text-slate-200 flex items-center gap-2 border-b border-slate-800/80 pb-3">
-          <i class="fa-solid fa-toolbox text-cyan-400"></i> SECURITY TOOLS & HUBS
-        </h3>
-        <div class="space-y-2 text-xs font-mono-code">
-          <a href="/official-links" class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-emerald-500/50 hover:bg-emerald-950/20 text-slate-300 hover:text-emerald-300 transition group min-h-[44px]">
-            <span class="flex items-center gap-2">
-              <i class="fa-solid fa-building-shield text-emerald-400 text-sm"></i>
-              <span class="font-bold">Official Test Links Hub</span>
-            </span>
-            <i class="fa-solid fa-arrow-right text-[11px] group-hover:translate-x-1 transition-transform"></i>
-          </a>
-          <a href="/session-history" class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-amber-950/20 text-slate-300 hover:text-amber-300 transition group min-h-[44px]">
-            <span class="flex items-center gap-2">
-              <i class="fa-solid fa-clock-rotate-left text-amber-400 text-sm"></i>
-              <span class="font-bold">Filterable Session Logs</span>
-            </span>
-            <i class="fa-solid fa-arrow-right text-[11px] group-hover:translate-x-1 transition-transform"></i>
-          </a>
-          <a href="/security-academy" class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-purple-500/50 hover:bg-purple-950/20 text-slate-300 hover:text-purple-300 transition group min-h-[44px]">
-            <span class="flex items-center gap-2">
-              <i class="fa-solid fa-graduation-cap text-purple-400 text-sm"></i>
-              <span class="font-bold">Security Academy</span>
-            </span>
-            <i class="fa-solid fa-arrow-right text-[11px] group-hover:translate-x-1 transition-transform"></i>
-          </a>
-        </div>
-      </div>
-
-      <!-- CARD 4: RECENT SCAN ACTIVITY MINI-FEED -->
-      <div class="cyber-card rounded-xl sm:rounded-2xl p-4 sm:p-5 border border-slate-800 space-y-3 bg-cyber-900/60">
-        <div class="flex items-center justify-between border-b border-slate-800/80 pb-3">
-          <h3 class="font-cyber font-bold text-xs sm:text-sm text-slate-200 flex items-center gap-2">
-            <i class="fa-solid fa-history text-cyan-400"></i> RECENT EVALUATIONS
-          </h3>
-          <a href="/session-history" class="text-[10px] font-mono-code text-cyan-400 hover:underline">
-            View All
-          </a>
-        </div>
-        <div id="sidebar-recent-scans" class="space-y-2 text-xs font-mono-code">
-          <p class="text-slate-500 text-[11px] italic text-center py-3">No scans recorded yet in this session.</p>
         </div>
       </div>
 
@@ -921,312 +693,7 @@
 
     </div> <!-- END OF lg:grid-cols-12 -->
 
-    <!-- SECURITY & CONTENT TOOL SUITE -->
-    <section id="security-tools-suite" class="space-y-6 pt-6 border-t border-slate-900/80">
-      
-      <!-- Section Header with Category Filter Tabs -->
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
-            <h2 class="font-cyber font-bold text-sm sm:text-base md:text-lg text-white uppercase tracking-wider flex items-center gap-2">
-              <i class="fa-solid fa-toolbox text-cyan-400"></i> SECURITY & CONTENT TOOL SUITE
-            </h2>
-          </div>
-          <p class="text-xs text-slate-400 font-mono-code mt-1">
-            Zero-friction network lookups, content analyzers, cryptographic decoders & forensic inspect tools
-          </p>
-        </div>
-
-        <!-- Filter Pills -->
-        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <button type="button" data-filter="all" class="tool-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono-code font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 transition">
-            All (12)
-          </button>
-          <button type="button" data-filter="network" class="tool-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono-code text-slate-400 hover:text-slate-200 bg-slate-900 border border-slate-800 transition">
-            Network & SSL
-          </button>
-          <button type="button" data-filter="content" class="tool-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono-code text-slate-400 hover:text-slate-200 bg-slate-900 border border-slate-800 transition">
-            Content & Payloads
-          </button>
-          <button type="button" data-filter="crypto" class="tool-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono-code text-slate-400 hover:text-slate-200 bg-slate-900 border border-slate-800 transition">
-            Crypto & Hashes
-          </button>
-        </div>
-      </div>
-
-      <!-- 12 Tool Cards Grid -->
-      <div id="tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
-        
-        <!-- Tool 1: Domain & DNS Resolver -->
-        <div class="tool-card cyber-card p-4 sm:p-5 rounded-xl sm:rounded-2xl space-y-3.5 hover:border-cyan-400/50 transition flex flex-col justify-between group" data-category="network" data-tool="dns">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between">
-              <div class="w-10 h-10 rounded-xl bg-cyan-950/80 border border-cyan-500/40 flex items-center justify-center text-cyan-400 text-lg group-hover:scale-110 transition-transform">
-                <i class="fa-solid fa-globe"></i>
-              </div>
-              <span class="text-[10px] font-mono-code text-cyan-300 bg-cyan-950/60 border border-cyan-800/80 px-2 py-0.5 rounded-full">
-                DNS / Network
-              </span>
-            </div>
-            <h3 class="font-cyber font-bold text-sm text-white group-hover:text-cyan-300 transition-colors">Domain & DNS Resolver</h3>
-            <p class="text-xs text-slate-400 leading-relaxed font-mono-code">
-              Query live A, AAAA, MX, and TXT DNS records to verify domain infrastructure and anti-spoofing setups.
-            </p>
-          </div>
-          <button type="button" data-open-tool="dns" class="w-full py-2.5 rounded-xl bg-cyan-950/40 hover:bg-cyan-900/50 border border-cyan-500/40 text-cyan-300 text-xs font-mono-code font-bold transition flex items-center justify-center gap-2 shadow-sm min-h-[40px] cursor-pointer">
-            <i class="fa-solid fa-terminal text-cyan-400 text-xs"></i>
-            <span>Launch Resolver</span>
-          </button>
-        </div>
-
-        <!-- Tool 2: SSL/TLS Certificate Inspector -->
-        <div class="tool-card cyber-card p-4 sm:p-5 rounded-xl sm:rounded-2xl space-y-3.5 hover:border-emerald-400/50 transition flex flex-col justify-between group" data-category="network" data-tool="ssl">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between">
-              <div class="w-10 h-10 rounded-xl bg-emerald-950/80 border border-emerald-500/40 flex items-center justify-center text-emerald-400 text-lg group-hover:scale-110 transition-transform">
-                <i class="fa-solid fa-shield-halved"></i>
-              </div>
-              <span class="text-[10px] font-mono-code text-emerald-300 bg-emerald-950/60 border border-emerald-800/80 px-2 py-0.5 rounded-full">
-                TLS / Trust
-              </span>
-            </div>
-            <h3 class="font-cyber font-bold text-sm text-white group-hover:text-emerald-300 transition-colors">SSL/TLS Cert Inspector</h3>
-            <p class="text-xs text-slate-400 leading-relaxed font-mono-code">
-              Live certificate chain handshake to inspect CA issuer, validity window, days to expiry, and SHA-256 fingerprint.
-            </p>
-          </div>
-          <button type="button" data-open-tool="ssl" class="w-full py-2.5 rounded-xl bg-emerald-950/40 hover:bg-emerald-900/50 border border-emerald-500/40 text-emerald-300 text-xs font-mono-code font-bold transition flex items-center justify-center gap-2 shadow-sm min-h-[40px] cursor-pointer">
-            <i class="fa-solid fa-lock text-emerald-400 text-xs"></i>
-            <span>Inspect Certificate</span>
-          </button>
-        </div>
-
-        <!-- Tool 3: IP & Network Subnet Lookup -->
-        <div class="tool-card cyber-card p-4 sm:p-5 rounded-xl sm:rounded-2xl space-y-3.5 hover:border-blue-400/50 transition flex flex-col justify-between group" data-category="network" data-tool="ip">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between">
-              <div class="w-10 h-10 rounded-xl bg-blue-950/80 border border-blue-500/40 flex items-center justify-center text-blue-400 text-lg group-hover:scale-110 transition-transform">
-                <i class="fa-solid fa-network-wired"></i>
-              </div>
-              <span class="text-[10px] font-mono-code text-blue-300 bg-blue-950/60 border border-blue-800/80 px-2 py-0.5 rounded-full">
-                IP Forensics
-              </span>
-            </div>
-            <h3 class="font-cyber font-bold text-sm text-white group-hover:text-blue-300 transition-colors">IP & Subnet Lookup</h3>
-            <p class="text-xs text-slate-400 leading-relaxed font-mono-code">
-              Inspect IPv4/IPv6 classification, RFC 1918 private vs public scope, loopback detection, and reverse PTR DNS.
-            </p>
-          </div>
-          <button type="button" data-open-tool="ip" class="w-full py-2.5 rounded-xl bg-blue-950/40 hover:bg-blue-900/50 border border-blue-500/40 text-blue-300 text-xs font-mono-code font-bold transition flex items-center justify-center gap-2 shadow-sm min-h-[40px] cursor-pointer">
-            <i class="fa-solid fa-magnifying-glass text-blue-400 text-xs"></i>
-            <span>Lookup IP Address</span>
-          </button>
-        </div>
-
-        <!-- Tool 4: QR Code Quishing Analyzer -->
-        <div class="tool-card cyber-card p-4 sm:p-5 rounded-xl sm:rounded-2xl space-y-3.5 hover:border-amber-400/50 transition flex flex-col justify-between group" data-category="content" data-tool="quishing">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between">
-              <div class="w-10 h-10 rounded-xl bg-amber-950/80 border border-amber-500/40 flex items-center justify-center text-amber-400 text-lg group-hover:scale-110 transition-transform">
-                <i class="fa-solid fa-qrcode"></i>
-              </div>
-              <span class="text-[10px] font-mono-code text-amber-300 bg-amber-950/60 border border-amber-800/80 px-2 py-0.5 rounded-full">
-                Anti-Quishing
-              </span>
-            </div>
-            <h3 class="font-cyber font-bold text-sm text-white group-hover:text-amber-300 transition-colors">QR Quishing Analyzer</h3>
-            <p class="text-xs text-slate-400 leading-relaxed font-mono-code">
-              Extract and audit hidden payloads from QR codes to safeguard against deceptive physical and email quishing attacks.
-            </p>
-          </div>
-          <button type="button" data-open-tool="quishing" class="w-full py-2.5 rounded-xl bg-amber-950/40 hover:bg-amber-900/50 border border-amber-500/40 text-amber-300 text-xs font-mono-code font-bold transition flex items-center justify-center gap-2 shadow-sm min-h-[40px] cursor-pointer">
-            <i class="fa-solid fa-camera text-amber-400 text-xs"></i>
-            <span>Scan QR Code</span>
-          </button>
-        </div>
-
-        <!-- Tool 5: Safe QR Code Generator -->
-        <div class="tool-card cyber-card p-4 sm:p-5 rounded-xl sm:rounded-2xl space-y-3.5 hover:border-teal-400/50 transition flex flex-col justify-between group" data-category="content" data-tool="qrgen">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between">
-              <div class="w-10 h-10 rounded-xl bg-teal-950/80 border border-teal-500/40 flex items-center justify-center text-teal-400 text-lg group-hover:scale-110 transition-transform">
-                <i class="fa-solid fa-wand-magic-sparkles"></i>
-              </div>
-              <span class="text-[10px] font-mono-code text-teal-300 bg-teal-950/60 border border-teal-800/80 px-2 py-0.5 rounded-full">
-                Clean Delivery
-              </span>
-            </div>
-            <h3 class="font-cyber font-bold text-sm text-white group-hover:text-teal-300 transition-colors">Safe QR Code Generator</h3>
-            <p class="text-xs text-slate-400 leading-relaxed font-mono-code">
-              Generate clean, client-rendered QR codes without third-party analytics, tracking redirections, or telemetry leaks.
-            </p>
-          </div>
-          <button type="button" data-open-tool="qrgen" class="w-full py-2.5 rounded-xl bg-teal-950/40 hover:bg-teal-900/50 border border-teal-500/40 text-teal-300 text-xs font-mono-code font-bold transition flex items-center justify-center gap-2 shadow-sm min-h-[40px] cursor-pointer">
-            <i class="fa-solid fa-plus text-teal-400 text-xs"></i>
-            <span>Generate QR</span>
-          </button>
-        </div>
-
-        <!-- Tool 6: Base64 / Hex / URL Obfuscation Decoder -->
-        <div class="tool-card cyber-card p-4 sm:p-5 rounded-xl sm:rounded-2xl space-y-3.5 hover:border-purple-400/50 transition flex flex-col justify-between group" data-category="content" data-tool="codec">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between">
-              <div class="w-10 h-10 rounded-xl bg-purple-950/80 border border-purple-500/40 flex items-center justify-center text-purple-400 text-lg group-hover:scale-110 transition-transform">
-                <i class="fa-solid fa-code-compare"></i>
-              </div>
-              <span class="text-[10px] font-mono-code text-purple-300 bg-purple-950/60 border border-purple-800/80 px-2 py-0.5 rounded-full">
-                Deobfuscator
-              </span>
-            </div>
-            <h3 class="font-cyber font-bold text-sm text-white group-hover:text-purple-300 transition-colors">Encode / Decode Studio</h3>
-            <p class="text-xs text-slate-400 leading-relaxed font-mono-code">
-              Unpack Base64, Hexadecimal, Binary, and URL percent-encoding layers commonly used in stealth cyber payloads.
-            </p>
-          </div>
-          <button type="button" data-open-tool="codec" class="w-full py-2.5 rounded-xl bg-purple-950/40 hover:bg-purple-900/50 border border-purple-500/40 text-purple-300 text-xs font-mono-code font-bold transition flex items-center justify-center gap-2 shadow-sm min-h-[40px] cursor-pointer">
-            <i class="fa-solid fa-bolt text-purple-400 text-xs"></i>
-            <span>Decode Strings</span>
-          </button>
-        </div>
-
-        <!-- Tool 7: Hidden Character & Unicode RLO Detector -->
-        <div class="tool-card cyber-card p-4 sm:p-5 rounded-xl sm:rounded-2xl space-y-3.5 hover:border-rose-400/50 transition flex flex-col justify-between group" data-category="content" data-tool="unicode">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between">
-              <div class="w-10 h-10 rounded-xl bg-rose-950/80 border border-rose-500/40 flex items-center justify-center text-rose-400 text-lg group-hover:scale-110 transition-transform">
-                <i class="fa-solid fa-eye-slash"></i>
-              </div>
-              <span class="text-[10px] font-mono-code text-rose-300 bg-rose-950/60 border border-rose-800/80 px-2 py-0.5 rounded-full">
-                Invisible Traps
-              </span>
-            </div>
-            <h3 class="font-cyber font-bold text-sm text-white group-hover:text-rose-300 transition-colors">Hidden Unicode & RLO Detector</h3>
-            <p class="text-xs text-slate-400 leading-relaxed font-mono-code">
-              Flag zero-width spaces, soft hyphens, Right-to-Left Override (RLO \u202E), and deceptive Cyrillic homoglyphs.
-            </p>
-          </div>
-          <button type="button" data-open-tool="unicode" class="w-full py-2.5 rounded-xl bg-rose-950/40 hover:bg-rose-900/50 border border-rose-500/40 text-rose-300 text-xs font-mono-code font-bold transition flex items-center justify-center gap-2 shadow-sm min-h-[40px] cursor-pointer">
-            <i class="fa-solid fa-ghost text-rose-400 text-xs"></i>
-            <span>Inspect Characters</span>
-          </button>
-        </div>
-
-        <!-- Tool 8: Message & Phishing Lure Analyzer -->
-        <div class="tool-card cyber-card p-4 sm:p-5 rounded-xl sm:rounded-2xl space-y-3.5 hover:border-red-400/50 transition flex flex-col justify-between group" data-category="content" data-tool="lure">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between">
-              <div class="w-10 h-10 rounded-xl bg-red-950/80 border border-red-500/40 flex items-center justify-center text-red-400 text-lg group-hover:scale-110 transition-transform">
-                <i class="fa-solid fa-envelope-open-text"></i>
-              </div>
-              <span class="text-[10px] font-mono-code text-red-300 bg-red-950/60 border border-red-800/80 px-2 py-0.5 rounded-full">
-                Social Eng.
-              </span>
-            </div>
-            <h3 class="font-cyber font-bold text-sm text-white group-hover:text-red-300 transition-colors">Phishing Lure Analyzer</h3>
-            <p class="text-xs text-slate-400 leading-relaxed font-mono-code">
-              Scan email, SMS, or ticket text for artificial urgency cues, coercive payment threats, and calculate a Lure Risk Score.
-            </p>
-          </div>
-          <button type="button" data-open-tool="lure" class="w-full py-2.5 rounded-xl bg-red-950/40 hover:bg-red-900/50 border border-red-500/40 text-red-300 text-xs font-mono-code font-bold transition flex items-center justify-center gap-2 shadow-sm min-h-[40px] cursor-pointer">
-            <i class="fa-solid fa-triangle-exclamation text-red-400 text-xs"></i>
-            <span>Analyze Message</span>
-          </button>
-        </div>
-
-        <!-- Tool 9: Deep URL Structure Anatomy Parser -->
-        <div class="tool-card cyber-card p-4 sm:p-5 rounded-xl sm:rounded-2xl space-y-3.5 hover:border-indigo-400/50 transition flex flex-col justify-between group" data-category="content" data-tool="urlparser">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between">
-              <div class="w-10 h-10 rounded-xl bg-indigo-950/80 border border-indigo-500/40 flex items-center justify-center text-indigo-400 text-lg group-hover:scale-110 transition-transform">
-                <i class="fa-solid fa-diagram-project"></i>
-              </div>
-              <span class="text-[10px] font-mono-code text-indigo-300 bg-indigo-950/60 border border-indigo-800/80 px-2 py-0.5 rounded-full">
-                URL Anatomy
-              </span>
-            </div>
-            <h3 class="font-cyber font-bold text-sm text-white group-hover:text-indigo-300 transition-colors">Deep URL Anatomy Parser</h3>
-            <p class="text-xs text-slate-400 leading-relaxed font-mono-code">
-              Dissect protocol, credentials, FQDN subdomains, path tokens, and query redirect traps into structured forensic tables.
-            </p>
-          </div>
-          <button type="button" data-open-tool="urlparser" class="w-full py-2.5 rounded-xl bg-indigo-950/40 hover:bg-indigo-900/50 border border-indigo-500/40 text-indigo-300 text-xs font-mono-code font-bold transition flex items-center justify-center gap-2 shadow-sm min-h-[40px] cursor-pointer">
-            <i class="fa-solid fa-code text-indigo-400 text-xs"></i>
-            <span>Parse Anatomy</span>
-          </button>
-        </div>
-
-        <!-- Tool 10: Cryptographic Hash Generator -->
-        <div class="tool-card cyber-card p-4 sm:p-5 rounded-xl sm:rounded-2xl space-y-3.5 hover:border-cyan-400/50 transition flex flex-col justify-between group" data-category="crypto" data-tool="hash">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between">
-              <div class="w-10 h-10 rounded-xl bg-cyan-950/80 border border-cyan-500/40 flex items-center justify-center text-cyan-400 text-lg group-hover:scale-110 transition-transform">
-                <i class="fa-solid fa-fingerprint"></i>
-              </div>
-              <span class="text-[10px] font-mono-code text-cyan-300 bg-cyan-950/60 border border-cyan-800/80 px-2 py-0.5 rounded-full">
-                Integrity
-              </span>
-            </div>
-            <h3 class="font-cyber font-bold text-sm text-white group-hover:text-cyan-300 transition-colors">Crypto Hash Generator</h3>
-            <p class="text-xs text-slate-400 leading-relaxed font-mono-code">
-              Calculate instant cryptographic checksums (SHA-256, SHA-512, SHA-1, MD5) for forensic verification and IoC tagging.
-            </p>
-          </div>
-          <button type="button" data-open-tool="hash" class="w-full py-2.5 rounded-xl bg-cyan-950/40 hover:bg-cyan-900/50 border border-cyan-500/40 text-cyan-300 text-xs font-mono-code font-bold transition flex items-center justify-center gap-2 shadow-sm min-h-[40px] cursor-pointer">
-            <i class="fa-solid fa-hashtag text-cyan-400 text-xs"></i>
-            <span>Generate Hashes</span>
-          </button>
-        </div>
-
-        <!-- Tool 11: JWT Debugger & Signature Inspector -->
-        <div class="tool-card cyber-card p-4 sm:p-5 rounded-xl sm:rounded-2xl space-y-3.5 hover:border-amber-400/50 transition flex flex-col justify-between group" data-category="crypto" data-tool="jwt">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between">
-              <div class="w-10 h-10 rounded-xl bg-amber-950/80 border border-amber-500/40 flex items-center justify-center text-amber-400 text-lg group-hover:scale-110 transition-transform">
-                <i class="fa-solid fa-key"></i>
-              </div>
-              <span class="text-[10px] font-mono-code text-amber-300 bg-amber-950/60 border border-amber-800/80 px-2 py-0.5 rounded-full">
-                Token Security
-              </span>
-            </div>
-            <h3 class="font-cyber font-bold text-sm text-white group-hover:text-amber-300 transition-colors">JWT Token Debugger</h3>
-            <p class="text-xs text-slate-400 leading-relaxed font-mono-code">
-              Decode JSON Web Tokens, parse header algs, examine payload claims, verify expiry timestamps, and flag "alg: none" flaws.
-            </p>
-          </div>
-          <button type="button" data-open-tool="jwt" class="w-full py-2.5 rounded-xl bg-amber-950/40 hover:bg-amber-900/50 border border-amber-500/40 text-amber-300 text-xs font-mono-code font-bold transition flex items-center justify-center gap-2 shadow-sm min-h-[40px] cursor-pointer">
-            <i class="fa-solid fa-unlock-keyhole text-amber-400 text-xs"></i>
-            <span>Debug JWT Token</span>
-          </button>
-        </div>
-
-        <!-- Tool 12: Unix Timestamp & Epoch Forensics Converter -->
-        <div class="tool-card cyber-card p-4 sm:p-5 rounded-xl sm:rounded-2xl space-y-3.5 hover:border-emerald-400/50 transition flex flex-col justify-between group" data-category="crypto" data-tool="timestamp">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between">
-              <div class="w-10 h-10 rounded-xl bg-emerald-950/80 border border-emerald-500/40 flex items-center justify-center text-emerald-400 text-lg group-hover:scale-110 transition-transform">
-                <i class="fa-solid fa-clock"></i>
-              </div>
-              <span class="text-[10px] font-mono-code text-emerald-300 bg-emerald-950/60 border border-emerald-800/80 px-2 py-0.5 rounded-full">
-                Log Forensics
-              </span>
-            </div>
-            <h3 class="font-cyber font-bold text-sm text-white group-hover:text-emerald-300 transition-colors">Timestamp & Epoch Converter</h3>
-            <p class="text-xs text-slate-400 leading-relaxed font-mono-code">
-              Convert Unix seconds and milliseconds to ISO 8601 UTC and local timestamps for log forensics and incident timeline alignment.
-            </p>
-          </div>
-          <button type="button" data-open-tool="timestamp" class="w-full py-2.5 rounded-xl bg-emerald-950/40 hover:bg-emerald-900/50 border border-emerald-500/40 text-emerald-300 text-xs font-mono-code font-bold transition flex items-center justify-center gap-2 shadow-sm min-h-[40px] cursor-pointer">
-            <i class="fa-solid fa-calendar-days text-emerald-400 text-xs"></i>
-            <span>Convert Epoch</span>
-          </button>
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- 3. ADVANCED SECURITY MODULES & TOOLS (AT THE VERY BOTTOM) -->
+    <!-- ADVANCED SECURITY MODULES & TOOLS (AT THE BOTTOM NEAR FOOTER) -->
     <div id="advanced-modules-section" class="space-y-4 pt-6 border-t border-slate-900/80">
       <div class="flex items-center justify-between">
         <h2 class="font-cyber font-bold text-xs sm:text-sm text-slate-300 uppercase tracking-wider flex items-center gap-2">
@@ -1288,394 +755,6 @@
         </div>
 
       </div>
-    </div>
-
-    <!-- INTERACTIVE TOOL WORKBENCH MODAL -->
-    <div id="tool-workbench-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 md:p-6 bg-cyber-950/85 backdrop-blur-md transition-opacity duration-300">
-      
-      <div class="relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-cyber-900 border border-cyan-500/40 rounded-2xl shadow-2xl shadow-cyan-950/80 overflow-hidden font-mono-code text-xs">
-        
-        <!-- Modal Top Bar -->
-        <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-slate-800 bg-cyber-950/80 flex-shrink-0">
-          <div class="flex items-center gap-2.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
-            <div class="flex items-center gap-2">
-              <i id="wb-modal-header-icon" class="fa-solid fa-toolbox text-cyan-400 text-sm"></i>
-              <h3 id="wb-modal-header-title" class="font-cyber font-bold text-sm sm:text-base text-white uppercase tracking-wider">
-                Security Tool Workbench
-              </h3>
-            </div>
-            <span id="wb-modal-header-tag" class="hidden xs:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-950 text-cyan-300 border border-cyan-800">
-              Active Module
-            </span>
-          </div>
-
-          <button 
-            type="button" 
-            id="close-workbench-modal" 
-            class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition cursor-pointer"
-            title="Close Workbench (Esc)"
-          >
-            <i class="fa-solid fa-xmark text-sm"></i>
-          </button>
-        </div>
-
-        <!-- Horizontal Scrollable Tabs Switcher -->
-        <div class="flex items-center gap-1.5 px-3 sm:px-5 py-2 border-b border-slate-800/80 bg-slate-950/60 overflow-x-auto flex-shrink-0 scrollbar-thin">
-          <button type="button" data-wb-tab="dns" class="wb-tab-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 transition">
-            <i class="fa-solid fa-globe mr-1"></i> DNS
-          </button>
-          <button type="button" data-wb-tab="ssl" class="wb-tab-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap text-slate-400 hover:text-slate-200 border border-transparent transition">
-            <i class="fa-solid fa-shield-halved mr-1"></i> SSL
-          </button>
-          <button type="button" data-wb-tab="ip" class="wb-tab-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap text-slate-400 hover:text-slate-200 border border-transparent transition">
-            <i class="fa-solid fa-network-wired mr-1"></i> IP
-          </button>
-          <button type="button" data-wb-tab="quishing" class="wb-tab-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap text-slate-400 hover:text-slate-200 border border-transparent transition">
-            <i class="fa-solid fa-qrcode mr-1"></i> Quishing
-          </button>
-          <button type="button" data-wb-tab="qrgen" class="wb-tab-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap text-slate-400 hover:text-slate-200 border border-transparent transition">
-            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> QR Gen
-          </button>
-          <button type="button" data-wb-tab="codec" class="wb-tab-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap text-slate-400 hover:text-slate-200 border border-transparent transition">
-            <i class="fa-solid fa-code-compare mr-1"></i> Codec
-          </button>
-          <button type="button" data-wb-tab="unicode" class="wb-tab-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap text-slate-400 hover:text-slate-200 border border-transparent transition">
-            <i class="fa-solid fa-eye-slash mr-1"></i> Unicode
-          </button>
-          <button type="button" data-wb-tab="lure" class="wb-tab-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap text-slate-400 hover:text-slate-200 border border-transparent transition">
-            <i class="fa-solid fa-envelope-open-text mr-1"></i> Lure
-          </button>
-          <button type="button" data-wb-tab="urlparser" class="wb-tab-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap text-slate-400 hover:text-slate-200 border border-transparent transition">
-            <i class="fa-solid fa-diagram-project mr-1"></i> URL
-          </button>
-          <button type="button" data-wb-tab="hash" class="wb-tab-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap text-slate-400 hover:text-slate-200 border border-transparent transition">
-            <i class="fa-solid fa-fingerprint mr-1"></i> Hash
-          </button>
-          <button type="button" data-wb-tab="jwt" class="wb-tab-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap text-slate-400 hover:text-slate-200 border border-transparent transition">
-            <i class="fa-solid fa-key mr-1"></i> JWT
-          </button>
-          <button type="button" data-wb-tab="timestamp" class="wb-tab-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap text-slate-400 hover:text-slate-200 border border-transparent transition">
-            <i class="fa-solid fa-clock mr-1"></i> Epoch
-          </button>
-        </div>
-
-        <!-- Scrollable Modal Body (Panels) -->
-        <div class="p-4 sm:p-6 overflow-y-auto space-y-4 flex-grow">
-          
-          <!-- 1. DNS RESOLVER PANEL -->
-          <div id="wb-panel-dns" class="wb-panel space-y-4">
-            <div class="space-y-1.5">
-              <label class="text-xs text-slate-300 font-bold flex items-center gap-2">
-                <i class="fa-solid fa-globe text-cyan-400"></i> Domain or Hostname:
-              </label>
-              <div class="flex flex-col sm:flex-row gap-2">
-                <input type="text" id="wb-dns-input" placeholder="e.g. google.com, cloudflare.com, github.com" class="flex-grow px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:border-cyan-400 focus:outline-none">
-                <button type="button" id="wb-dns-run-btn" class="px-4 py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/50 text-cyan-300 font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
-                  <i class="fa-solid fa-network-wired"></i> Resolve DNS
-                </button>
-              </div>
-              <div class="flex flex-wrap items-center gap-2 pt-1 text-[11px]">
-                <span class="text-slate-500">Quick Samples:</span>
-                <button type="button" class="wb-sample-btn px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-cyan-300" data-target="wb-dns-input" data-value="google.com">google.com</button>
-                <button type="button" class="wb-sample-btn px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-cyan-300" data-target="wb-dns-input" data-value="github.com">github.com</button>
-                <button type="button" class="wb-sample-btn px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-cyan-300" data-target="wb-dns-input" data-value="cloudflare.com">cloudflare.com</button>
-              </div>
-            </div>
-            <div id="wb-dns-results" class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-3 min-h-[100px]">
-              <p class="text-slate-500 italic text-center py-4">Enter a domain and click "Resolve DNS" to query live records.</p>
-            </div>
-          </div>
-
-          <!-- 2. SSL CERTIFICATE PANEL -->
-          <div id="wb-panel-ssl" class="wb-panel hidden space-y-4">
-            <div class="space-y-1.5">
-              <label class="text-xs text-slate-300 font-bold flex items-center gap-2">
-                <i class="fa-solid fa-shield-halved text-emerald-400"></i> Domain for TLS Handshake:
-              </label>
-              <div class="flex flex-col sm:flex-row gap-2">
-                <input type="text" id="wb-ssl-input" placeholder="e.g. google.com, amazon.com, microsoft.com" class="flex-grow px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:border-emerald-400 focus:outline-none">
-                <button type="button" id="wb-ssl-run-btn" class="px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/50 text-emerald-300 font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
-                  <i class="fa-solid fa-lock"></i> Inspect SSL
-                </button>
-              </div>
-              <div class="flex flex-wrap items-center gap-2 pt-1 text-[11px]">
-                <span class="text-slate-500">Quick Samples:</span>
-                <button type="button" class="wb-sample-btn px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-emerald-300" data-target="wb-ssl-input" data-value="google.com">google.com</button>
-                <button type="button" class="wb-sample-btn px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-emerald-300" data-target="wb-ssl-input" data-value="amazon.com">amazon.com</button>
-                <button type="button" class="wb-sample-btn px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-emerald-300" data-target="wb-ssl-input" data-value="wikipedia.org">wikipedia.org</button>
-              </div>
-            </div>
-            <div id="wb-ssl-results" class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-3 min-h-[100px]">
-              <p class="text-slate-500 italic text-center py-4">Enter a host to execute real-time TLS handshake and view certificate chains.</p>
-            </div>
-          </div>
-
-          <!-- 3. IP ADDRESS LOOKUP PANEL -->
-          <div id="wb-panel-ip" class="wb-panel hidden space-y-4">
-            <div class="space-y-1.5">
-              <label class="text-xs text-slate-300 font-bold flex items-center gap-2">
-                <i class="fa-solid fa-network-wired text-blue-400"></i> IPv4 or IPv6 Address:
-              </label>
-              <div class="flex flex-col sm:flex-row gap-2">
-                <input type="text" id="wb-ip-input" placeholder="e.g. 8.8.8.8, 1.1.1.1, 192.168.1.1" class="flex-grow px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:border-blue-400 focus:outline-none">
-                <button type="button" id="wb-ip-run-btn" class="px-4 py-2.5 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 border border-blue-500/50 text-blue-300 font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
-                  <i class="fa-solid fa-magnifying-glass"></i> Lookup IP
-                </button>
-              </div>
-              <div class="flex flex-wrap items-center gap-2 pt-1 text-[11px]">
-                <span class="text-slate-500">Quick Samples:</span>
-                <button type="button" class="wb-sample-btn px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-blue-300" data-target="wb-ip-input" data-value="8.8.8.8">8.8.8.8 (Google)</button>
-                <button type="button" class="wb-sample-btn px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-blue-300" data-target="wb-ip-input" data-value="1.1.1.1">1.1.1.1 (Cloudflare)</button>
-                <button type="button" class="wb-sample-btn px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-blue-300" data-target="wb-ip-input" data-value="192.168.1.100">192.168.1.100 (Private RFC1918)</button>
-              </div>
-            </div>
-            <div id="wb-ip-results" class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-3 min-h-[100px]">
-              <p class="text-slate-500 italic text-center py-4">Enter an IP to audit network version, RFC 1918 scope, and reverse DNS PTR.</p>
-            </div>
-          </div>
-
-          <!-- 4. QR QUISHING ANALYZER PANEL -->
-          <div id="wb-panel-quishing" class="wb-panel hidden space-y-4">
-            <div class="space-y-2">
-              <label class="text-xs text-slate-300 font-bold flex items-center gap-2">
-                <i class="fa-solid fa-qrcode text-amber-400"></i> Enter QR Code Payload / Image URL:
-              </label>
-              <textarea id="wb-quishing-input" rows="3" placeholder="Paste decoded QR contents or raw URL extracted from physical/email flyer..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:border-amber-400 focus:outline-none"></textarea>
-              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <div class="flex items-center gap-2 text-[11px]">
-                  <span class="text-slate-500">Test Lures:</span>
-                  <button type="button" class="wb-sample-btn px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-amber-300" data-target="wb-quishing-input" data-value="https://secure-login-2fa-verify.com/login?qr_auth=9938">Suspicious 2FA Quish</button>
-                  <button type="button" class="wb-sample-btn px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-amber-300" data-target="wb-quishing-input" data-value="https://payment-parking-paynow.xyz/ticket/892">Parking Scam QR</button>
-                </div>
-                <button type="button" id="wb-quishing-run-btn" class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 text-amber-300 font-bold transition flex items-center gap-1.5 cursor-pointer">
-                  <i class="fa-solid fa-triangle-exclamation"></i> Audit Quishing Payload
-                </button>
-              </div>
-            </div>
-            <div id="wb-quishing-results" class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-3 min-h-[100px]">
-              <p class="text-slate-500 italic text-center py-4">Paste QR content to evaluate against adversarial quishing heuristics.</p>
-            </div>
-          </div>
-
-          <!-- 5. SAFE QR CODE GENERATOR PANEL -->
-          <div id="wb-panel-qrgen" class="wb-panel hidden space-y-4">
-            <div class="space-y-2">
-              <label class="text-xs text-slate-300 font-bold flex items-center gap-2">
-                <i class="fa-solid fa-wand-magic-sparkles text-teal-400"></i> Payload or URL for Safe QR:
-              </label>
-              <div class="flex flex-col sm:flex-row gap-2">
-                <input type="text" id="wb-qrgen-input" placeholder="e.g. https://mycompany.com/secure-portal" class="flex-grow px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:border-teal-400 focus:outline-none">
-                <button type="button" id="wb-qrgen-run-btn" class="px-4 py-2.5 rounded-xl bg-teal-500/20 hover:bg-teal-500/30 border border-teal-500/50 text-teal-300 font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
-                  <i class="fa-solid fa-qrcode"></i> Render Clean QR
-                </button>
-              </div>
-            </div>
-            <div id="wb-qrgen-results" class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex flex-col items-center justify-center min-h-[140px] space-y-3">
-              <p class="text-slate-500 italic text-center">Type any text or URL above to generate a client-side tracker-free QR code.</p>
-            </div>
-          </div>
-
-          <!-- 6. CODEC (BASE64, HEX, URL) PANEL -->
-          <div id="wb-panel-codec" class="wb-panel hidden space-y-4">
-            <div class="space-y-2">
-              <label class="text-xs text-slate-300 font-bold flex items-center gap-2">
-                <i class="fa-solid fa-code-compare text-purple-400"></i> Input String / Payload:
-              </label>
-              <textarea id="wb-codec-input" rows="3" placeholder="Enter string, Base64 token, Hex bytes (48656c6c6f), or %20 URL encoded text..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:border-purple-400 focus:outline-none"></textarea>
-              
-              <!-- Codec Action Buttons Grid -->
-              <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                <button type="button" class="wb-codec-btn px-2.5 py-1.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/40 text-purple-300 font-bold transition cursor-pointer" data-action="b64-dec">
-                  Base64 Decode
-                </button>
-                <button type="button" class="wb-codec-btn px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition cursor-pointer" data-action="b64-enc">
-                  Base64 Encode
-                </button>
-                <button type="button" class="wb-codec-btn px-2.5 py-1.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/40 text-purple-300 font-bold transition cursor-pointer" data-action="hex-dec">
-                  Hex Decode
-                </button>
-                <button type="button" class="wb-codec-btn px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition cursor-pointer" data-action="hex-enc">
-                  Hex Encode
-                </button>
-                <button type="button" class="wb-codec-btn px-2.5 py-1.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/40 text-purple-300 font-bold transition cursor-pointer" data-action="url-dec">
-                  URL Decode
-                </button>
-                <button type="button" class="wb-codec-btn px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition cursor-pointer" data-action="url-enc">
-                  URL Encode
-                </button>
-                <button type="button" class="wb-codec-btn px-2.5 py-1.5 rounded-lg bg-cyan-950 hover:bg-cyan-900 border border-cyan-800 text-cyan-300 font-bold transition cursor-pointer" data-action="auto-dec">
-                  <i class="fa-solid fa-wand-magic"></i> Auto-Detect
-                </button>
-              </div>
-            </div>
-            
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between">
-                <span class="text-xs text-slate-400 font-bold">Transformed Output:</span>
-                <button type="button" id="wb-codec-copy-btn" class="text-slate-400 hover:text-purple-300 text-xs flex items-center gap-1 cursor-pointer">
-                  <i class="fa-regular fa-copy"></i> Copy
-                </button>
-              </div>
-              <textarea id="wb-codec-output" rows="3" readonly class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-800 text-cyan-300 font-mono-code focus:outline-none" placeholder="Results will appear here..."></textarea>
-            </div>
-          </div>
-
-          <!-- 7. UNICODE & RLO DETECTOR PANEL -->
-          <div id="wb-panel-unicode" class="wb-panel hidden space-y-4">
-            <div class="space-y-2">
-              <label class="text-xs text-slate-300 font-bold flex items-center gap-2">
-                <i class="fa-solid fa-eye-slash text-rose-400"></i> String / Filename to Check for Invisible Characters:
-              </label>
-              <textarea id="wb-unicode-input" rows="3" placeholder="Paste suspicious filename (e.g. invoice&#x202E;cod.exe) or text with invisible spaces..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:border-rose-400 focus:outline-none"></textarea>
-              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <div class="flex items-center gap-2 text-[11px]">
-                  <span class="text-slate-500">Samples:</span>
-                  <button type="button" class="wb-sample-btn px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-rose-300" data-target="wb-unicode-input" data-value="payroll_report&#x202E;fdp.exe">RLO Spoofed .exe</button>
-                  <button type="button" class="wb-sample-btn px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-rose-300" data-target="wb-unicode-input" data-value="google&#x200B;.com">Zero-Width Space Domain</button>
-                </div>
-                <button type="button" id="wb-unicode-run-btn" class="px-4 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/50 text-rose-300 font-bold transition flex items-center gap-1.5 cursor-pointer">
-                  <i class="fa-solid fa-magnifying-glass"></i> Inspect Unicode
-                </button>
-              </div>
-            </div>
-            <div id="wb-unicode-results" class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-3 min-h-[100px]">
-              <p class="text-slate-500 italic text-center py-4">Click "Inspect Unicode" to scan byte codepoints for zero-width spaces, RLO overrides, and homoglyphs.</p>
-            </div>
-          </div>
-
-          <!-- 8. PHISHING LURE ANALYZER PANEL -->
-          <div id="wb-panel-lure" class="wb-panel hidden space-y-4">
-            <div class="space-y-2">
-              <label class="text-xs text-slate-300 font-bold flex items-center gap-2">
-                <i class="fa-solid fa-envelope-open-text text-red-400"></i> Email, SMS or Message Body:
-              </label>
-              <textarea id="wb-lure-input" rows="4" placeholder="Paste full email text, SMS alert, or lure message to audit urgency keywords and psychological hooks..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:border-red-400 focus:outline-none"></textarea>
-              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <div class="flex items-center gap-2 text-[11px]">
-                  <span class="text-slate-500">Test Lure:</span>
-                  <button type="button" class="wb-sample-btn px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-red-300" data-target="wb-lure-input" data-value="URGENT: Your bank account will be suspended within 24 hours due to suspicious activity. Verify your identity immediately or your funds will be frozen: http://bank-secure-auth.xyz/verify">Banking Urgency Scam</button>
-                </div>
-                <button type="button" id="wb-lure-run-btn" class="px-4 py-2 rounded-xl bg-red-500/20 hover:bg-red-500/30 border border-red-500/50 text-red-300 font-bold transition flex items-center gap-1.5 cursor-pointer">
-                  <i class="fa-solid fa-chart-line"></i> Calculate Lure Score
-                </button>
-              </div>
-            </div>
-            <div id="wb-lure-results" class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-3 min-h-[100px]">
-              <p class="text-slate-500 italic text-center py-4">Paste message text to calculate threat severity, urgency rating, and detect social engineering vectors.</p>
-            </div>
-          </div>
-
-          <!-- 9. DEEP URL ANATOMY PARSER PANEL -->
-          <div id="wb-panel-urlparser" class="wb-panel hidden space-y-4">
-            <div class="space-y-2">
-              <label class="text-xs text-slate-300 font-bold flex items-center gap-2">
-                <i class="fa-solid fa-diagram-project text-indigo-400"></i> Target URL for Anatomical Breakdown:
-              </label>
-              <div class="flex flex-col sm:flex-row gap-2">
-                <input type="text" id="wb-urlparser-input" placeholder="e.g. https://admin:secret@sub.internal.corp.com:8443/auth/callback?redirect=http://evil.com#token" class="flex-grow px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:border-indigo-400 focus:outline-none">
-                <button type="button" id="wb-urlparser-run-btn" class="px-4 py-2.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/50 text-indigo-300 font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
-                  <i class="fa-solid fa-code"></i> Parse Anatomy
-                </button>
-              </div>
-              <div class="flex flex-wrap items-center gap-2 pt-1 text-[11px]">
-                <span class="text-slate-500">Quick Samples:</span>
-                <button type="button" class="wb-sample-btn px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-indigo-300" data-target="wb-urlparser-input" data-value="https://user:password@auth.service.co.uk:9000/api/v1/redirect?dest=https://phishing.site/login&token=xyz#session">Complex Embedded URL</button>
-                <button type="button" class="wb-sample-btn px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-indigo-300" data-target="wb-urlparser-input" data-value="http://192.168.1.1:8080/cgi-bin/admin.php">Raw IP with Port & Path</button>
-              </div>
-            </div>
-            <div id="wb-urlparser-results" class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-3 min-h-[100px]">
-              <p class="text-slate-500 italic text-center py-4">Enter a URL to dissect Scheme, UserInfo, FQDN Host, Port, Path Segments, and Query Map.</p>
-            </div>
-          </div>
-
-          <!-- 10. CRYPTOGRAPHIC HASH GENERATOR PANEL -->
-          <div id="wb-panel-hash" class="wb-panel hidden space-y-4">
-            <div class="space-y-2">
-              <label class="text-xs text-slate-300 font-bold flex items-center gap-2">
-                <i class="fa-solid fa-fingerprint text-cyan-400"></i> Plaintext Data / String to Hash:
-              </label>
-              <textarea id="wb-hash-input" rows="3" placeholder="Type or paste any text, secret, or payload string to compute hashes..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:border-cyan-400 focus:outline-none"></textarea>
-              <div class="flex items-center justify-between pt-1">
-                <span class="text-slate-500 text-[11px]">Computes: SHA-256, SHA-512, SHA-1, MD5</span>
-                <button type="button" id="wb-hash-run-btn" class="px-4 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/50 text-cyan-300 font-bold transition flex items-center gap-1.5 cursor-pointer">
-                  <i class="fa-solid fa-calculator"></i> Compute Hashes
-                </button>
-              </div>
-            </div>
-            <div id="wb-hash-results" class="space-y-2 min-h-[100px]">
-              <!-- Dynamically populated hash boxes -->
-            </div>
-          </div>
-
-          <!-- 11. JWT TOKEN DEBUGGER PANEL -->
-          <div id="wb-panel-jwt" class="wb-panel hidden space-y-4">
-            <div class="space-y-2">
-              <label class="text-xs text-slate-300 font-bold flex items-center gap-2">
-                <i class="fa-solid fa-key text-amber-400"></i> Encoded JSON Web Token (JWT):
-              </label>
-              <textarea id="wb-jwt-input" rows="3" placeholder="Paste encoded eyJhbGciOi... JWT string..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:border-amber-400 focus:outline-none"></textarea>
-              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <button type="button" class="wb-sample-btn px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-amber-300 text-[11px]" data-target="wb-jwt-input" data-value="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFsZXggVmFsaWQiLCJhZG1pbiI6dHJ1ZSwiaWF0IjoxNTE2MjM5MDIyLCJleHAiOjE5MTYyMzkwMjJ9.4pcPyMD09olUV_AlFac2sQWjhEdm10_d3CNVaAss35U">Sample Valid JWT</button>
-                <button type="button" class="wb-sample-btn px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-amber-300 text-[11px]" data-target="wb-jwt-input" data-value="eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJhdHRhY2tlciIsImFkbWluIjp0cnVlfQ.">Sample "alg: none" Vulnerable JWT</button>
-                <button type="button" id="wb-jwt-run-btn" class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 text-amber-300 font-bold transition flex items-center gap-1.5 cursor-pointer">
-                  <i class="fa-solid fa-unlock"></i> Decode JWT
-                </button>
-              </div>
-            </div>
-            <div id="wb-jwt-results" class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-3 min-h-[100px]">
-              <p class="text-slate-500 italic text-center py-4">Paste a token above to inspect Header metadata, Claims payload, and expiration timestamps.</p>
-            </div>
-          </div>
-
-          <!-- 12. UNIX TIMESTAMP & EPOCH CONVERTER PANEL -->
-          <div id="wb-panel-timestamp" class="wb-panel hidden space-y-4">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <!-- Left: Epoch to Human -->
-              <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2.5">
-                <label class="text-xs text-emerald-400 font-bold flex items-center gap-1.5">
-                  <i class="fa-solid fa-clock"></i> Unix Epoch to Human Date:
-                </label>
-                <div class="flex gap-2">
-                  <input type="text" id="wb-timestamp-input" placeholder="e.g. 1774880000" class="flex-grow px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 focus:border-emerald-400 focus:outline-none">
-                  <button type="button" id="wb-timestamp-now-btn" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs cursor-pointer">Now</button>
-                </div>
-                <button type="button" id="wb-timestamp-to-date-btn" class="w-full py-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-bold cursor-pointer">
-                  Convert to Date
-                </button>
-              </div>
-
-              <!-- Right: Human Date to Epoch -->
-              <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2.5">
-                <label class="text-xs text-cyan-400 font-bold flex items-center gap-1.5">
-                  <i class="fa-solid fa-calendar"></i> Human Date to Epoch:
-                </label>
-                <input type="datetime-local" id="wb-date-input" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 focus:border-cyan-400 focus:outline-none">
-                <button type="button" id="wb-date-to-timestamp-btn" class="w-full py-2 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 font-bold cursor-pointer">
-                  Convert to Epoch
-                </button>
-              </div>
-            </div>
-
-            <!-- Timestamp Output Card -->
-            <div id="wb-timestamp-results" class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2 min-h-[90px]">
-              <p class="text-slate-500 italic text-center py-3">Convert timestamps for chronological log forensics and incident timelines.</p>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Modal Bottom Footer -->
-        <div class="px-4 sm:px-6 py-3 border-t border-slate-800/80 bg-cyber-950/80 flex items-center justify-between text-[11px] text-slate-500 flex-shrink-0">
-          <div class="flex items-center gap-2">
-            <i class="fa-solid fa-shield-halved text-cyan-400"></i>
-            <span>CyberVigil AI Forensics Suite</span>
-          </div>
-          <span>Press <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono-code text-[10px]">Esc</kbd> to exit</span>
-        </div>
-
-      </div>
-
     </div>
 
   </main>
