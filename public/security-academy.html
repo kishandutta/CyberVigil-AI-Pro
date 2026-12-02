@@ -161,186 +161,172 @@
       </p>
     </div>
 
-    <!-- Educational 3 Core Cards (Responsive Grid 1 -> 2 -> 3 columns - Non-Technical & Detailed) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+    <!-- Educational 3 Core Cards (Equal Alignment & Plain Everyday Language) -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 items-stretch">
       
-      <!-- Module 1: Phishing Link Anatomy -->
-      <div class="cyber-card rounded-xl sm:rounded-2xl p-4 sm:p-6 space-y-3.5 hover:border-cyan-400/50 transition">
-        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-cyan-950/80 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-lg sm:text-xl flex-shrink-0">
-          <i class="fa-solid fa-link-slash"></i>
+      <!-- Card 1: Phishing Links -->
+      <div class="cyber-card rounded-xl sm:rounded-2xl p-5 sm:p-6 flex flex-col h-full space-y-4 hover:border-cyan-400/50 transition min-w-0">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-cyan-950/80 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-lg flex-shrink-0">
+            <i class="fa-solid fa-link-slash"></i>
+          </div>
+          <h3 class="font-cyber font-bold text-sm sm:text-base text-white leading-snug">How to Identify Phishing Links</h3>
         </div>
-        <h3 class="font-cyber font-bold text-base text-white">How to Identify Phishing Links</h3>
         <p class="text-xs text-slate-300 leading-relaxed">
-          Fake links try to trick you into entering passwords, PINs, or banking details. Check for these warning signs before clicking:
+          Fake links try to trick you into sharing passwords or bank details. Watch for these signs:
         </p>
-        <ul class="space-y-2.5 text-xs text-slate-300">
-          <li class="flex items-start gap-2">
+        <ul class="space-y-3 text-xs text-slate-300 flex-1">
+          <li class="flex items-start gap-2.5">
             <i class="fa-solid fa-circle-check text-cyan-400 mt-0.5 flex-shrink-0"></i>
-            <span><b>Misspelled Brand Names:</b> Scammers slightly modify letters in well-known websites (like <code class="text-red-400">goolge.com</code>, <code class="text-red-400">fl1pkart.com</code>, or <code class="text-red-400">amaz0n.in</code>) hoping you won't notice.</span>
+            <span><b class="text-slate-100">Misspelled Brand Names:</b> Look closely for slightly altered spellings or swapped letters in trusted company names.</span>
           </li>
-          <li class="flex items-start gap-2">
+          <li class="flex items-start gap-2.5">
             <i class="fa-solid fa-circle-check text-cyan-400 mt-0.5 flex-shrink-0"></i>
-            <span><b>Check the Real Ending Domain:</b> In misleading addresses like <code class="text-red-400 break-all">login.paypal-support.com</code>, the actual website is <code class="text-red-400">paypal-support.com</code>, NOT the real PayPal.</span>
+            <span><b class="text-slate-100">Lookalike Web Addresses:</b> Check the main website name carefully to confirm it truly belongs to the official company.</span>
           </li>
-          <li class="flex items-start gap-2">
+          <li class="flex items-start gap-2.5">
             <i class="fa-solid fa-circle-check text-cyan-400 mt-0.5 flex-shrink-0"></i>
-            <span><b>Unusual Website Extensions:</b> Be extra cautious with strange endings like <code class="text-red-400">.top, .xyz, .tk, .work</code> often used for cheap scam sites.</span>
+            <span><b class="text-slate-100">Unfamiliar Website Endings:</b> Be extra careful with strange or unexpected website endings sent by unknown people.</span>
           </li>
-          <li class="flex items-start gap-2">
+          <li class="flex items-start gap-2.5">
             <i class="fa-solid fa-circle-check text-cyan-400 mt-0.5 flex-shrink-0"></i>
-            <span><b>Never Trust Shortened Mystery Links:</b> If an unknown message sends links like <code class="text-amber-400">bit.ly</code> or <code class="text-amber-400">tinyurl</code>, always test it here before opening.</span>
+            <span><b class="text-slate-100">Hidden Short Links:</b> Avoid opening shortened links from strangers until you know where they actually lead.</span>
           </li>
         </ul>
       </div>
 
-      <!-- Module 2: Common Email Scams -->
-      <div class="cyber-card rounded-xl sm:rounded-2xl p-4 sm:p-6 space-y-3.5 hover:border-amber-400/50 transition">
-        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-amber-950/80 border border-amber-500/30 flex items-center justify-center text-amber-400 text-lg sm:text-xl flex-shrink-0">
-          <i class="fa-solid fa-envelope-open-text"></i>
+      <!-- Card 2: Common Email Scams -->
+      <div class="cyber-card rounded-xl sm:rounded-2xl p-5 sm:p-6 flex flex-col h-full space-y-4 hover:border-amber-400/50 transition min-w-0">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-amber-950/80 border border-amber-500/30 flex items-center justify-center text-amber-400 text-lg flex-shrink-0">
+            <i class="fa-solid fa-envelope-open-text"></i>
+          </div>
+          <h3 class="font-cyber font-bold text-sm sm:text-base text-white leading-snug">Common Email Scams</h3>
         </div>
-        <h3 class="font-cyber font-bold text-base text-white">Common Email Scams</h3>
         <p class="text-xs text-slate-300 leading-relaxed">
-          Scammers disguise emails to look like genuine banks, employers, or couriers to create panic or excitement. Watch for these red flags:
+          Scam emails pretend to be banks, couriers, or employers to rush you. Look out for these red flags:
         </p>
-        <ul class="space-y-2.5 text-xs text-slate-300">
-          <li class="flex items-start gap-2">
+        <ul class="space-y-3 text-xs text-slate-300 flex-1">
+          <li class="flex items-start gap-2.5">
             <i class="fa-solid fa-triangle-exclamation text-amber-400 mt-0.5 flex-shrink-0"></i>
-            <span><b>Urgent Bank Account Warnings:</b> Messages saying "Your account will be suspended within 24 hours" or "Update KYC immediately" to pressure you into hasty actions.</span>
+            <span><b class="text-slate-100">Urgent Account Warnings:</b> Messages claiming your bank or account will be blocked today unless you act right away.</span>
           </li>
-          <li class="flex items-start gap-2">
+          <li class="flex items-start gap-2.5">
             <i class="fa-solid fa-triangle-exclamation text-amber-400 mt-0.5 flex-shrink-0"></i>
-            <span><b>Fake Lottery & Cash Rewards:</b> Claims that you have won a lucky draw, gift coupon, or reward points for a contest you never entered are 100% scams.</span>
+            <span><b class="text-slate-100">Fake Prizes &amp; Refunds:</b> Claims that you won cash rewards, gift cards, or refunds for something you never joined.</span>
           </li>
-          <li class="flex items-start gap-2">
+          <li class="flex items-start gap-2.5">
             <i class="fa-solid fa-triangle-exclamation text-amber-400 mt-0.5 flex-shrink-0"></i>
-            <span><b>False Job & Work-From-Home Offers:</b> Emails offering high daily income for liking videos or doing simple reviews while asking for an advance fee.</span>
+            <span><b class="text-slate-100">False Job Offers:</b> Emails promising easy daily income while asking you to pay a registration or deposit fee first.</span>
           </li>
-          <li class="flex items-start gap-2">
+          <li class="flex items-start gap-2.5">
             <i class="fa-solid fa-triangle-exclamation text-amber-400 mt-0.5 flex-shrink-0"></i>
-            <span><b>Dangerous File Attachments:</b> Never open email attachments ending with <code class="text-red-400">.exe</code>, <code class="text-red-400">.bat</code>, or disguised as fake bills (<code class="text-red-400">invoice.pdf.exe</code>).</span>
+            <span><b class="text-slate-100">Unexpected Attachments:</b> Never open surprise bills or unknown files sent by unfamiliar email addresses.</span>
           </li>
         </ul>
       </div>
 
-      <!-- Module 3: Password Safety Rules -->
-      <div class="cyber-card rounded-xl sm:rounded-2xl p-4 sm:p-6 space-y-3.5 hover:border-emerald-400/50 transition sm:col-span-2 lg:col-span-1">
-        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-emerald-950/80 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-lg sm:text-xl flex-shrink-0">
-          <i class="fa-solid fa-key"></i>
+      <!-- Card 3: Password Safety Rules -->
+      <div class="cyber-card rounded-xl sm:rounded-2xl p-5 sm:p-6 flex flex-col h-full space-y-4 hover:border-emerald-400/50 transition min-w-0">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-emerald-950/80 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-lg flex-shrink-0">
+            <i class="fa-solid fa-key"></i>
+          </div>
+          <h3 class="font-cyber font-bold text-sm sm:text-base text-white leading-snug">Password Safety Rules</h3>
         </div>
-        <h3 class="font-cyber font-bold text-base text-white">Password Safety Rules</h3>
         <p class="text-xs text-slate-300 leading-relaxed">
-          Strong passwords act as your digital lock. Protect your accounts, emails, and money with these straightforward, non-technical habits:
+          Strong passwords protect your money, email, and personal data. Follow these easy everyday habits:
         </p>
-        <ul class="space-y-2.5 text-xs text-slate-300">
-          <li class="flex items-start gap-2">
-            <i class="fa-solid fa-shield-check text-emerald-400 mt-0.5 flex-shrink-0"></i>
-            <span><b>Combine 3 to 4 Everyday Words:</b> A passphrase of random common words (like <code class="text-emerald-400">coffee-blue-happy-guitar</code>) is easier to remember and nearly impossible to guess.</span>
+        <ul class="space-y-3 text-xs text-slate-300 flex-1">
+          <li class="flex items-start gap-2.5">
+            <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 flex-shrink-0"></i>
+            <span><b class="text-slate-100">Combine Everyday Words:</b> Join three or four unrelated words into one long phrase that is easy to remember and hard to guess.</span>
           </li>
-          <li class="flex items-start gap-2">
-            <i class="fa-solid fa-shield-check text-emerald-400 mt-0.5 flex-shrink-0"></i>
-            <span><b>Never Reuse the Same Password:</b> Keep separate passwords for your bank, primary Gmail, and social media accounts so a single leak doesn't compromise everything.</span>
+          <li class="flex items-start gap-2.5">
+            <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 flex-shrink-0"></i>
+            <span><b class="text-slate-100">Keep Accounts Separate:</b> Use different passwords for banking, email, and shopping so one leak does not affect others.</span>
           </li>
-          <li class="flex items-start gap-2">
-            <i class="fa-solid fa-shield-check text-emerald-400 mt-0.5 flex-shrink-0"></i>
-            <span><b>Turn On 2-Step Verification (OTP):</b> Always enable Two-Factor Authentication (2FA) with an authenticator app or phone OTP so no one can log in without your phone.</span>
+          <li class="flex items-start gap-2.5">
+            <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 flex-shrink-0"></i>
+            <span><b class="text-slate-100">Add Phone Verification:</b> Turn on login codes so nobody can sign in without your phone, even with your password.</span>
           </li>
-          <li class="flex items-start gap-2">
-            <i class="fa-solid fa-shield-check text-emerald-400 mt-0.5 flex-shrink-0"></i>
-            <span><b>Use a Password Manager:</b> Avoid writing passwords on sticky notes or unencrypted files; let your browser's built-in manager safely remember them for you.</span>
+          <li class="flex items-start gap-2.5">
+            <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 flex-shrink-0"></i>
+            <span><b class="text-slate-100">Save Logins Safely:</b> Use your browser or a trusted password keeper instead of writing passwords in plain notes.</span>
           </li>
         </ul>
       </div>
 
     </div>
 
-    <!-- 4 Golden Principles of Digital Safety Hub -->
-    <div class="cyber-card rounded-xl sm:rounded-3xl p-4 sm:p-8 md:p-10 relative overflow-hidden border border-cyan-500/30 bg-gradient-to-br from-cyber-900/90 via-cyber-950 to-slate-950 shadow-2xl space-y-6 sm:space-y-8">
+    <!-- 4 Golden Principles of Digital Safety -->
+    <div class="cyber-card rounded-xl sm:rounded-3xl p-4 sm:p-8 relative overflow-hidden border border-cyan-500/30 bg-gradient-to-br from-cyber-900/90 via-cyber-950 to-slate-950 shadow-2xl space-y-6">
       
-      <!-- Ambient Lighting Blobs inside card -->
-      <div class="absolute -top-16 -right-16 w-56 h-56 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-16 -left-16 w-56 h-56 bg-purple-600/10 rounded-full blur-3xl pointer-events-none"></div>
+      <!-- Ambient Lighting Blobs inside card (desktop-only) -->
+      <div class="hidden md:block absolute -top-16 -right-16 w-56 h-56 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="hidden md:block absolute -bottom-16 -left-16 w-56 h-56 bg-purple-600/10 rounded-full blur-3xl pointer-events-none"></div>
 
-      <!-- Header Row with Clean Headline, Subtitle, and Compact Launch Threat Scanner Button -->
-      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800/80 pb-5 sm:pb-6">
-        <div class="space-y-1.5 max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/70 border border-cyan-500/40 text-cyan-300 text-xs font-mono-code mb-1">
-            <i class="fa-solid fa-satellite-dish text-cyan-400"></i> PROACTIVE DEFENSE PILLARS
+      <!-- Clean Header Row -->
+      <div class="relative z-10 border-b border-slate-800/80 pb-4 sm:pb-5 space-y-1.5">
+        <h2 class="font-cyber font-bold text-lg sm:text-2xl text-white">4 Golden Principles of Digital Safety</h2>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">
+          Simple everyday habits to keep your personal accounts, devices, and money safe from online scams.
+        </p>
+      </div>
+
+      <!-- 4 Principle Cards (Equal-Height Grid 1 -> 2 -> 4 Columns) -->
+      <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+        
+        <!-- Principle 1 -->
+        <div class="p-5 rounded-xl bg-cyber-950/70 border border-slate-800 hover:border-cyan-500/40 transition flex flex-col h-full space-y-2.5 group min-w-0">
+          <div class="w-9 h-9 rounded-lg bg-cyan-950/80 border border-cyan-500/40 flex items-center justify-center text-cyan-400 text-base flex-shrink-0">
+            <i class="fa-solid fa-hourglass-half group-hover:rotate-12 transition-transform"></i>
           </div>
-          <h2 class="font-cyber font-bold text-lg sm:text-2xl text-white">4 Golden Principles of Digital Safety</h2>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Easy and smart rules to keep your personal data and devices completely safe from online frauds.
+          <h3 class="text-cyan-400 font-bold text-sm font-cyber group-hover:text-cyan-300 transition-colors leading-snug">
+            1. Pause Before You Click
+          </h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Take a moment to think before tapping unfamiliar links or answering urgent payment and prize messages.
           </p>
         </div>
 
-        <!-- Sleek, Compact Launch Threat Scanner Button -->
-        <a href="/dashboard" class="self-start md:self-center px-4 sm:px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-cyber font-bold text-xs tracking-wider uppercase transition shadow-lg shadow-cyan-500/20 flex items-center gap-2 group min-h-[44px] flex-shrink-0" title="Go to Scanner Dashboard">
-          <i class="fa-solid fa-gauge-high text-xs"></i>
-          <span>Launch Threat Scanner</span>
-          <i class="fa-solid fa-arrow-right text-[11px] group-hover:translate-x-1 transition-transform"></i>
-        </a>
-      </div>
-
-      <!-- 4 Pillars Grid (Responsive 1 -> 2 -> 4 Columns) -->
-      <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-        
-        <!-- Pillar 1 -->
-        <div class="p-5 rounded-xl bg-cyber-950/70 border border-slate-800 hover:border-cyan-500/40 transition space-y-2.5 group flex flex-col justify-between">
-          <div class="space-y-2.5">
-            <div class="w-9 h-9 rounded-lg bg-cyan-950/80 border border-cyan-500/40 flex items-center justify-center text-cyan-400 text-base">
-              <i class="fa-solid fa-hourglass-half group-hover:rotate-12 transition-transform"></i>
-            </div>
-            <h3 class="text-cyan-400 font-bold text-xs font-cyber group-hover:text-cyan-300 transition-colors">
-              1. The "Pause & Verify" Habit
-            </h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Always pause and think before clicking unknown links, sharing personal details, or responding to urgent money/prize messages.
-            </p>
+        <!-- Principle 2 -->
+        <div class="p-5 rounded-xl bg-cyber-950/70 border border-slate-800 hover:border-emerald-500/40 transition flex flex-col h-full space-y-2.5 group min-w-0">
+          <div class="w-9 h-9 rounded-lg bg-emerald-950/80 border border-emerald-500/40 flex items-center justify-center text-emerald-400 text-base flex-shrink-0">
+            <i class="fa-solid fa-key group-hover:scale-110 transition-transform"></i>
           </div>
+          <h3 class="text-emerald-400 font-bold text-sm font-cyber group-hover:text-emerald-300 transition-colors leading-snug">
+            2. Use Unique Passwords
+          </h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Use a separate password for each important account so one compromised website never exposes the rest.
+          </p>
         </div>
 
-        <!-- Pillar 2 -->
-        <div class="p-5 rounded-xl bg-cyber-950/70 border border-slate-800 hover:border-emerald-500/40 transition space-y-2.5 group flex flex-col justify-between">
-          <div class="space-y-2.5">
-            <div class="w-9 h-9 rounded-lg bg-emerald-950/80 border border-emerald-500/40 flex items-center justify-center text-emerald-400 text-base">
-              <i class="fa-solid fa-key group-hover:scale-110 transition-transform"></i>
-            </div>
-            <h3 class="text-emerald-400 font-bold text-xs font-cyber group-hover:text-emerald-300 transition-colors">
-              2. Strict Credential Isolation
-            </h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Never reuse your important passwords across different websites. If one site gets hacked, your other accounts remain safe.
-            </p>
+        <!-- Principle 3 -->
+        <div class="p-5 rounded-xl bg-cyber-950/70 border border-slate-800 hover:border-amber-500/40 transition flex flex-col h-full space-y-2.5 group min-w-0">
+          <div class="w-9 h-9 rounded-lg bg-amber-950/80 border border-amber-500/40 flex items-center justify-center text-amber-400 text-base flex-shrink-0">
+            <i class="fa-solid fa-magnifying-glass group-hover:scale-110 transition-transform"></i>
           </div>
+          <h3 class="text-amber-400 font-bold text-sm font-cyber group-hover:text-amber-300 transition-colors leading-snug">
+            3. Verify Links First
+          </h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Double-check unexpected links and confirm the official website before typing passwords or card numbers.
+          </p>
         </div>
 
-        <!-- Pillar 3 -->
-        <div class="p-5 rounded-xl bg-cyber-950/70 border border-slate-800 hover:border-amber-500/40 transition space-y-2.5 group flex flex-col justify-between">
-          <div class="space-y-2.5">
-            <div class="w-9 h-9 rounded-lg bg-amber-950/80 border border-amber-500/40 flex items-center justify-center text-amber-400 text-base">
-              <i class="fa-solid fa-microchip group-hover:scale-110 transition-transform"></i>
-            </div>
-            <h3 class="text-amber-400 font-bold text-xs font-cyber group-hover:text-amber-300 transition-colors">
-              3. Zero-Trust Link Policy
-            </h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Treat every unexpected link with doubt. Always check the official web address before entering your login or banking info.
-            </p>
+        <!-- Principle 4 -->
+        <div class="p-5 rounded-xl bg-cyber-950/70 border border-slate-800 hover:border-purple-500/40 transition flex flex-col h-full space-y-2.5 group min-w-0">
+          <div class="w-9 h-9 rounded-lg bg-purple-950/80 border border-purple-500/40 flex items-center justify-center text-purple-400 text-base flex-shrink-0">
+            <i class="fa-solid fa-shield-halved group-hover:scale-110 transition-transform"></i>
           </div>
-        </div>
-
-        <!-- Pillar 4 -->
-        <div class="p-5 rounded-xl bg-cyber-950/70 border border-slate-800 hover:border-purple-500/40 transition space-y-2.5 group flex flex-col justify-between">
-          <div class="space-y-2.5">
-            <div class="w-9 h-9 rounded-lg bg-purple-950/80 border border-purple-500/40 flex items-center justify-center text-purple-400 text-base">
-              <i class="fa-solid fa-shield-virus group-hover:scale-110 transition-transform"></i>
-            </div>
-            <h3 class="text-purple-400 font-bold text-xs font-cyber group-hover:text-purple-300 transition-colors">
-              4. Unconditional 2-Step Defense
-            </h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Always turn on Two-Factor Authentication (2FA) on your important accounts for an extra layer of security.
-            </p>
-          </div>
+          <h3 class="text-purple-400 font-bold text-sm font-cyber group-hover:text-purple-300 transition-colors leading-snug">
+            4. Turn On 2-Step Verification
+          </h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Add a second sign-in check, like a code sent to your phone, to block intruders even if they know your password.
+          </p>
         </div>
 
       </div>
