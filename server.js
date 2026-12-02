@@ -29,8 +29,13 @@ if (process.env.NODE_ENV !== 'production') {
   app.use(morgan('dev'));
 }
 
-// Serve Frontend Static Assets
-app.use(express.static(path.join(__dirname, 'public')));
+// Serve Frontend Static Assets with short-lived caching for instant page switches
+app.use(
+  express.static(path.join(__dirname, 'public'), {
+    maxAge: '10m',
+    etag: true
+  })
+);
 
 // Health & Status Probe
 app.get('/api/health', (req, res) => {
