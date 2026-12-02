@@ -1832,14 +1832,11 @@ function setupSessionHistory() {
     }
 
     container.innerHTML = scans.map(item => {
-      let statusClass = 'text-emerald-400 bg-emerald-950/50 border-emerald-500/30';
-      let icon = 'fa-shield-check';
+      let statusTextClass = 'text-emerald-400';
       if (item.status === 'MALICIOUS') {
-        statusClass = 'text-red-400 bg-red-950/50 border-red-500/30';
-        icon = 'fa-triangle-exclamation';
+        statusTextClass = 'text-red-400';
       } else if (item.status === 'SUSPICIOUS') {
-        statusClass = 'text-amber-400 bg-amber-950/50 border-amber-500/30';
-        icon = 'fa-circle-exclamation';
+        statusTextClass = 'text-amber-400';
       }
 
       const typeIcon = item.targetType === 'url' ? 'fa-globe' : 'fa-file-shield';
@@ -1847,20 +1844,17 @@ function setupSessionHistory() {
 
       return `
         <div class="p-3 sm:p-4 bg-slate-900/60 border border-slate-800/80 rounded-xl hover:border-cyan-500/40 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs min-w-0">
-          <div class="flex items-center gap-2.5 sm:gap-3 overflow-hidden min-w-0">
+          <div class="flex items-center gap-2.5 sm:gap-3 overflow-hidden min-w-0 flex-1">
             <span class="p-2 sm:p-2.5 rounded-lg bg-slate-800 text-cyan-400 flex-shrink-0">
               <i class="fa-solid ${typeIcon}"></i>
             </span>
             <div class="overflow-hidden min-w-0 flex-1">
-              <p class="font-mono-code font-bold text-slate-100 truncate break-all max-w-full sm:max-w-md" title="${escapeHtml(item.target)}">${escapeHtml(item.target)}</p>
-              <p class="text-[10px] sm:text-[11px] text-slate-500 truncate">${escapeHtml(item.timestamp)} • Score: <span class="font-bold text-slate-300">${item.threatScore}/100</span></p>
+              <p class="font-mono-code font-bold text-slate-100 truncate break-all max-w-full sm:max-w-lg" title="${escapeHtml(item.target)}">${escapeHtml(item.target)}</p>
+              <p class="text-[10px] sm:text-[11px] text-slate-500 truncate">${escapeHtml(item.timestamp)} • <span class="${statusTextClass} font-semibold">${escapeHtml(item.status)}</span> • Score: <span class="font-bold text-slate-300">${item.threatScore}/100</span></p>
             </div>
           </div>
-          <div class="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto pt-2 sm:pt-0 border-t border-slate-800/50 sm:border-0 flex-shrink-0">
-            <span class="px-2.5 py-1 rounded text-[10px] sm:text-[11px] font-bold border ${statusClass} flex items-center gap-1">
-              <i class="fa-solid ${icon}"></i> <span>${escapeHtml(item.status)}</span>
-            </span>
-            <a href="${reScanLink}" class="px-3 sm:px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-400 text-slate-300 hover:text-cyan-300 text-xs transition flex items-center gap-1.5 min-h-[38px]" title="Scan again">
+          <div class="flex items-center justify-end w-full sm:w-auto pt-2 sm:pt-0 border-t border-slate-800/50 sm:border-0 flex-shrink-0">
+            <a href="${reScanLink}" class="w-full sm:w-auto px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-400 text-slate-300 hover:text-cyan-300 text-xs font-semibold transition flex items-center justify-center gap-1.5 min-h-[38px]" title="Scan again">
               <i class="fa-solid fa-arrows-rotate text-[11px]"></i>
               <span>Re-Scan</span>
             </a>
