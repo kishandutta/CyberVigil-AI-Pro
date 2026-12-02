@@ -159,14 +159,11 @@
   <!-- MAIN DASHBOARD CONTENT -->
   <main class="flex-grow py-5 sm:py-8 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full space-y-8">
     
-    <!-- Multi-Column Grid Layout: Main Workspace (8 Cols) + Usage Guide Sidebar (4 Cols) on Laptops & Desktops -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-
-      <!-- LEFT / MAIN WORKSPACE COLUMN (lg:col-span-8) -->
-      <div class="lg:col-span-8 min-w-0 w-full space-y-6 sm:space-y-8">
+    <!-- FULL-WIDTH WORKSPACE CONTAINER -->
+    <div class="w-full min-w-0 space-y-6 sm:space-y-8">
         
         <!-- 1. CORE SCANNER CONSOLE -->
-        <div id="scanner-section" class="cyber-card rounded-xl sm:rounded-2xl p-3.5 sm:p-6 md:p-8 border-glow-cyan relative overflow-hidden space-y-5 sm:space-y-6">
+        <div id="scanner-section" class="cyber-card rounded-xl sm:rounded-2xl p-4 sm:p-6 md:p-8 border-glow-cyan relative overflow-hidden space-y-5 sm:space-y-6">
           
           <!-- Compact Top Single Clean Line -->
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 sm:pb-5 border-b border-slate-800">
@@ -191,72 +188,71 @@
           <!-- TAB 1: URL / LINK SCANNER SECTION -->
           <div id="section-url">
             <form id="url-form" class="space-y-4">
-              <!-- Input wrapper with clear icon on right (non-overlapping) -->
-              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                <div class="relative flex-grow min-w-0">
-                  <div class="absolute inset-y-0 left-0 pl-3.5 sm:pl-4 flex items-center pointer-events-none text-cyan-400 text-sm">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                  </div>
-                  <input 
-                    type="text" 
-                    id="url-input" 
-                    placeholder="Paste any website link or domain (e.g. https://google.com)..." 
-                    class="w-full pl-10 sm:pl-11 pr-12 py-3.5 sm:py-4 rounded-xl bg-cyber-950/90 border border-slate-700 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 text-slate-100 placeholder-slate-500 text-xs sm:text-sm font-mono-code transition-all" 
-                    autocomplete="off"
-                  >
-                  <!-- Dedicated, non-overlapping clear button on far right of input -->
-                  <button 
-                    type="button" 
-                    id="clear-url-btn" 
-                    class="absolute inset-y-0 right-0 pr-3 sm:pr-4 flex items-center text-slate-500 hover:text-cyan-400 transition min-w-[36px] justify-center cursor-pointer" 
-                    title="Clear input"
-                  >
-                    <i class="fa-solid fa-xmark text-base"></i>
+              <!-- Full-Width Comfortable URL Input Box -->
+              <div class="relative w-full min-w-0">
+                <div class="absolute inset-y-0 left-0 pl-4 sm:pl-5 flex items-center pointer-events-none text-cyan-400 text-sm sm:text-base">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <input 
+                  type="text" 
+                  id="url-input" 
+                  placeholder="Paste any website link or domain (e.g. https://google.com)..." 
+                  class="w-full pl-11 sm:pl-12 pr-12 py-4 rounded-xl bg-cyber-950/90 border border-slate-700 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/30 text-slate-100 placeholder-slate-500 text-sm sm:text-base font-mono-code transition-all shadow-inner" 
+                  autocomplete="off"
+                >
+                <!-- Dedicated, non-overlapping clear button on far right of input -->
+                <button 
+                  type="button" 
+                  id="clear-url-btn" 
+                  class="absolute inset-y-0 right-0 pr-3.5 sm:pr-4 flex items-center text-slate-500 hover:text-cyan-400 transition min-w-[40px] justify-center cursor-pointer" 
+                  title="Clear input"
+                >
+                  <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+              </div>
+
+              <!-- Quick Test Links + Scan URL / Reset Action Row -->
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-1">
+                <!-- Quick Test Preset Links (Clean Officially Registered Example Domains Only) -->
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] font-mono-code">
+                  <span class="text-slate-400 mr-1 flex items-center gap-1.5">
+                    <i class="fa-solid fa-flask-vial text-cyan-400 text-[10px]"></i> Quick Test:
+                  </span>
+                  <button type="button" class="preset-url-btn px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500/50 hover:bg-emerald-950/20 text-slate-300 hover:text-emerald-300 transition cursor-pointer" data-url="https://google.com">
+                    google.com
+                  </button>
+                  <button type="button" class="preset-url-btn px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500/50 hover:bg-emerald-950/20 text-slate-300 hover:text-emerald-300 transition cursor-pointer" data-url="https://github.com">
+                    github.com
+                  </button>
+                  <button type="button" class="preset-url-btn px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500/50 hover:bg-emerald-950/20 text-slate-300 hover:text-emerald-300 transition cursor-pointer" data-url="https://www.amazon.in">
+                    amazon.in
+                  </button>
+                  <button type="button" class="preset-url-btn px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500/50 hover:bg-emerald-950/20 text-slate-300 hover:text-emerald-300 transition cursor-pointer" data-url="https://www.flipkart.com">
+                    flipkart.com
                   </button>
                 </div>
 
-                <!-- Action Buttons: Scan URL + Reset / Clear State -->
-                <div class="flex items-center gap-2 w-full sm:w-auto flex-shrink-0">
-                  <!-- Standalone Scan URL Button -->
+                <!-- Action Buttons: Scan URL + Reset -->
+                <div class="flex items-center gap-2.5 w-full md:w-auto flex-shrink-0">
                   <button 
                     type="submit" 
                     id="submit-url-btn"
-                    class="btn-cyber-primary flex-1 sm:flex-initial px-6 sm:px-7 py-3.5 sm:py-4 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-2.5 whitespace-nowrap shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 transition-all flex-shrink-0 min-h-[48px] cursor-pointer"
+                    class="btn-cyber-primary flex-1 md:flex-initial px-6 sm:px-8 py-3.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-2.5 whitespace-nowrap shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 transition-all flex-shrink-0 min-h-[46px] cursor-pointer"
                   >
                     <span>Scan URL</span>
                     <i class="fa-solid fa-bolt text-sm"></i>
                   </button>
 
-                  <!-- Reset / Clear State Button near URL Input -->
                   <button 
                     type="button" 
                     id="reset-scanner-btn" 
-                    class="px-3.5 sm:px-4 py-3.5 sm:py-4 rounded-xl border border-slate-800 bg-slate-900/90 hover:border-cyan-400/80 hover:bg-cyan-950/50 text-slate-400 hover:text-cyan-300 text-xs font-mono-code transition-all flex items-center justify-center gap-2 min-h-[48px] group flex-shrink-0 cursor-pointer"
+                    class="px-4 py-3.5 rounded-xl border border-slate-800 bg-slate-900/90 hover:border-cyan-400/80 hover:bg-cyan-950/50 text-slate-300 hover:text-cyan-300 text-xs font-mono-code transition-all flex items-center justify-center gap-2 min-h-[46px] group flex-shrink-0 cursor-pointer"
                     title="Reset scan state and clear results"
                   >
                     <i class="fa-solid fa-arrows-rotate text-cyan-400 group-hover:rotate-180 transition-transform duration-500"></i>
-                    <span class="hidden sm:inline font-bold">Reset</span>
+                    <span class="font-bold">Reset</span>
                   </button>
                 </div>
-              </div>
-
-              <!-- Quick Test Preset Links (Clean Officially Registered Example Domains Only) -->
-              <div class="pt-1 flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] font-mono-code">
-                <span class="text-slate-500 mr-1 flex items-center gap-1">
-                  <i class="fa-solid fa-flask-vial text-[10px]"></i> Quick Test:
-                </span>
-                <button type="button" class="preset-url-btn px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500/50 hover:bg-emerald-950/20 text-slate-300 hover:text-emerald-300 transition cursor-pointer" data-url="https://google.com">
-                  google.com
-                </button>
-                <button type="button" class="preset-url-btn px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500/50 hover:bg-emerald-950/20 text-slate-300 hover:text-emerald-300 transition cursor-pointer" data-url="https://github.com">
-                  github.com
-                </button>
-                <button type="button" class="preset-url-btn px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500/50 hover:bg-emerald-950/20 text-slate-300 hover:text-emerald-300 transition cursor-pointer" data-url="https://www.amazon.in">
-                  amazon.in
-                </button>
-                <button type="button" class="preset-url-btn px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500/50 hover:bg-emerald-950/20 text-slate-300 hover:text-emerald-300 transition cursor-pointer" data-url="https://www.flipkart.com">
-                  flipkart.com
-                </button>
               </div>
             </form>
           </div>
@@ -309,38 +305,38 @@
 
           </div>
 
-          <!-- Scan Depth Options: Quick Scan vs Complete Scan (Applies to URL & File Scanner) -->
+          <!-- Scan Depth Options: Beginner-Friendly Labels & Plain Descriptions -->
           <div class="pt-4 border-t border-slate-800/80">
             <span class="text-[10px] font-cyber font-bold uppercase tracking-wider text-slate-400 block mb-2.5">
-              Analysis Depth & Scan Mode:
+              Analysis Depth &amp; Scan Mode:
             </span>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               <!-- Option 1: Quick Scan -->
-              <label id="opt-quick-scan-label" class="cursor-pointer relative flex items-start gap-3 p-3 rounded-xl border border-cyan-500/60 bg-cyan-950/40 text-slate-200 transition-all hover:border-cyan-400">
+              <label id="opt-quick-scan-label" class="cursor-pointer relative flex items-start gap-3 p-3.5 rounded-xl border border-cyan-500/60 bg-cyan-950/40 text-slate-200 transition-all hover:border-cyan-400">
                 <input type="radio" name="scan-depth" id="scan-mode-quick" value="quick" checked class="mt-0.5 text-cyan-400 focus:ring-cyan-400 cursor-pointer">
-                <div class="space-y-0.5 min-w-0">
-                  <div class="flex flex-wrap items-center gap-1.5 font-cyber font-bold text-xs text-white">
+                <div class="space-y-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2 font-cyber font-bold text-xs sm:text-sm text-white">
                     <i class="fa-solid fa-bolt text-cyan-400 text-xs"></i>
                     <span>Quick Scan</span>
-                    <span class="text-[9px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono-code">Sub-second</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono-code font-semibold">Fast Check</span>
                   </div>
-                  <p class="text-[11px] text-slate-400 font-mono-code leading-tight">
-                    Rapid triage: checks typosquatting, brand lookalikes, TLD risk, and format validity.
+                  <p class="text-xs text-slate-300 leading-relaxed">
+                    A fast basic safety check that spots fake lookalike links, suspicious websites, and risky files in seconds.
                   </p>
                 </div>
               </label>
 
               <!-- Option 2: Complete Scan -->
-              <label id="opt-complete-scan-label" class="cursor-pointer relative flex items-start gap-3 p-3 rounded-xl border border-slate-800 bg-cyber-950/60 text-slate-300 transition-all hover:border-emerald-500/50">
+              <label id="opt-complete-scan-label" class="cursor-pointer relative flex items-start gap-3 p-3.5 rounded-xl border border-slate-800 bg-cyber-950/60 text-slate-300 transition-all hover:border-emerald-500/50">
                 <input type="radio" name="scan-depth" id="scan-mode-complete" value="complete" class="mt-0.5 text-emerald-400 focus:ring-emerald-400 cursor-pointer">
-                <div class="space-y-0.5 min-w-0">
-                  <div class="flex flex-wrap items-center gap-1.5 font-cyber font-bold text-xs text-slate-200">
+                <div class="space-y-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2 font-cyber font-bold text-xs sm:text-sm text-slate-100">
                     <i class="fa-solid fa-shield-halved text-emerald-400 text-xs"></i>
                     <span>Complete Scan</span>
-                    <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono-code">Deep Forensic</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono-code font-semibold">Thorough Check</span>
                   </div>
-                  <p class="text-[11px] text-slate-400 font-mono-code leading-tight">
-                    Full inspection: Shannon byte entropy, MITRE ATT&CK taxonomy, redirect & payload trace.
+                  <p class="text-xs text-slate-300 leading-relaxed">
+                    A thorough safety check that inspects links, hidden redirects, disguised file types, and deeper risk signs.
                   </p>
                 </div>
               </label>
@@ -626,72 +622,7 @@
       </div>
 
     </div> <!-- END OF #scan-results-card -->
-    </div> <!-- END OF lg:col-span-8 -->
-
-    <!-- RIGHT / USAGE GUIDE SIDEBAR PANEL (lg:col-span-4) -->
-    <aside class="lg:col-span-4 min-w-0 w-full">
-      
-      <!-- USAGE GUIDE CARD ("How It Works / Usage Guide" aligned beside Threat Engine) -->
-      <div id="how-it-works-card" class="cyber-card rounded-xl sm:rounded-2xl p-4 sm:p-5 border-glow-cyan space-y-4 bg-cyber-900/80">
-        <div class="flex items-center justify-between border-b border-slate-800/80 pb-3">
-          <h3 class="font-cyber font-bold text-xs sm:text-sm text-white flex items-center gap-2">
-            <i class="fa-solid fa-compass text-cyan-400"></i> HOW IT WORKS // USAGE GUIDE
-          </h3>
-          <span class="text-[10px] font-mono-code text-cyan-300 bg-cyan-950/60 border border-cyan-800/80 px-2 py-0.5 rounded-full flex-shrink-0">
-            4 Steps
-          </span>
-        </div>
-
-        <div class="space-y-3 font-mono-code text-xs">
-          <!-- Step 1 -->
-          <div class="flex items-start gap-3 p-2.5 rounded-xl bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/40 transition">
-            <span class="w-6 h-6 rounded-lg bg-cyan-500/20 text-cyan-400 border border-cyan-500/40 font-bold text-xs flex items-center justify-center flex-shrink-0">
-              1
-            </span>
-            <div class="space-y-0.5">
-              <p class="font-bold text-slate-100">Input Target Link or File</p>
-              <p class="text-[11px] text-slate-400 leading-tight">Paste any website link or upload a document, script, or binary to inspect.</p>
-            </div>
-          </div>
-
-          <!-- Step 2 -->
-          <div class="flex items-start gap-3 p-2.5 rounded-xl bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/40 transition">
-            <span class="w-6 h-6 rounded-lg bg-cyan-500/20 text-cyan-400 border border-cyan-500/40 font-bold text-xs flex items-center justify-center flex-shrink-0">
-              2
-            </span>
-            <div class="space-y-0.5">
-              <p class="font-bold text-slate-100">Select Scan Depth</p>
-              <p class="text-[11px] text-slate-400 leading-tight">Choose <b class="text-cyan-300">Quick Scan</b> for rapid brand triage or <b class="text-emerald-300">Complete Scan</b> for deep forensics.</p>
-            </div>
-          </div>
-
-          <!-- Step 3 -->
-          <div class="flex items-start gap-3 p-2.5 rounded-xl bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/40 transition">
-            <span class="w-6 h-6 rounded-lg bg-cyan-500/20 text-cyan-400 border border-cyan-500/40 font-bold text-xs flex items-center justify-center flex-shrink-0">
-              3
-            </span>
-            <div class="space-y-0.5">
-              <p class="font-bold text-slate-100">Inspect 0–100 Threat Score</p>
-              <p class="text-[11px] text-slate-400 leading-tight">Review severity badges, 8-step security checklist, Shannon entropy, and findings.</p>
-            </div>
-          </div>
-
-          <!-- Step 4 -->
-          <div class="flex items-start gap-3 p-2.5 rounded-xl bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/40 transition">
-            <span class="w-6 h-6 rounded-lg bg-cyan-500/20 text-cyan-400 border border-cyan-500/40 font-bold text-xs flex items-center justify-center flex-shrink-0">
-              4
-            </span>
-            <div class="space-y-0.5">
-              <p class="font-bold text-slate-100">Export Official Threat Report</p>
-              <p class="text-[11px] text-slate-400 leading-tight">Download machine-readable JSON audit or 1-click printable/PDF/JPG report.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </aside>
-
-    </div> <!-- END OF lg:grid-cols-12 -->
+    </div> <!-- END OF FULL-WIDTH WORKSPACE CONTAINER -->
 
     <!-- ADVANCED SECURITY MODULES & TOOLS (AT THE BOTTOM NEAR FOOTER) -->
     <div id="advanced-modules-section" class="space-y-4 pt-6 border-t border-slate-900/80">

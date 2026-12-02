@@ -327,17 +327,17 @@ function setupUrlScanner() {
     const isComplete = completeRadio?.checked;
     if (isComplete) {
       if (completeLabel) {
-        completeLabel.className = 'cursor-pointer relative flex items-start gap-3 p-3 rounded-xl border border-emerald-500/60 bg-emerald-950/40 text-slate-200 transition-all shadow-sm';
+        completeLabel.className = 'cursor-pointer relative flex items-start gap-3 p-3.5 rounded-xl border border-emerald-500/60 bg-emerald-950/40 text-slate-200 transition-all shadow-sm';
       }
       if (quickLabel) {
-        quickLabel.className = 'cursor-pointer relative flex items-start gap-3 p-3 rounded-xl border border-slate-800 bg-cyber-950/60 text-slate-400 transition-all hover:border-slate-700';
+        quickLabel.className = 'cursor-pointer relative flex items-start gap-3 p-3.5 rounded-xl border border-slate-800 bg-cyber-950/60 text-slate-400 transition-all hover:border-slate-700';
       }
     } else {
       if (quickLabel) {
-        quickLabel.className = 'cursor-pointer relative flex items-start gap-3 p-3 rounded-xl border border-cyan-500/60 bg-cyan-950/40 text-slate-200 transition-all shadow-sm';
+        quickLabel.className = 'cursor-pointer relative flex items-start gap-3 p-3.5 rounded-xl border border-cyan-500/60 bg-cyan-950/40 text-slate-200 transition-all shadow-sm';
       }
       if (completeLabel) {
-        completeLabel.className = 'cursor-pointer relative flex items-start gap-3 p-3 rounded-xl border border-slate-800 bg-cyber-950/60 text-slate-400 transition-all hover:border-slate-700';
+        completeLabel.className = 'cursor-pointer relative flex items-start gap-3 p-3.5 rounded-xl border border-slate-800 bg-cyber-950/60 text-slate-400 transition-all hover:border-slate-700';
       }
     }
   };
@@ -377,8 +377,8 @@ function setupUrlScanner() {
 
     const isComplete = completeRadio?.checked;
     const mode = isComplete ? 'complete' : 'quick';
-    const scanTitle = isComplete ? 'Complete Forensic Analysis' : 'Quick URL Heuristic Triage';
-    const scanSub = isComplete ? `Evaluating deep Shannon entropy & MITRE mapping on ${url}` : `Auditing brand impersonation & scheme validity on ${url}`;
+    const scanTitle = isComplete ? 'Complete Safety Check' : 'Quick Safety Check';
+    const scanSub = isComplete ? `Checking links, redirects, and hidden risk signs on ${url}` : `Running fast basic safety check on ${url}`;
 
     if (submitBtn) submitBtn.disabled = true;
     startScanningAnimation(scanTitle, scanSub);
@@ -514,8 +514,8 @@ function setupFileScanner() {
     formData.append('payload', state.selectedFile);
 
     submitFileBtn.disabled = true;
-    const scanTitle = mode === 'complete' ? 'Complete Binary Forensic Scan' : 'Quick File Signature Check';
-    startScanningAnimation(scanTitle, `Inspecting byte stream of ${state.selectedFile.name}`);
+    const scanTitle = mode === 'complete' ? 'Complete File Safety Check' : 'Quick File Safety Check';
+    startScanningAnimation(scanTitle, `Checking file structure & safety of ${state.selectedFile.name}`);
     AudioFX.scanChirp();
 
     try {
