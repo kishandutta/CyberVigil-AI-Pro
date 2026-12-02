@@ -39,18 +39,18 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Orbitron:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   
-  <!-- html2canvas and jsPDF for 1-Click Client-Side PDF & JPG Report Downloads -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- html2canvas and jsPDF for 1-Click Client-Side PDF & JPG Report Downloads (deferred for fast mobile load) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 
   <!-- Custom Cyber Stylesheet -->
   <link rel="stylesheet" href="/css/style.css">
 </head>
-<body class="bg-cyber-950 text-slate-100 min-h-screen cyber-grid relative selection:bg-cyan-500 selection:text-black flex flex-col justify-between overflow-x-hidden">
+<body class="bg-cyber-950 text-slate-100 min-h-screen cyber-grid relative selection:bg-cyan-500 selection:text-black flex flex-col justify-between overflow-x-hidden antialiased">
 
-  <!-- Ambient Glow Blobs -->
-  <div class="fixed top-0 left-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none -z-10 animate-cyber-pulse"></div>
-  <div class="fixed bottom-10 right-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-purple-600/10 rounded-full blur-3xl pointer-events-none -z-10 animate-cyber-pulse" style="animation-delay: 1.5s;"></div>
+  <!-- Ambient Glow Blobs (Desktop-only to save GPU/RAM on mobile devices) -->
+  <div class="hidden md:block fixed top-0 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none -z-10 animate-cyber-pulse"></div>
+  <div class="hidden md:block fixed bottom-10 right-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl pointer-events-none -z-10 animate-cyber-pulse" style="animation-delay: 1.5s;"></div>
 
   <!-- Toast Container -->
   <div id="toast-container" class="fixed top-4 sm:top-20 right-3 sm:right-5 z-50 flex flex-col gap-2 max-w-[calc(100vw-1.5rem)] sm:max-w-sm pointer-events-none"></div>
@@ -76,10 +76,10 @@
           </div>
           <div>
             <div class="flex items-center gap-1.5 sm:gap-2">
-              <span class="font-cyber font-black text-xs xs:text-sm sm:text-lg tracking-wider text-white">CYBER<span class="text-cyan-400 text-glow-cyan">VIGIL</span> AI</span>
-              <span class="px-1.5 py-0.5 rounded text-[8px] xs:text-[9px] font-cyber font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">PRO</span>
+              <span class="font-cyber font-black text-sm sm:text-lg tracking-wider text-white">CYBER<span class="text-cyan-400 text-glow-cyan">VIGIL</span> AI</span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-cyber font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">PRO</span>
             </div>
-            <p class="text-[9px] sm:text-[10px] font-mono-code text-slate-400 tracking-tight hidden md:block">Threat Intelligence & Scanner</p>
+            <p class="text-[11px] font-mono-code text-slate-400 tracking-tight hidden md:block">Threat Intelligence & Scanner</p>
           </div>
         </a>
       </div>
@@ -214,20 +214,20 @@
               <!-- Quick Test Links + Scan URL / Reset Action Row -->
               <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-1">
                 <!-- Quick Test Preset Links (Clean Officially Registered Example Domains Only) -->
-                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] font-mono-code">
-                  <span class="text-slate-400 mr-1 flex items-center gap-1.5">
-                    <i class="fa-solid fa-flask-vial text-cyan-400 text-[10px]"></i> Quick Test:
+                <div class="flex flex-wrap items-center gap-2 text-xs font-mono-code">
+                  <span class="text-slate-400 mr-0.5 flex items-center gap-1.5">
+                    <i class="fa-solid fa-flask-vial text-cyan-400 text-[11px]"></i> Quick Test:
                   </span>
-                  <button type="button" class="preset-url-btn px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500/50 hover:bg-emerald-950/20 text-slate-300 hover:text-emerald-300 transition cursor-pointer" data-url="https://google.com">
+                  <button type="button" class="preset-url-btn px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500/50 hover:bg-emerald-950/20 text-slate-200 hover:text-emerald-300 transition cursor-pointer min-h-[36px]" data-url="https://google.com">
                     google.com
                   </button>
-                  <button type="button" class="preset-url-btn px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500/50 hover:bg-emerald-950/20 text-slate-300 hover:text-emerald-300 transition cursor-pointer" data-url="https://github.com">
+                  <button type="button" class="preset-url-btn px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500/50 hover:bg-emerald-950/20 text-slate-200 hover:text-emerald-300 transition cursor-pointer min-h-[36px]" data-url="https://github.com">
                     github.com
                   </button>
-                  <button type="button" class="preset-url-btn px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500/50 hover:bg-emerald-950/20 text-slate-300 hover:text-emerald-300 transition cursor-pointer" data-url="https://www.amazon.in">
+                  <button type="button" class="preset-url-btn px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500/50 hover:bg-emerald-950/20 text-slate-200 hover:text-emerald-300 transition cursor-pointer min-h-[36px]" data-url="https://www.amazon.in">
                     amazon.in
                   </button>
-                  <button type="button" class="preset-url-btn px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500/50 hover:bg-emerald-950/20 text-slate-300 hover:text-emerald-300 transition cursor-pointer" data-url="https://www.flipkart.com">
+                  <button type="button" class="preset-url-btn px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500/50 hover:bg-emerald-950/20 text-slate-200 hover:text-emerald-300 transition cursor-pointer min-h-[36px]" data-url="https://www.flipkart.com">
                     flipkart.com
                   </button>
                 </div>
@@ -246,7 +246,7 @@
                   <button 
                     type="button" 
                     id="reset-scanner-btn" 
-                    class="px-4 py-3.5 rounded-xl border border-slate-800 bg-slate-900/90 hover:border-cyan-400/80 hover:bg-cyan-950/50 text-slate-300 hover:text-cyan-300 text-xs font-mono-code transition-all flex items-center justify-center gap-2 min-h-[46px] group flex-shrink-0 cursor-pointer"
+                    class="px-4 py-3.5 rounded-xl border border-slate-800 bg-slate-900/90 hover:border-cyan-400/80 hover:bg-cyan-950/50 text-slate-300 hover:text-cyan-300 text-xs sm:text-sm font-mono-code transition-all flex items-center justify-center gap-2 min-h-[46px] group flex-shrink-0 cursor-pointer"
                     title="Reset scan state and clear results"
                   >
                     <i class="fa-solid fa-arrows-rotate text-cyan-400 group-hover:rotate-180 transition-transform duration-500"></i>
@@ -266,19 +266,19 @@
                 <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-cyan-950/60 border border-cyan-500/30 flex items-center justify-center mx-auto text-cyan-400 text-xl sm:text-2xl group-hover:scale-110 transition-transform">
                   <i class="fa-solid fa-cloud-arrow-up"></i>
                 </div>
-                <div>
-                  <p class="font-cyber font-bold text-xs sm:text-base text-slate-100">Drag & drop your file or document here to scan</p>
-                  <p class="text-[11px] sm:text-xs text-slate-400 font-mono-code mt-1 px-2">Supports Images (.png, .jpg), Docs (.pdf, .docx, .txt), Scripts (.bat, .ps1), Binaries (.exe, .dll), or Archives (.zip) — Max 25MB</p>
+                <div class="max-w-xl mx-auto">
+                  <p class="font-cyber font-bold text-sm sm:text-base text-slate-100">Drag & drop your file or document here to scan</p>
+                  <p class="text-xs sm:text-sm text-slate-400 font-mono-code mt-1.5 leading-relaxed">Supports Images (.png, .jpg), Docs (.pdf, .docx, .txt), Scripts (.bat, .ps1), Binaries (.exe, .dll), or Archives (.zip) — Max 25MB</p>
                 </div>
                 <div>
-                  <label for="file-input" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-lg bg-cyber-900 border border-cyan-500/40 hover:border-cyan-400 text-cyan-300 text-xs font-bold cursor-pointer transition shadow min-h-[42px]">
+                  <label for="file-input" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-cyber-900 border border-cyan-500/40 hover:border-cyan-400 text-cyan-300 text-xs sm:text-sm font-bold cursor-pointer transition shadow min-h-[44px]">
                     <i class="fa-solid fa-folder-open"></i> Browse Local Files
                   </label>
                   <input type="file" id="file-input" class="hidden">
                 </div>
               </div>
               <!-- Scanning Laser Effect -->
-              <div class="absolute left-0 right-0 h-[2px] bg-cyan-400/40 scanning-laser pointer-events-none"></div>
+              <div class="hidden sm:block absolute left-0 right-0 h-[2px] bg-cyan-400/40 scanning-laser pointer-events-none"></div>
             </div>
 
             <!-- Selected File Preview Card (Responsive Layout) -->
@@ -289,58 +289,20 @@
                 </div>
                 <div class="overflow-hidden min-w-0">
                   <p id="selected-file-name" class="font-mono-code font-bold text-xs sm:text-sm text-slate-100 truncate">sample_file.txt</p>
-                  <p id="selected-file-size" class="text-[11px] font-mono-code text-slate-400">0 KB</p>
+                  <p id="selected-file-size" class="text-xs font-mono-code text-slate-400">0 KB</p>
                 </div>
               </div>
               <div class="flex items-center gap-2 w-full sm:w-auto flex-shrink-0">
-                <button type="button" id="remove-file-btn" class="p-2 sm:px-3 sm:py-1.5 rounded-lg border border-slate-700 hover:border-red-500 text-slate-400 hover:text-red-400 text-xs transition flex-shrink-0 min-h-[40px] min-w-[40px] flex items-center justify-center cursor-pointer" title="Remove file">
+                <button type="button" id="remove-file-btn" class="p-2.5 sm:px-3.5 sm:py-2 rounded-lg border border-slate-700 hover:border-red-500 text-slate-400 hover:text-red-400 text-xs transition flex-shrink-0 min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer" title="Remove file">
                   <i class="fa-solid fa-trash-can"></i>
                 </button>
-                <button type="button" id="submit-file-btn" class="btn-cyber-primary flex-1 sm:flex-initial px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg text-xs flex items-center justify-center gap-2 min-h-[40px] cursor-pointer">
+                <button type="button" id="submit-file-btn" class="btn-cyber-primary flex-1 sm:flex-initial px-5 py-2.5 rounded-lg text-xs sm:text-sm flex items-center justify-center gap-2 min-h-[44px] cursor-pointer">
                   <span>Scan File</span>
                   <i class="fa-solid fa-bolt"></i>
                 </button>
               </div>
             </div>
 
-          </div>
-
-          <!-- Scan Depth Options: Beginner-Friendly Labels & Plain Descriptions -->
-          <div class="pt-4 border-t border-slate-800/80">
-            <span class="text-[10px] font-cyber font-bold uppercase tracking-wider text-slate-400 block mb-2.5">
-              Analysis Depth &amp; Scan Mode:
-            </span>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-              <!-- Option 1: Quick Scan -->
-              <label id="opt-quick-scan-label" class="cursor-pointer relative flex items-start gap-3 p-3.5 rounded-xl border border-cyan-500/60 bg-cyan-950/40 text-slate-200 transition-all hover:border-cyan-400">
-                <input type="radio" name="scan-depth" id="scan-mode-quick" value="quick" checked class="mt-0.5 text-cyan-400 focus:ring-cyan-400 cursor-pointer">
-                <div class="space-y-1 min-w-0">
-                  <div class="flex flex-wrap items-center gap-2 font-cyber font-bold text-xs sm:text-sm text-white">
-                    <i class="fa-solid fa-bolt text-cyan-400 text-xs"></i>
-                    <span>Quick Scan</span>
-                    <span class="text-[10px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono-code font-semibold">Fast Check</span>
-                  </div>
-                  <p class="text-xs text-slate-300 leading-relaxed">
-                    A fast basic safety check that spots fake lookalike links, suspicious websites, and risky files in seconds.
-                  </p>
-                </div>
-              </label>
-
-              <!-- Option 2: Complete Scan -->
-              <label id="opt-complete-scan-label" class="cursor-pointer relative flex items-start gap-3 p-3.5 rounded-xl border border-slate-800 bg-cyber-950/60 text-slate-300 transition-all hover:border-emerald-500/50">
-                <input type="radio" name="scan-depth" id="scan-mode-complete" value="complete" class="mt-0.5 text-emerald-400 focus:ring-emerald-400 cursor-pointer">
-                <div class="space-y-1 min-w-0">
-                  <div class="flex flex-wrap items-center gap-2 font-cyber font-bold text-xs sm:text-sm text-slate-100">
-                    <i class="fa-solid fa-shield-halved text-emerald-400 text-xs"></i>
-                    <span>Complete Scan</span>
-                    <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono-code font-semibold">Thorough Check</span>
-                  </div>
-                  <p class="text-xs text-slate-300 leading-relaxed">
-                    A thorough safety check that inspects links, hidden redirects, disguised file types, and deeper risk signs.
-                  </p>
-                </div>
-              </label>
-            </div>
           </div>
 
         </div>
@@ -403,10 +365,10 @@
               <!-- Verdict populated dynamically -->
             </span>
           </div>
-          <h3 id="result-target-title" class="font-mono-code text-sm sm:text-base md:text-lg font-bold text-slate-100 break-all" title="">
+          <h3 id="result-target-title" class="font-mono-code text-sm sm:text-base md:text-lg font-bold text-slate-100 break-anywhere leading-snug" title="">
             Target String
           </h3>
-          <p id="result-summary-text" class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
+          <p id="result-summary-text" class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-4xl">
             Summary
           </p>
         </div>
@@ -694,14 +656,14 @@
   <footer class="py-6 sm:py-8 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-900 text-xs font-mono-code text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-4 w-full text-center sm:text-left">
     <div class="flex items-center justify-center sm:justify-start gap-2.5">
       <i class="fa-solid fa-shield-halved text-cyan-400 text-sm sm:text-base flex-shrink-0"></i>
-      <span class="text-[10px] xs:text-[11px] sm:text-xs">CyberVigil AI © 2026. Enterprise Threat Intelligence Network.</span>
+      <span class="text-[11px] sm:text-xs">CyberVigil AI © 2026. Enterprise Threat Intelligence Network.</span>
     </div>
-    <div class="text-[10px] sm:text-[11px] text-slate-400">
+    <div class="text-[11px] sm:text-xs text-slate-400">
       Powered by Advanced Threat AI
     </div>
   </footer>
 
-  <!-- App Script -->
-  <script src="/js/app.js"></script>
+  <!-- App Script (deferred for non-blocking render) -->
+  <script src="/js/app.js" defer></script>
 </body>
 </html>

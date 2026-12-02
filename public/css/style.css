@@ -298,15 +298,20 @@ html, body {
   }
 }
 
-/* Mobile Touch Target Standards & Responsive Padding */
-@media (max-width: 768px) {
-  button, a.btn-cyber-primary, a.btn-hero-glow, input, select {
-    min-height: 44px;
-  }
-  
-  /* Prevent horizontal stretch on tiny screens */
+/* Mobile Touch Target Standards, Lightweight Low-RAM Rendering & Responsive Padding */
+@media (max-width: 767px) {
+  /* Disable heavy GPU backdrop blur & multi-layer shadows on mobile/low-RAM phones */
   .cyber-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(9, 14, 28, 0.96);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     word-break: break-word;
+    contain: layout style;
+  }
+
+  button:not(.preset-url-btn), a.btn-cyber-primary, a.btn-hero-glow, input, select {
+    min-height: 44px;
   }
 }
 
@@ -314,6 +319,15 @@ html, body {
   .cyber-card {
     padding: 1rem;
     border-radius: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

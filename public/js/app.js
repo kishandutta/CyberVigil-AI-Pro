@@ -317,39 +317,7 @@ function setupUrlScanner() {
     resetScanState();
   });
 
-  // Scan Depth Options (Quick Scan vs Complete Scan)
-  const quickRadio = document.getElementById('scan-mode-quick');
-  const completeRadio = document.getElementById('scan-mode-complete');
-  const quickLabel = document.getElementById('opt-quick-scan-label');
-  const completeLabel = document.getElementById('opt-complete-scan-label');
-
-  const updateScanModeUI = () => {
-    const isComplete = completeRadio?.checked;
-    if (isComplete) {
-      if (completeLabel) {
-        completeLabel.className = 'cursor-pointer relative flex items-start gap-3 p-3.5 rounded-xl border border-emerald-500/60 bg-emerald-950/40 text-slate-200 transition-all shadow-sm';
-      }
-      if (quickLabel) {
-        quickLabel.className = 'cursor-pointer relative flex items-start gap-3 p-3.5 rounded-xl border border-slate-800 bg-cyber-950/60 text-slate-400 transition-all hover:border-slate-700';
-      }
-    } else {
-      if (quickLabel) {
-        quickLabel.className = 'cursor-pointer relative flex items-start gap-3 p-3.5 rounded-xl border border-cyan-500/60 bg-cyan-950/40 text-slate-200 transition-all shadow-sm';
-      }
-      if (completeLabel) {
-        completeLabel.className = 'cursor-pointer relative flex items-start gap-3 p-3.5 rounded-xl border border-slate-800 bg-cyber-950/60 text-slate-400 transition-all hover:border-slate-700';
-      }
-    }
-  };
-
-  quickRadio?.addEventListener('change', () => {
-    AudioFX.click();
-    updateScanModeUI();
-  });
-  completeRadio?.addEventListener('change', () => {
-    AudioFX.click();
-    updateScanModeUI();
-  });
+  // Default scan depth without separate mode selector cards
 
   // Preset Quick Test Buttons
   document.querySelectorAll('.preset-url-btn').forEach(btn => {
@@ -375,10 +343,9 @@ function setupUrlScanner() {
     const submitBtn = document.getElementById('submit-url-btn');
     if (submitBtn?.disabled) return;
 
-    const isComplete = completeRadio?.checked;
-    const mode = isComplete ? 'complete' : 'quick';
-    const scanTitle = isComplete ? 'Complete Safety Check' : 'Quick Safety Check';
-    const scanSub = isComplete ? `Checking links, redirects, and hidden risk signs on ${url}` : `Running fast basic safety check on ${url}`;
+    const mode = 'complete';
+    const scanTitle = 'Checking Website Link';
+    const scanSub = `Analyzing domain reputation, links, redirects, and security signals for ${url}`;
 
     if (submitBtn) submitBtn.disabled = true;
     startScanningAnimation(scanTitle, scanSub);
@@ -421,8 +388,7 @@ function setupUrlScanner() {
 
 // Helper to get active Scan Depth Mode
 function getSelectedScanMode() {
-  const completeRadio = document.getElementById('scan-mode-complete');
-  return completeRadio?.checked ? 'complete' : 'quick';
+  return 'complete';
 }
 
 // File Scanner Logic
@@ -514,7 +480,7 @@ function setupFileScanner() {
     formData.append('payload', state.selectedFile);
 
     submitFileBtn.disabled = true;
-    const scanTitle = mode === 'complete' ? 'Complete File Safety Check' : 'Quick File Safety Check';
+    const scanTitle = 'Checking Uploaded File';
     startScanningAnimation(scanTitle, `Checking file structure & safety of ${state.selectedFile.name}`);
     AudioFX.scanChirp();
 
@@ -737,61 +703,53 @@ function displayScanResults(data) {
   if (data.status === 'MALICIOUS') {
     verdictBadge.classList.add('bg-red-500/20', 'text-red-400', 'border', 'border-red-500');
     verdictBadge.innerHTML = `<i class="fa-solid fa-triangle-exclamation animate-bounce"></i> VERDICT: ${data.verdict || 'MALICIOUS'}`;
-    threatScoreEl.className = 'text-4xl md:text-5xl font-cyber font-black text-red-500 text-glow-crimson';
+    threatScoreEl.className = 'text-2xl sm:text-3xl font-cyber font-black text-red-500 text-glow-crimson leading-none';
     riskLevelEl.className = 'text-xs font-bold tracking-widest uppercase text-red-400';
     resultsCard.classList.add('border-glow-crimson');
     if (gaugeCircle) gaugeCircle.style.stroke = '#ff0055';
   } else if (data.status === 'SUSPICIOUS') {
     verdictBadge.classList.add('bg-amber-500/20', 'text-amber-400', 'border', 'border-amber-500');
     verdictBadge.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> VERDICT: ${data.verdict || 'SUSPICIOUS'}`;
-    threatScoreEl.className = 'text-4xl md:text-5xl font-cyber font-black text-amber-400';
+    threatScoreEl.className = 'text-2xl sm:text-3xl font-cyber font-black text-amber-400 leading-none';
     riskLevelEl.className = 'text-xs font-bold tracking-widest uppercase text-amber-400';
     resultsCard.classList.add('border-glow-amber');
     if (gaugeCircle) gaugeCircle.style.stroke = '#ffb700';
   } else {
     verdictBadge.classList.add('bg-emerald-500/20', 'text-emerald-400', 'border', 'border-emerald-500');
     verdictBadge.innerHTML = `<i class="fa-solid fa-shield-check"></i> VERDICT: ${data.verdict || 'CLEAN / SAFE'}`;
-    threatScoreEl.className = 'text-4xl md:text-5xl font-cyber font-black text-emerald-400 text-glow-green';
+    threatScoreEl.className = 'text-2xl sm:text-3xl font-cyber font-black text-emerald-400 text-glow-green leading-none';
     riskLevelEl.className = 'text-xs font-bold tracking-widest uppercase text-emerald-400';
     resultsCard.classList.add('border-glow-green');
     if (gaugeCircle) gaugeCircle.style.stroke = '#00ff9d';
   }
 
-  // Render Indicators
+  // Render Indicators (batched DOM update for smooth mobile performance)
   const indicatorsCleanContainer = document.getElementById('indicators-clean-list');
   const indicatorsThreatContainer = document.getElementById('indicators-threat-list');
   const indicators = data.indicators || { clean: [], suspicious: [], malicious: [] };
 
-  indicatorsCleanContainer.innerHTML = '';
-  indicatorsThreatContainer.innerHTML = '';
-
-  if (indicators.clean && indicators.clean.length > 0) {
-    indicators.clean.forEach(ind => {
-      indicatorsCleanContainer.innerHTML += `
-        <li class="flex items-start gap-2 text-xs text-emerald-300 bg-emerald-950/40 border border-emerald-500/30 px-2.5 py-1.5 rounded">
-          <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i>
-          <span>${escapeHtml(ind)}</span>
+  indicatorsCleanContainer.innerHTML = (indicators.clean && indicators.clean.length > 0)
+    ? indicators.clean.map(ind => `
+        <li class="flex items-start gap-2 text-xs text-emerald-300 bg-emerald-950/40 border border-emerald-500/30 px-2.5 py-1.5 rounded break-words">
+          <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 flex-shrink-0"></i>
+          <span class="min-w-0">${escapeHtml(ind)}</span>
         </li>
-      `;
-    });
-  } else {
-    indicatorsCleanContainer.innerHTML = '<li class="text-xs text-slate-500 italic">No safe markers verified.</li>';
-  }
+      `).join('')
+    : '<li class="text-xs text-slate-500 italic">No safe markers verified.</li>';
 
+  const maliciousSet = new Set(indicators.malicious || []);
   const threatItems = [...(indicators.malicious || []), ...(indicators.suspicious || [])];
-  if (threatItems.length > 0) {
-    threatItems.forEach(ind => {
-      const isMalicious = indicators.malicious && indicators.malicious.includes(ind);
-      indicatorsThreatContainer.innerHTML += `
-        <li class="flex items-start gap-2 text-xs ${isMalicious ? 'text-red-300 bg-red-950/40 border-red-500/30' : 'text-amber-300 bg-amber-950/40 border-amber-500/30'} border px-2.5 py-1.5 rounded">
-          <i class="fa-solid ${isMalicious ? 'fa-skull-crossbones text-red-400' : 'fa-triangle-exclamation text-amber-400'} mt-0.5"></i>
-          <span>${escapeHtml(ind)}</span>
-        </li>
-      `;
-    });
-  } else {
-    indicatorsThreatContainer.innerHTML = '<li class="text-xs text-emerald-400 bg-emerald-950/30 border border-emerald-500/20 px-2.5 py-1.5 rounded">Zero malicious or suspicious anomalies detected.</li>';
-  }
+  indicatorsThreatContainer.innerHTML = threatItems.length > 0
+    ? threatItems.map(ind => {
+        const isMalicious = maliciousSet.has(ind);
+        return `
+          <li class="flex items-start gap-2 text-xs ${isMalicious ? 'text-red-300 bg-red-950/40 border-red-500/30' : 'text-amber-300 bg-amber-950/40 border-amber-500/30'} border px-2.5 py-1.5 rounded break-words">
+            <i class="fa-solid ${isMalicious ? 'fa-skull-crossbones text-red-400' : 'fa-triangle-exclamation text-amber-400'} mt-0.5 flex-shrink-0"></i>
+            <span class="min-w-0">${escapeHtml(ind)}</span>
+          </li>
+        `;
+      }).join('')
+    : '<li class="text-xs text-emerald-400 bg-emerald-950/30 border border-emerald-500/20 px-2.5 py-1.5 rounded">Zero malicious or suspicious anomalies detected.</li>';
 
   // Step-by-Step Security Check List (8 Systematic Inspection Steps)
   renderStepChecklist(data);
@@ -799,55 +757,51 @@ function displayScanResults(data) {
   // Matched Risk Reasons & Root-Cause Explanations
   renderMatchedReasons(data);
 
-  // Hashes
+  // Hashes (batched DOM write)
   const hashContainer = document.getElementById('hashes-container');
-  hashContainer.innerHTML = '';
-
-  if (data.hashes) {
-    for (const [algo, hashVal] of Object.entries(data.hashes)) {
-      const safeHash = escapeHtml(hashVal);
-      const safeAlgo = escapeHtml(algo);
-      hashContainer.innerHTML += `
-        <div class="bg-slate-900/90 border border-slate-800 p-2.5 sm:p-3 rounded-xl flex items-center justify-between group overflow-hidden">
-          <div class="overflow-hidden min-w-0 flex-1 pr-2">
-            <span class="text-[10px] uppercase font-bold text-cyan-400 tracking-wider">${safeAlgo}</span>
-            <p class="font-mono-code text-xs text-slate-300 truncate" title="${safeHash}">${safeHash}</p>
-          </div>
-          <button onclick="copyToClipboard('${safeHash}')" class="text-slate-400 hover:text-cyan-400 p-2 text-xs transition flex-shrink-0 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg bg-slate-800/80 hover:bg-cyan-950 border border-slate-700/60 cursor-pointer" title="Copy hash">
-            <i class="fa-regular fa-copy"></i>
-          </button>
+  const hashEntries = data.hashes ? Object.entries(data.hashes) : [];
+  hashContainer.innerHTML = hashEntries.map(([algo, hashVal]) => {
+    const safeHash = escapeHtml(hashVal);
+    const safeAlgo = escapeHtml(algo);
+    return `
+      <div class="bg-slate-900/90 border border-slate-800 p-2.5 sm:p-3 rounded-xl flex items-center justify-between group overflow-hidden">
+        <div class="overflow-hidden min-w-0 flex-1 pr-2">
+          <span class="text-[10px] uppercase font-bold text-cyan-400 tracking-wider">${safeAlgo}</span>
+          <p class="font-mono-code text-xs text-slate-300 truncate" title="${safeHash}">${safeHash}</p>
         </div>
-      `;
-    }
-  }
+        <button onclick="copyToClipboard('${safeHash}')" class="text-slate-400 hover:text-cyan-400 p-2 text-xs transition flex-shrink-0 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg bg-slate-800/80 hover:bg-cyan-950 border border-slate-700/60 cursor-pointer" title="Copy hash">
+          <i class="fa-regular fa-copy"></i>
+        </button>
+      </div>
+    `;
+  }).join('');
 
-  // Metadata chips
+  // Metadata chips (batched DOM write)
   const metaContainer = document.getElementById('metadata-chips');
-  metaContainer.innerHTML = '';
+  const metaChips = [];
   if (data.metadata) {
     if (data.metadata.entropy !== undefined) {
-      metaContainer.innerHTML += `<span class="bg-cyan-950/50 text-cyan-300 border border-cyan-800/60 px-2 py-1 rounded text-xs">Shannon Entropy: <b>${escapeHtml(data.metadata.entropy)}</b></span>`;
+      metaChips.push(`<span class="bg-cyan-950/50 text-cyan-300 border border-cyan-800/60 px-2 py-1 rounded text-xs">Shannon Entropy: <b>${escapeHtml(data.metadata.entropy)}</b></span>`);
     }
     if (data.metadata.fileSizeFormatted) {
-      metaContainer.innerHTML += `<span class="bg-slate-800/80 text-slate-300 border border-slate-700 px-2 py-1 rounded text-xs">Size: <b>${escapeHtml(data.metadata.fileSizeFormatted)}</b></span>`;
+      metaChips.push(`<span class="bg-slate-800/80 text-slate-300 border border-slate-700 px-2 py-1 rounded text-xs">Size: <b>${escapeHtml(data.metadata.fileSizeFormatted)}</b></span>`);
     }
     if (data.metadata.mimeType) {
-      metaContainer.innerHTML += `<span class="bg-slate-800/80 text-slate-300 border border-slate-700 px-2 py-1 rounded text-xs">MIME: <b>${escapeHtml(data.metadata.mimeType)}</b></span>`;
+      metaChips.push(`<span class="bg-slate-800/80 text-slate-300 border border-slate-700 px-2 py-1 rounded text-xs">MIME: <b>${escapeHtml(data.metadata.mimeType)}</b></span>`);
     }
     if (data.metadata.magicType) {
-      metaContainer.innerHTML += `<span class="bg-slate-800/80 text-slate-300 border border-slate-700 px-2 py-1 rounded text-xs">Signature: <b>${escapeHtml(data.metadata.magicType)}</b></span>`;
+      metaChips.push(`<span class="bg-slate-800/80 text-slate-300 border border-slate-700 px-2 py-1 rounded text-xs">Signature: <b>${escapeHtml(data.metadata.magicType)}</b></span>`);
     }
     if (data.metadata.domain) {
-      metaContainer.innerHTML += `<span class="bg-slate-800/80 text-slate-300 border border-slate-700 px-2 py-1 rounded text-xs">Host: <b>${escapeHtml(data.metadata.domain)}</b></span>`;
+      metaChips.push(`<span class="bg-slate-800/80 text-slate-300 border border-slate-700 px-2 py-1 rounded text-xs break-all">Host: <b>${escapeHtml(data.metadata.domain)}</b></span>`);
     }
   }
+  metaContainer.innerHTML = metaChips.join('');
 
-  // Heuristics Table
+  // Heuristics Table (batched DOM write)
   const heuristicsTbody = document.getElementById('heuristics-table-body');
-  heuristicsTbody.innerHTML = '';
-
   if (data.heuristics && data.heuristics.length > 0) {
-    data.heuristics.forEach(h => {
+    heuristicsTbody.innerHTML = data.heuristics.map(h => {
       let badgeClass = 'text-emerald-400 bg-emerald-950/50 border-emerald-500/30';
       let icon = 'fa-check';
       if (h.status === 'FAIL') {
@@ -858,7 +812,7 @@ function displayScanResults(data) {
         icon = 'fa-triangle-exclamation';
       }
 
-      heuristicsTbody.innerHTML += `
+      return `
         <tr class="border-b border-slate-800/60 hover:bg-slate-800/30 transition text-xs">
           <td class="py-2.5 px-2.5 sm:px-3 font-semibold text-cyan-300 whitespace-nowrap">${escapeHtml(h.category)}</td>
           <td class="py-2.5 px-2.5 sm:px-3 font-mono-code text-slate-200 whitespace-nowrap">${escapeHtml(h.name)}</td>
@@ -867,10 +821,10 @@ function displayScanResults(data) {
               <i class="fa-solid ${icon}"></i> ${escapeHtml(h.status)}
             </span>
           </td>
-          <td class="py-2.5 px-2.5 sm:px-3 text-slate-400 min-w-[200px]">${escapeHtml(h.description)}</td>
+          <td class="py-2.5 px-2.5 sm:px-3 text-slate-400 min-w-[200px] break-words">${escapeHtml(h.description)}</td>
         </tr>
       `;
-    });
+    }).join('');
   } else {
     heuristicsTbody.innerHTML = `
       <tr>
@@ -879,20 +833,15 @@ function displayScanResults(data) {
     `;
   }
 
-  // MITRE ATT&CK Pills
+  // MITRE ATT&CK Pills (batched DOM write)
   const mitreContainer = document.getElementById('mitre-container');
-  mitreContainer.innerHTML = '';
-  if (data.mitreAttack && data.mitreAttack.length > 0) {
-    data.mitreAttack.forEach(m => {
-      mitreContainer.innerHTML += `
+  mitreContainer.innerHTML = (data.mitreAttack && data.mitreAttack.length > 0)
+    ? data.mitreAttack.map(m => `
         <span class="bg-red-950/50 text-red-300 border border-red-500/40 px-2.5 py-1 rounded-md text-xs font-mono-code flex items-center gap-1.5">
           <i class="fa-solid fa-crosshairs text-red-400"></i> ${escapeHtml(m)}
         </span>
-      `;
-    });
-  } else {
-    mitreContainer.innerHTML = '<span class="text-xs text-slate-500 italic">No adversary techniques mapped. Clean profile.</span>';
-  }
+      `).join('')
+    : '<span class="text-xs text-slate-500 italic">No adversary techniques mapped. Clean profile.</span>';
 
   // Security Action Plan
   const actionPlanEl = document.getElementById('action-plan-content');
@@ -1056,7 +1005,7 @@ function renderStepChecklist(data) {
         }
       ];
 
-  stepsDef.forEach(s => {
+  container.innerHTML = stepsDef.map(s => {
     let status = 'PASS';
     let detail = s.defaultPassed;
     let badgeClass = 'text-emerald-400 bg-emerald-950/40 border-emerald-500/30';
@@ -1081,8 +1030,8 @@ function renderStepChecklist(data) {
       }
     }
 
-    container.innerHTML += `
-      <div class="p-2.5 sm:p-3 rounded-xl bg-slate-900/70 border ${borderClass} transition space-y-1.5 flex flex-col justify-between">
+    return `
+      <div class="p-2.5 sm:p-3 rounded-xl bg-slate-900/70 border ${borderClass} transition space-y-1.5 flex flex-col justify-between min-w-0">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 min-w-0">
             <span class="text-[10px] font-bold text-slate-500 font-cyber flex-shrink-0">STEP ${s.num}</span>
@@ -1093,10 +1042,10 @@ function renderStepChecklist(data) {
             <span>${status}</span>
           </span>
         </div>
-        <p class="text-[11px] text-slate-400 leading-relaxed">${escapeHtml(detail)}</p>
+        <p class="text-[11px] text-slate-400 leading-relaxed break-words">${escapeHtml(detail)}</p>
       </div>
     `;
-  });
+  }).join('');
 }
 
 // Render Matched Risk Reasons & Explainable Root Cause Findings
@@ -1104,7 +1053,6 @@ function renderMatchedReasons(data) {
   const container = document.getElementById('matched-reasons-container');
   const counter = document.getElementById('matched-reasons-counter');
   if (!container) return;
-  container.innerHTML = '';
 
   const heuristics = data.heuristics || [];
   const flagged = heuristics.filter(h => h.status === 'FAIL' || h.status === 'WARN');
@@ -1121,7 +1069,7 @@ function renderMatchedReasons(data) {
   }
 
   if (flagged.length > 0) {
-    flagged.forEach(f => {
+    container.innerHTML = flagged.map(f => {
       const isCritical = f.status === 'FAIL';
       const severityLabel = isCritical ? 'CRITICAL RISK' : 'SUSPICIOUS WARNING';
       const badgeStyle = isCritical 
@@ -1135,25 +1083,25 @@ function renderMatchedReasons(data) {
         ? (isCritical ? 'Do NOT execute this file. Quarantine and delete payload immediately.' : 'Inspect inside an isolated sandbox VM before trusting or opening.')
         : (isCritical ? 'Block host immediately, prevent user navigation, and avoid entering credentials.' : 'Verify domain authenticity out-of-band before interacting.');
 
-      container.innerHTML += `
-        <div class="p-3 sm:p-3.5 rounded-xl border ${borderCard} space-y-2">
+      return `
+        <div class="p-3 sm:p-3.5 rounded-xl border ${borderCard} space-y-2 min-w-0">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0">
+            <div class="flex items-center gap-2 min-w-0 flex-wrap">
               <i class="fa-solid ${icon} flex-shrink-0"></i>
-              <span class="font-bold text-xs text-slate-100">${escapeHtml(f.name)}</span>
+              <span class="font-bold text-xs text-slate-100 break-words">${escapeHtml(f.name)}</span>
               <span class="text-[10px] text-slate-500 font-mono-code">(${escapeHtml(f.category)})</span>
             </div>
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${badgeStyle}">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${badgeStyle} flex-shrink-0">
               ${severityLabel}
             </span>
           </div>
-          <div class="text-[11px] text-slate-300 space-y-1">
+          <div class="text-[11px] text-slate-300 space-y-1 break-words">
             <p><span class="text-slate-400 font-bold">Root Cause Rationale:</span> ${escapeHtml(f.description)}</p>
             <p><span class="text-cyan-400 font-bold">Recommended Mitigation:</span> ${mitigation}</p>
           </div>
         </div>
       `;
-    });
+    }).join('');
   } else {
     container.innerHTML = `
       <div class="p-3.5 sm:p-4 rounded-xl bg-emerald-950/20 border border-emerald-500/40 text-emerald-300 flex items-start gap-3">
@@ -1681,8 +1629,7 @@ function setupSessionHistory() {
       return;
     }
 
-    container.innerHTML = '';
-    filtered.forEach(item => {
+    container.innerHTML = filtered.map(item => {
       let statusClass = 'text-emerald-400 bg-emerald-950/50 border-emerald-500/30';
       let icon = 'fa-shield-check';
       if (item.status === 'MALICIOUS') {
@@ -1696,20 +1643,20 @@ function setupSessionHistory() {
       const typeIcon = item.targetType === 'url' ? 'fa-globe' : 'fa-file-shield';
       const reScanLink = item.targetType === 'url' ? `/dashboard?url=${encodeURIComponent(item.target)}` : '/dashboard';
 
-      container.innerHTML += `
+      return `
         <div class="p-3 sm:p-4 bg-slate-900/60 border border-slate-800/80 rounded-xl hover:border-cyan-500/40 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
           <div class="flex items-center gap-2.5 sm:gap-3 overflow-hidden min-w-0">
             <span class="p-2 sm:p-2.5 rounded-lg bg-slate-800 text-cyan-400 flex-shrink-0">
               <i class="fa-solid ${typeIcon}"></i>
             </span>
             <div class="overflow-hidden min-w-0 flex-1">
-              <p class="font-mono-code font-bold text-slate-100 truncate break-all max-w-full sm:max-w-md" title="${item.target}">${item.target}</p>
-              <p class="text-[10px] sm:text-[11px] text-slate-500 truncate">Evaluated on ${item.date || 'Recent'} at ${item.timestamp} • Threat Index: <span class="font-bold text-slate-300">${item.threatScore}/100</span></p>
+              <p class="font-mono-code font-bold text-slate-100 truncate break-all max-w-full sm:max-w-md" title="${escapeHtml(item.target)}">${escapeHtml(item.target)}</p>
+              <p class="text-[10px] sm:text-[11px] text-slate-500 truncate">Evaluated on ${escapeHtml(item.date || 'Recent')} at ${escapeHtml(item.timestamp)} • Threat Index: <span class="font-bold text-slate-300">${item.threatScore}/100</span></p>
             </div>
           </div>
           <div class="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto pt-2 sm:pt-0 border-t border-slate-800/50 sm:border-0 flex-shrink-0">
             <span class="px-2.5 py-1 rounded text-[10px] sm:text-[11px] font-bold border ${statusClass} flex items-center gap-1">
-              <i class="fa-solid ${icon}"></i> <span>${item.status}</span>
+              <i class="fa-solid ${icon}"></i> <span>${escapeHtml(item.status)}</span>
             </span>
             <a href="${reScanLink}" class="px-3 sm:px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-400 text-slate-300 hover:text-cyan-300 text-xs transition flex items-center gap-1.5 min-h-[38px]" title="Re-evaluate target">
               <i class="fa-solid fa-arrows-rotate text-[11px]"></i>
@@ -1718,7 +1665,7 @@ function setupSessionHistory() {
           </div>
         </div>
       `;
-    });
+    }).join('');
   }
 
   function updatePillsUI() {
